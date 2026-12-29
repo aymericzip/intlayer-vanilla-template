@@ -1,4 +1,4 @@
-var Fc = Object.defineProperty;
+var gl = Object.defineProperty;
 var f = (e, t, n) => () => {
   if (n) throw n[0];
   try {
@@ -7,9 +7,9 @@ var f = (e, t, n) => () => {
     throw n = [r], r;
   }
 };
-var ot = (e, t) => {
+var _t = (e, t) => {
   for (var n in t)
-    Fc(e, n, { get: t[n], enumerable: true });
+    gl(e, n, { get: t[n], enumerable: true });
 };
 
 // <define:process.env>
@@ -19,10 +19,10 @@ var o = f(() => {
 });
 
 // ../../config/configuration.mjs
-var E, T, xe, qn, Gt;
-var R = f(() => {
+var g, T, ht, fr, en;
+var S = f(() => {
   o();
-  E = {
+  g = {
     "locales": [
       "en",
       "fr",
@@ -55,39 +55,39 @@ var R = f(() => {
     },
     "basePath": ""
   };
-  xe = {
+  ht = {
     "enabled": false,
     "url": "http://localhost:8000",
     "port": 8e3
   };
-  qn = {
+  fr = {
     "enabled": true,
     "url": "https://studio.intlayer.org",
     "backendURL": "https://back.intlayer.org",
     "dictionaryPriorityStrategy": "local_first"
   };
-  Gt = {
+  en = {
     "mode": "default",
     "prefix": "\x1B[38;5;239m[intlayer] \x1B[0m"
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/cookieExpiry.mjs
-var Yt, Xn;
-var Ks = f(() => {
+var tn, pr;
+var ci = f(() => {
   o();
-  Yt = (e) => {
+  tn = (e) => {
     if (typeof e === "number") return Date.now() + e * 1e3;
     if (typeof e === "string") {
       const t = Date.parse(e);
       return Number.isNaN(t) ? void 0 : t;
     }
   };
-  Xn = (e, t, n) => {
+  pr = (e, t, n) => {
     const r = [`${e}=${encodeURIComponent(t)}`];
     if (n.path) r.push(`Path=${n.path}`);
     if (n.domain) r.push(`Domain=${n.domain}`);
-    const s = Yt(n.expires);
+    const s = tn(n.expires);
     if (s !== void 0) r.push(`Expires=${new Date(s).toUTCString()}`);
     if (n.secure) r.push("Secure");
     if (n.sameSite) r.push(`SameSite=${n.sameSite}`);
@@ -96,76 +96,76 @@ var Ks = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/localeStorage.mjs
-var Vt, Kt, $t, Vs, Ee, re, Qn, $s, st, ke, it, Ue, Wt, Zn;
-var He = f(() => {
+var on, nn, rn, di, Le, le, mr, li, yt, ze, Tt, qe, sn, gr;
+var Xe = f(() => {
   o();
-  R();
-  Ks();
-  Vt = false;
-  Kt = true;
-  $t = true;
-  Vs = false;
-  Ee = {
+  S();
+  ci();
+  on = false;
+  nn = true;
+  rn = true;
+  di = false;
+  Le = {
     getCookie: (e) => document.cookie.split(";").find((t) => t.trim().startsWith(`${e}=`))?.split("=")[1],
-    getLocaleStorage: Kt ? void 0 : (e) => localStorage.getItem(e),
-    getSessionStorage: $t ? void 0 : (e) => sessionStorage.getItem(e),
+    getLocaleStorage: nn ? void 0 : (e) => localStorage.getItem(e),
+    getSessionStorage: rn ? void 0 : (e) => sessionStorage.getItem(e),
     isCookieEnabled: true,
     setCookieString: (e, t) => {
       document.cookie = t;
     },
-    setSessionStorage: $t ? void 0 : (e, t) => sessionStorage.setItem(e, t),
-    setLocaleStorage: Kt ? void 0 : (e, t) => localStorage.setItem(e, t)
+    setSessionStorage: rn ? void 0 : (e, t) => sessionStorage.setItem(e, t),
+    setLocaleStorage: nn ? void 0 : (e, t) => localStorage.setItem(e, t)
   };
-  re = (e = Ee) => {
-    const { locales: t } = E;
+  le = (e = Le) => {
+    const { locales: t } = g;
     if (e?.isCookieEnabled === false) return void 0;
     const n = (r) => !!r && t.includes(r);
-    if (!Vt) for (let r = 0; r < (T.storage.cookies ?? []).length; r++) try {
+    if (!on) for (let r = 0; r < (T.storage.cookies ?? []).length; r++) try {
       const s = e?.getCookie?.(T.storage.cookies[r].name);
       if (n(s)) return s;
     } catch {
     }
-    if (!Kt) for (let r = 0; r < (T.storage.localStorage ?? []).length; r++) try {
+    if (!nn) for (let r = 0; r < (T.storage.localStorage ?? []).length; r++) try {
       const s = e?.getLocaleStorage?.(T.storage.localStorage[r].name);
       if (n(s)) return s;
     } catch {
     }
-    if (!$t && T.storage.sessionStorage) for (let r = 0; r < T.storage.sessionStorage.length; r++) try {
+    if (!rn && T.storage.sessionStorage) for (let r = 0; r < T.storage.sessionStorage.length; r++) try {
       const s = e?.getSessionStorage?.(T.storage.sessionStorage[r].name);
       if (n(s)) return s;
     } catch {
     }
   };
-  Qn = false;
-  st = () => {
-    if (typeof window === "undefined") return re(Ee);
-    if (!Qn) {
-      $s = re(Ee);
-      Qn = true;
+  mr = false;
+  yt = () => {
+    if (typeof window === "undefined") return le(Le);
+    if (!mr) {
+      li = le(Le);
+      mr = true;
     }
-    return $s;
+    return li;
   };
-  ke = (e, t) => {
+  ze = (e, t) => {
     if (t?.isCookieEnabled === false) return;
-    Qn = false;
-    if (!Vt && T.storage.cookies) for (let n = 0; n < T.storage.cookies.length; n++) {
+    mr = false;
+    if (!on && T.storage.cookies) for (let n = 0; n < T.storage.cookies.length; n++) {
       const { name: r, attributes: s } = T.storage.cookies[n];
       try {
         if (t?.setCookieStore) {
           t.setCookieStore(r, e, {
             ...s,
-            expires: Yt(s.expires)
+            expires: tn(s.expires)
           });
           continue;
         }
       } catch {
       }
       try {
-        t?.setCookieString?.(r, Xn(r, e, s));
+        t?.setCookieString?.(r, pr(r, e, s));
       } catch {
       }
     }
-    if (!Kt && T.storage.localStorage && t?.setLocaleStorage) for (let n = 0; n < T.storage.localStorage.length; n++) {
+    if (!nn && T.storage.localStorage && t?.setLocaleStorage) for (let n = 0; n < T.storage.localStorage.length; n++) {
       const { name: r } = T.storage.localStorage[n];
       try {
         if (!(t?.overwrite ?? true) && t?.getLocaleStorage) {
@@ -175,7 +175,7 @@ var He = f(() => {
       } catch {
       }
     }
-    if (!$t && T.storage.sessionStorage && t?.setSessionStorage) for (let n = 0; n < T.storage.sessionStorage.length; n++) {
+    if (!rn && T.storage.sessionStorage && t?.setSessionStorage) for (let n = 0; n < T.storage.sessionStorage.length; n++) {
       const { name: r } = T.storage.sessionStorage[n];
       try {
         if (!(t?.overwrite ?? true) && t?.getSessionStorage) {
@@ -186,125 +186,125 @@ var He = f(() => {
       }
     }
   };
-  it = (e) => ({
-    getLocale: () => re(e),
-    setLocale: (t) => ke(t, e)
+  Tt = (e) => ({
+    getLocale: () => le(e),
+    setLocale: (t) => ze(t, e)
   });
-  Ue = (e) => {
-    const { locales: t } = E;
+  qe = (e) => {
+    const { locales: t } = g;
     if (e?.isCookieEnabled === false) return void 0;
     const n = (r) => !!r && t.includes(r);
-    if (!Vt && T.storage.cookies) for (let r = 0; r < T.storage.cookies.length; r++) try {
+    if (!on && T.storage.cookies) for (let r = 0; r < T.storage.cookies.length; r++) try {
       const s = e?.getCookie?.(T.storage.cookies[r].name);
       if (n(s)) return s;
     } catch {
     }
-    if (!Vs && T.storage.headers) for (let r = 0; r < T.storage.headers.length; r++) try {
+    if (!di && T.storage.headers) for (let r = 0; r < T.storage.headers.length; r++) try {
       const s = e?.getHeader?.(T.storage.headers[r].name);
       if (n(s)) return s;
     } catch {
     }
   };
-  Wt = (e, t) => {
+  sn = (e, t) => {
     if (t?.isCookieEnabled === false) return;
-    if (!Vt && T.storage.cookies) for (let n = 0; n < T.storage.cookies.length; n++) {
+    if (!on && T.storage.cookies) for (let n = 0; n < T.storage.cookies.length; n++) {
       const { name: r, attributes: s } = T.storage.cookies[n];
       try {
         if (t?.setCookieStore) t.setCookieStore(r, e, {
           ...s,
-          expires: Yt(s.expires)
+          expires: tn(s.expires)
         });
       } catch {
         try {
-          if (t?.setCookieString) t.setCookieString(r, Xn(r, e, s));
+          if (t?.setCookieString) t.setCookieString(r, pr(r, e, s));
         } catch {
         }
       }
     }
-    if (!Vs && T.storage.headers && t?.setHeader) for (let n = 0; n < T.storage.headers.length; n++) try {
+    if (!di && T.storage.headers && t?.setHeader) for (let n = 0; n < T.storage.headers.length; n++) try {
       t.setHeader(T.storage.headers[n].name, e);
     } catch {
     }
   };
-  Zn = (e) => ({
-    getLocale: () => Ue(e),
-    setLocale: (t) => Wt(t, e)
+  gr = (e) => ({
+    getLocale: () => qe(e),
+    setLocale: (t) => sn(t, e)
   });
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/resolveInterpreterLocale.mjs
-var Ws, Gc, Yc, zs, X, at;
-var oe = f(() => {
+var ui, _l, hl, fi, te, At;
+var pe = f(() => {
   o();
-  R();
-  He();
-  Ws = (e) => {
+  S();
+  Xe();
+  ui = (e) => {
     const t = globalThis;
     t[e] ??= /* @__PURE__ */ new Set();
     return t[e];
   };
-  Gc = () => Ws(/* @__PURE__ */ Symbol.for("intlayer.ambientLocaleResolvers"));
-  Yc = () => Ws(/* @__PURE__ */ Symbol.for("intlayer.asyncAmbientLocaleResolvers"));
-  zs = () => {
-    for (const e of Gc()) try {
+  _l = () => ui(/* @__PURE__ */ Symbol.for("intlayer.ambientLocaleResolvers"));
+  hl = () => ui(/* @__PURE__ */ Symbol.for("intlayer.asyncAmbientLocaleResolvers"));
+  fi = () => {
+    for (const e of _l()) try {
       const t = e();
       if (t) return t;
     } catch {
     }
   };
-  X = (e) => e ?? zs() ?? (typeof window === "undefined" ? void 0 : st()) ?? E.defaultLocale;
-  at = async (e) => {
-    const t = e ?? zs();
+  te = (e) => e ?? fi() ?? (typeof window === "undefined" ? void 0 : yt()) ?? g.defaultLocale;
+  At = async (e) => {
+    const t = e ?? fi();
     if (t) return t;
-    for (const n of Yc()) {
+    for (const n of hl()) {
       const r = await n();
       if (r) return r;
     }
-    return X();
+    return te();
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/intl.mjs
 function O(e, t, n) {
-  const r = X(t);
+  const r = te(t);
   const s = `${r}|${n ? JSON.stringify(n) : ""}`;
   const i = e;
-  let a = js.get(i);
+  let a = pi.get(i);
   if (!a) {
     a = /* @__PURE__ */ new Map();
-    js.set(i, a);
+    pi.set(i, a);
   }
   let l = a.get(s);
   if (!l) {
-    const d = typeof e === "string" ? Wc(e) : e;
+    const d = typeof e === "string" ? Nl(e) : e;
     if (typeof d !== "function") throw new Error(`[intlayer] \`Intl.${String(e)}\` is not available in this JavaScript engine and has no fallback. Load the matching polyfill before formatting.`);
-    if (a.size > Kc) a.clear();
+    if (a.size > yl) a.clear();
     l = new d(r, n);
     a.set(s, l);
   }
   return l;
 }
-var Kc, js, qs, $c, Vc, Wc, Fe;
-var Q = f(() => {
+var yl, pi, mi, Tl, Al, Nl, Qe;
+var ne = f(() => {
   o();
-  oe();
-  Kc = 50;
-  js = /* @__PURE__ */ new Map();
-  qs = /* @__PURE__ */ new Set();
-  $c = (e) => {
+  pe();
+  yl = 50;
+  pi = /* @__PURE__ */ new Map();
+  mi = /* @__PURE__ */ new Set();
+  Tl = (e) => {
     if (false) return;
-    if (qs.has(e)) return;
-    qs.add(e);
+    if (mi.has(e)) return;
+    mi.add(e);
     console.warn(`[intlayer] \`Intl.${e}\` is not available in this JavaScript engine. A degraded fallback is used instead. On React Native, load a polyfill (e.g. \`@formatjs/intl-${e.toLowerCase()}/polyfill\`) before rendering your app.`);
   };
-  Vc = {
-    DisplayNames: class $T {
+  Al = {
+    DisplayNames: class bA {
       /** Returns the requested code unchanged, since no CLDR data is available. */
       of(t) {
         return t;
       }
     },
-    ListFormat: class VT {
+    ListFormat: class PA {
       /** Joins the list with a comma, the most neutral separator available. */
       format(t) {
         return Array.from(t).join(", ");
@@ -323,7 +323,7 @@ var Q = f(() => {
         }]);
       }
     },
-    Segmenter: class WT {
+    Segmenter: class MA {
       /** Segments by code point, the closest approximation without ICU data. */
       segment(t) {
         let n = 0;
@@ -338,13 +338,13 @@ var Q = f(() => {
       }
     }
   };
-  Wc = (e) => {
+  Nl = (e) => {
     const t = Intl[e];
     if (typeof t === "function") return t;
-    $c(e);
-    return Vc[e];
+    Tl(e);
+    return Al[e];
   };
-  Fe = {
+  Qe = {
     Collator: function e(t, n) {
       return O("Collator", t, n);
     },
@@ -373,19 +373,19 @@ var Q = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/awaitableContent.mjs
-var Xc, Qc, ct, ar, zt;
-var cr = f(() => {
+var Sl, Cl, Nt, Lr, an;
+var Rr = f(() => {
   o();
-  Xc = /* @__PURE__ */ new WeakMap();
-  Qc = /* @__PURE__ */ new WeakMap();
-  ct = (e) => typeof e === "object" && e !== null ? e.locale : e;
-  ar = (e, t) => typeof e === "object" && e !== null ? {
+  Sl = /* @__PURE__ */ new WeakMap();
+  Cl = /* @__PURE__ */ new WeakMap();
+  Nt = (e) => typeof e === "object" && e !== null ? e.locale : e;
+  Lr = (e, t) => typeof e === "object" && e !== null ? {
     ...e,
     locale: t
   } : t;
-  zt = (e, t) => {
+  an = (e, t) => {
     if (e === null || typeof e !== "object" && typeof e !== "function" || "then" in e) return e;
-    const n = t ? Qc : Xc;
+    const n = t ? Cl : Sl;
     const r = n.get(e);
     if (r) return r;
     const s = t ?? (() => Promise.resolve(e));
@@ -397,14 +397,14 @@ var cr = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/dictionaryTransformCache.mjs
-var jt, qt, Zc, ii, ai, lr, ci, dr, lt, Jc;
-var Xt = f(() => {
+var cn, ln, Ol, Ri, Si, Sr, Ci, Cr, It, vl;
+var dn = f(() => {
   o();
-  jt = () => ({
+  cn = () => ({
     base: /* @__PURE__ */ new Map(),
     byPlugins: /* @__PURE__ */ new WeakMap()
   });
-  qt = (e, t, n) => {
+  ln = (e, t, n) => {
     if (!t) return e.base;
     const r = e.byPlugins.get(t);
     if (r || !n) return r;
@@ -412,34 +412,34 @@ var Xt = f(() => {
     e.byPlugins.set(t, s);
     return s;
   };
-  Zc = 256;
-  ii = /* @__PURE__ */ new WeakMap();
-  ai = (e) => e !== null && typeof e === "object";
-  lr = (e, t) => `${e}_${t}`;
-  ci = (e, t, n) => {
-    let r = ii.get(e);
+  Ol = 256;
+  Ri = /* @__PURE__ */ new WeakMap();
+  Si = (e) => e !== null && typeof e === "object";
+  Sr = (e, t) => `${e}_${t}`;
+  Ci = (e, t, n) => {
+    let r = Ri.get(e);
     if (!r) {
       if (!n) return void 0;
-      r = jt();
-      ii.set(e, r);
+      r = cn();
+      Ri.set(e, r);
     }
-    return qt(r, t, n);
+    return ln(r, t, n);
   };
-  dr = (e, t, n) => {
-    if (!ai(e)) return { hit: false };
-    const r = ci(e, n, false);
+  Cr = (e, t, n) => {
+    if (!Si(e)) return { hit: false };
+    const r = Ci(e, n, false);
     if (!r?.has(t)) return { hit: false };
     return {
       hit: true,
       content: r.get(t)
     };
   };
-  lt = (e, t, n, r) => {
-    if (!ai(e)) return n;
-    const s = ci(e, r, true);
-    if (s.size >= Zc) s.clear();
+  It = (e, t, n, r) => {
+    if (!Si(e)) return n;
+    const s = Ci(e, r, true);
+    if (s.size >= Ol) s.clear();
     s.set(t, n);
-    Jc?.push({
+    vl?.push({
       dictionary: e,
       cacheKey: t,
       content: n,
@@ -447,14 +447,14 @@ var Xt = f(() => {
     });
     return n;
   };
-  Jc = null;
+  vl = null;
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getCondition.mjs
-var Qt;
-var ur = f(() => {
+var un;
+var Or = f(() => {
   o();
-  Qt = (e, t) => {
+  un = (e, t) => {
     const n = Object.keys(e);
     const r = n[n.length - 1];
     return e[`${t}`] ?? e.fallback ?? e[r];
@@ -462,76 +462,145 @@ var ur = f(() => {
 });
 
 // node_modules/@intlayer/types/dist/esm/nodeType.mjs
-var S, M, w, B, $, V, ee, te, se, dt, li, di, x, k, fr, pr, mr, G, Y, ui, fi, U;
-var C = f(() => {
+var C, $, H, G, K, F, de, ue, Z, Ze, Oi, vi, P, M, V, B, re, Di, fn, LN, w, vr, oe, fe, bi, W, pn, Dl, Pi;
+var L = f(() => {
   o();
-  S = "translation";
-  M = "enumeration";
-  w = "plural";
-  B = "condition";
-  $ = "insertion";
-  V = "file";
-  ee = "object";
-  te = "array";
-  se = "nested";
-  dt = "reactNode";
-  li = "preactNode";
-  di = "solidNode";
-  x = "markdown";
-  k = "html";
-  fr = "text";
-  pr = "number";
-  mr = "boolean";
-  G = "gender";
-  Y = "select";
-  ui = "null";
-  fi = "unknown";
-  U = (e, t, n) => ({
-    ...n,
-    nodeType: e,
-    [e]: t
-  });
+  C = "translation";
+  $ = "enumeration";
+  H = "plural";
+  G = "condition";
+  K = "insertion";
+  F = "file";
+  de = "object";
+  ue = "array";
+  Z = "nested";
+  Ze = "reactNode";
+  Oi = "preactNode";
+  vi = "solidNode";
+  P = "markdown";
+  M = "html";
+  V = "gender";
+  B = "select";
+  re = {
+    [C]: "$t",
+    [$]: "$enu",
+    [G]: "$cond",
+    [K]: "$insert",
+    [P]: "$md",
+    [M]: "$html",
+    [F]: "$file",
+    [Z]: "$nest",
+    [H]: "$plural",
+    [B]: "$select",
+    [V]: "$gender",
+    [Ze]: "$react",
+    [Oi]: "$preact",
+    [vi]: "$solid"
+  };
+  Di = {
+    $t: C,
+    $enu: $,
+    $cond: G,
+    $insert: K,
+    $md: P,
+    $html: M,
+    $file: F,
+    $nest: Z,
+    $plural: H,
+    $select: B,
+    $gender: V,
+    $react: Ze,
+    $preact: Oi,
+    $solid: vi
+  };
+  fn = {
+    variable: "$variable",
+    path: "$path",
+    fields: "$fields",
+    metadata: "$metadata",
+    tags: "$tags",
+    content: "$content",
+    fixedPath: "$fixedPath"
+  };
+  LN = {
+    [H]: ["variable"],
+    [B]: ["variable"],
+    [Z]: ["path"],
+    [K]: ["fields"],
+    [P]: ["metadata", "tags"],
+    [M]: ["tags"],
+    [F]: ["content", "fixedPath"]
+  };
+  w = (e, t, n) => {
+    const r = { [re[e]]: t };
+    for (const s in n) {
+      const i = n[s];
+      if (i !== void 0) {
+        r[`${"$"}${s}`] = i;
+      }
+    }
+    return r;
+  };
+  vr = 36;
+  oe = (e) => {
+    if (typeof e !== "object" || e === null) return void 0;
+    for (const t in e) {
+      if (t.charCodeAt(0) !== vr) return void 0;
+      const n = Di[t];
+      if (n !== void 0) return n;
+    }
+    return void 0;
+  };
+  fe = (e, t) => typeof e === "object" && e !== null && re[t] in e;
+  bi = (e) => Object.hasOwn(Di, e);
+  W = (e, t) => e[re[t]];
+  pn = (e, t) => e[fn[t]];
+  Dl = (e) => e.charCodeAt(0) === vr && e.charCodeAt(1) === vr;
+  Pi = (e) => Dl(e) ? e.slice("$".length) : e;
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getContent/deepTransform.mjs
-var gr, le;
-var ut = f(() => {
+var Dr, bl, he;
+var Lt = f(() => {
   o();
-  C();
-  gr = (e, t, n) => ({
+  L();
+  L();
+  Dr = (e, t, n) => ({
     ...e,
     children: t,
     keyPath: [...e.keyPath, n]
   });
-  le = (e, t) => {
-    for (const r of t.plugins ?? []) if (r.canHandle(e)) return r.transform(e, t, le);
+  bl = (e) => typeof Node !== "undefined" && e instanceof Node;
+  he = (e, t) => {
+    for (const r of t.plugins ?? []) if (r.canHandle(e)) return r.transform(e, t, he);
     if (e === null || typeof e !== "object") return e;
-    if (e.$$typeof !== void 0 || e.__v_isVNode !== void 0 || e._isVNode !== void 0 || e.isJSX !== void 0) return e;
-    if (Array.isArray(e)) return e.map((r, s) => le(r, gr(t, r, {
-      type: te,
+    if (e.$$typeof !== void 0 || e.__v_isVNode !== void 0 || e._isVNode !== void 0 || e.isJSX !== void 0 || bl(e)) return e;
+    if (Array.isArray(e)) return e.map((r, s) => he(r, Dr(t, r, {
+      type: ue,
       key: s
     })));
     const n = {};
     for (const r in e) {
       const s = {
-        type: ee,
+        type: de,
         key: r
       };
+      const i = t.keepEscapedFields ? r : Pi(r);
       if (t.eager) {
-        n[r] = le(e[r], gr(t, e[r], s));
+        n[i] = he(e[r], Dr(t, e[r], s));
         continue;
       }
-      Object.defineProperty(n, r, {
+      Object.defineProperty(n, i, {
         enumerable: true,
         configurable: true,
         get: function() {
-          const i = le(e[r], gr(t, e[r], s));
-          Object.defineProperty(this, r, {
-            value: i,
+          const a = he(e[r], Dr(t, e[r], s));
+          Object.defineProperty(this, i, {
+            value: a,
             enumerable: true,
             configurable: true
           });
-          return i;
+          return a;
         }
       });
     }
@@ -540,115 +609,115 @@ var ut = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getLocalizedMetadata.mjs
-var Zt = f(() => {
+var mn = f(() => {
   o();
-  C();
+  L();
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/qualifiedDictionary.mjs
-var en, el, pi, tl, Er, Jt, _r, Be;
-var de = f(() => {
+var En, Pl, Mi, Ml, br, gn, Pr, Je;
+var ye = f(() => {
   o();
-  en = "default";
-  el = /[^A-Za-z0-9._&=-]/g;
-  pi = /[^A-Za-z0-9._-]/g;
-  tl = (e) => `%${e.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`;
-  Er = (e, t) => {
+  En = "default";
+  Pl = /[^A-Za-z0-9._&=-]/g;
+  Mi = /[^A-Za-z0-9._-]/g;
+  Ml = (e) => `%${e.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")}`;
+  br = (e, t) => {
     if (e === "") return "%";
-    const n = e.replace(t, tl);
+    const n = e.replace(t, Ml);
     if (n === "." || n === "..") return n.replace(/\./g, "%002E");
     return n;
   };
-  Jt = (e) => {
-    if (e === void 0) return en;
-    if (typeof e === "string") return Er(e, el);
-    return Object.keys(e).sort().map((t) => `${Er(t, pi)}=${Er(String(e[t]), pi)}`).join("&");
+  gn = (e) => {
+    if (e === void 0) return En;
+    if (typeof e === "string") return br(e, Pl);
+    return Object.keys(e).sort().map((t) => `${br(t, Mi)}=${br(String(e[t]), Mi)}`).join("&");
   };
-  _r = (e) => {
-    if (!Array.isArray(e)) return [Jt(e)];
-    if (e.length === 0) return [en];
-    return e.map(Jt);
+  Pr = (e) => {
+    if (!Array.isArray(e)) return [gn(e)];
+    if (e.length === 0) return [En];
+    return e.map(gn);
   };
-  Be = (e) => {
+  Je = (e) => {
     if (!e) return "";
     return Object.keys(e).filter((t) => t !== "locale" && e[t] !== void 0).sort().map((t) => {
       const n = e[t];
-      return `${t}:${t === "variant" ? _r(n).join(",") : String(n)}`;
+      return `${t}:${t === "variant" ? Pr(n).join(",") : String(n)}`;
     }).join("|");
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveFetch.mjs
-var hr = f(() => {
+var Mr = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveSyncURL.mjs
-var _e = f(() => {
+var Re = f(() => {
   o();
-  R();
+  S();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveStore.mjs
-var he = f(() => {
+var Se = f(() => {
   o();
-  hr();
-  _e();
+  Mr();
+  Re();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveBootSnapshot.mjs
-var yr = f(() => {
+var wr = f(() => {
   o();
-  he();
+  Se();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/parseEventStream.mjs
-var Tr = f(() => {
+var xr = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveConnection.mjs
-var uI;
-var pt = f(() => {
+var eI;
+var St = f(() => {
   o();
-  yr();
-  hr();
-  he();
-  _e();
-  Tr();
-  uI = Promise.resolve();
+  wr();
+  Mr();
+  Se();
+  Re();
+  xr();
+  eI = Promise.resolve();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/liveTransfer.mjs
-var nn = f(() => {
+var hn = f(() => {
   o();
-  pt();
-  he();
-  _e();
+  St();
+  Se();
+  Re();
 });
 
 // node_modules/@intlayer/core/dist/esm/live/resolveLiveDictionary.mjs
-var Ir = f(() => {
+var Ur = f(() => {
   o();
-  pt();
-  he();
-  _e();
-  nn();
+  St();
+  Se();
+  Re();
+  hn();
 });
 
 // node_modules/@intlayer/core/dist/esm/transpiler/plural/plural.mjs
-var Nr;
-var Lr = f(() => {
+var Hr;
+var Fr = f(() => {
   o();
-  C();
-  Nr = (e, t) => U(w, e, t?.variable ? { variable: t.variable } : void 0);
+  L();
+  Hr = (e, t) => w(H, e, t?.variable ? { variable: t.variable } : void 0);
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getEnumeration.mjs
-var hi, rn;
-var Rr = f(() => {
+var Hi, yn;
+var Br = f(() => {
   o();
-  hi = (e, t) => {
+  Hi = (e, t) => {
     const n = Object.keys(e);
     for (const r of n) {
       const s = !r.startsWith(">") && !r.startsWith("<") && !r.startsWith("=") && parseFloat(r) === t || r.startsWith("=") && parseFloat(r.slice(1)) === t;
@@ -659,52 +728,52 @@ var Rr = f(() => {
       if (s || i || a || l || d) return r;
     }
   };
-  rn = (e, t) => {
-    return e[hi(e, t) ?? "fallback"];
+  yn = (e, t) => {
+    return e[Hi(e, t) ?? "fallback"];
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getGender.mjs
-var Sr = f(() => {
+var Yr = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getInsertion.mjs
-var mt = f(() => {
+var Ct = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/colors.mjs
-var Ge, Cr, Or, yi, vr, Ti;
-var gt = f(() => {
+var et, $r, Gr, Fi, Kr, Bi;
+var Ot = f(() => {
   o();
-  Ge = "\x1B[0m";
-  Cr = "\x1B[38;5;239m";
-  Or = "\x1B[34m";
-  yi = "\x1B[31m";
-  vr = "\x1B[32m";
-  Ti = "\x1B[38;5;3m";
+  et = "\x1B[0m";
+  $r = "\x1B[38;5;239m";
+  Gr = "\x1B[34m";
+  Fi = "\x1B[31m";
+  Kr = "\x1B[32m";
+  Bi = "\x1B[38;5;3m";
 });
 
 // node_modules/@intlayer/config/dist/esm/logger.mjs
-var Ai, Il, Nl, on, Ye, sn, HI, FI, BI;
-var Ke = f(() => {
+var Yi, ed, td, Tn, tt, An, CI, OI, vI;
+var nt = f(() => {
   o();
-  gt();
-  Il = (e) => {
-    if (typeof Ai !== "undefined") return Ai;
+  Ot();
+  ed = (e) => {
+    if (typeof Yi !== "undefined") return Yi;
     return e;
   };
-  Nl = (e, t) => {
+  td = (e, t) => {
     const n = t?.config ?? {};
     const r = n.mode ?? "default";
     if (r === "disabled" || t?.isVerbose && r !== "verbose") return;
-    const s = Il(n.prefix);
+    const s = ed(n.prefix);
     const i = s ? [s, ...[e].flat()] : [e].flat();
     const a = t?.level ?? "info";
     (n[a] ?? console[a] ?? n.log ?? console.log)(...i);
   };
-  on = (e, t) => (n, r) => Nl(n, {
+  Tn = (e, t) => (n, r) => td(n, {
     ...r ?? {},
     config: {
       ...e?.log,
@@ -712,92 +781,92 @@ var Ke = f(() => {
       ...r?.config ?? {}
     }
   });
-  Ye = (e, t, n) => t && typeof window === "undefined" ? `${t}${e}${n ? typeof n === "boolean" ? Ge : n : Ge}` : e;
-  sn = (e, t = Ti, n = Ge) => [e].flat().map((r) => Ye(r, t, n)).join(`, `);
-  HI = Ye("\u2717", yi);
-  FI = Ye("\u2713", vr);
-  BI = Ye("\u23F2", Or);
+  tt = (e, t, n) => t && typeof window === "undefined" ? `${t}${e}${n ? typeof n === "boolean" ? et : n : et}` : e;
+  An = (e, t = Bi, n = et) => [e].flat().map((r) => tt(r, t, n)).join(`, `);
+  CI = tt("\u2717", Fi);
+  OI = tt("\u2713", Kr);
+  vI = tt("\u23F2", Gr);
 });
 
 // ../../dictionary/app.json
-var Ni;
-var Ii = f(() => {
-  Ni = { key: "app", content: { nodeType: "translation", translation: { en: { description: "No bundler. Module resolution is handled entirely by the browser via an import map generated from the Intlayer configuration.", langLabel: "Language", title: "Hello from Vanilla JS + Intlayer!" }, fr: { description: "Aucun bundler. La r\xE9solution des modules est enti\xE8rement g\xE9r\xE9e par le navigateur via une import map g\xE9n\xE9r\xE9e depuis la configuration Intlayer.", langLabel: "Langue", title: "Bonjour depuis Vanilla JS + Intlayer !" }, es: { description: "Sin empaquetador. La resoluci\xF3n de m\xF3dulos es completamente manejada por el navegador mediante un mapa de importaciones generado desde la configuraci\xF3n de Intlayer.", langLabel: "Idioma", title: "\xA1Hola desde Vanilla JS + Intlayer!" } } }, localIds: ["app::local::src/app.content.mjs"] };
+var Gi;
+var $i = f(() => {
+  Gi = { key: "app", content: { $t: { en: { description: "No bundler. Module resolution is handled entirely by the browser via an import map generated from the Intlayer configuration.", langLabel: "Language", title: "Hello from Vanilla JS + Intlayer!" }, fr: { description: "Aucun bundler. La r\xE9solution des modules est enti\xE8rement g\xE9r\xE9e par le navigateur via une import map g\xE9n\xE9r\xE9e depuis la configuration Intlayer.", langLabel: "Langue", title: "Bonjour depuis Vanilla JS + Intlayer !" }, es: { description: "Sin empaquetador. La resoluci\xF3n de m\xF3dulos es completamente manejada por el navegador mediante un mapa de importaciones generado desde la configuraci\xF3n de Intlayer.", langLabel: "Idioma", title: "\xA1Hola desde Vanilla JS + Intlayer!" } } }, localIds: ["app::local::src/app.content.mjs"] };
 });
 
 // ../../main/dictionaries.mjs
-var Rl, Dr;
-var Li = f(() => {
+var rd, Vr;
+var Ki = f(() => {
   o();
-  Ii();
-  Rl = {
-    "app": Ni
+  $i();
+  rd = {
+    "app": Gi
   };
-  Dr = () => Rl;
+  Vr = () => rd;
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getIntlayer.mjs
-var Sl, Si, Ri, Ci, Et, an, br;
-var Pr = f(() => {
+var od, Wi, Vi, ji, vt, Nn, Wr;
+var jr = f(() => {
   o();
-  R();
-  Ke();
-  Li();
-  cr();
-  _t();
-  oe();
-  Sl = /* @__PURE__ */ new Set([
+  S();
+  nt();
+  Ki();
+  Rr();
+  Dt();
+  pe();
+  od = /* @__PURE__ */ new Set([
     "hasOwnProperty",
     "isPrototypeOf",
     "propertyIsEnumerable",
     "toLocaleString"
   ]);
-  Si = (e = "") => {
+  Wi = (e = "") => {
     return new Proxy((() => e), { get: (t, n) => {
       if (n === "toJSON" || n === Symbol.toPrimitive || n === "toString" || n === "valueOf") return () => e;
       if (n === "then") return;
-      if (Sl.has(n)) return Object.prototype[n].bind(t);
+      if (od.has(n)) return Object.prototype[n].bind(t);
       if (n === Symbol.iterator) return function* () {
         yield e;
       };
       const r = e ? `${e}.${String(n)}` : String(n);
-      return Si(r);
+      return Wi(r);
     } });
   };
-  Ri = /* @__PURE__ */ new Set();
-  Ci = (e) => {
-    if (!Ri.has(e)) {
-      on({ log: Gt })(typeof window === "undefined" ? `Dictionary ${sn(e)} was not found. Using fallback proxy.` : `Dictionary ${e} was not found. Using fallback proxy.`, { level: "warn" });
-      Ri.add(e);
+  Vi = /* @__PURE__ */ new Set();
+  ji = (e) => {
+    if (!Vi.has(e)) {
+      Tn({ log: en })(typeof window === "undefined" ? `Dictionary ${An(e)} was not found. Using fallback proxy.` : `Dictionary ${e} was not found. Using fallback proxy.`, { level: "warn" });
+      Vi.add(e);
     }
-    return Si(e);
+    return Wi(e);
   };
-  Et = (e, t, n) => {
-    const r = Dr()[e];
-    if (!r && true) return Ci(e);
-    return Z(r, t, n);
+  vt = (e, t, n) => {
+    const r = Vr()[e];
+    if (!r && true) return ji(e);
+    return se(r, t, n);
   };
-  an = (e, t, n) => {
-    const r = Dr()[e];
-    if (!r && true) return Ci(e);
-    const s = ct(t);
-    const i = Z(r, t, n(s));
-    if (s) return zt(i);
-    return zt(i, async () => {
-      const a = await at();
-      return Z(r, ar(t, a), n(a));
+  Nn = (e, t, n) => {
+    const r = Vr()[e];
+    if (!r && true) return ji(e);
+    const s = Nt(t);
+    const i = se(r, t, n(s));
+    if (s) return an(i);
+    return an(i, async () => {
+      const a = await At();
+      return se(r, Lr(t, a), n(a));
     });
   };
-  br = (e, t, n) => an(e, t, () => n);
+  Wr = (e, t, n) => Nn(e, t, () => n);
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getNesting.mjs
-var cn;
-var Mr = f(() => {
+var In;
+var zr = f(() => {
   o();
-  Pr();
-  cn = (e, t, n) => {
-    const r = Et(e, n?.locale, n?.plugins);
+  jr();
+  In = (e, t, n) => {
+    const r = vt(e, n?.locale, n?.plugins);
     if (typeof t === "string") {
       const s = t.split(".");
       let i = r;
@@ -812,60 +881,73 @@ var Mr = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getNesting.optimized.mjs
-var Oi = f(() => {
+var zi = f(() => {
   o();
-  _t();
+  Dt();
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getPlural.mjs
-var wr = f(() => {
+var qr = f(() => {
   o();
-  Q();
+  ne();
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getSelect.mjs
-var xr = f(() => {
+var Xr = f(() => {
   o();
 });
 
-// node_modules/@intlayer/core/dist/esm/interpreter/getTranslation.mjs
-var Cl, vi, Di, ht;
-var kr = f(() => {
+// node_modules/@intlayer/core/dist/esm/utils/canMergeContent.mjs
+var Qr;
+var Zr = f(() => {
   o();
-  C();
-  Cl = /* @__PURE__ */ new Set([
-    M,
-    w,
-    B,
+  L();
+  Qr = (e, t) => {
+    const n = oe(e);
+    return n !== Z && n === oe(t);
+  };
+});
+
+// node_modules/@intlayer/core/dist/esm/interpreter/getTranslation.mjs
+var sd, qi, Xi, bt;
+var Jr = f(() => {
+  o();
+  L();
+  Zr();
+  sd = /* @__PURE__ */ new Set([
+    $,
+    H,
     G,
-    Y
+    V,
+    B
   ]);
-  vi = (e) => {
+  qi = (e) => {
     if (e === null || typeof e !== "object") return false;
     if (typeof e.then === "function") return false;
     if (e.$$typeof !== void 0 || e.__v_isVNode !== void 0 || e._isVNode !== void 0 || e.isJSX !== void 0) return false;
     const t = Object.getPrototypeOf(e);
     return t === Object.prototype || t === null || Array.isArray(e);
   };
-  Di = (e, t) => {
+  Xi = (e, t) => {
     if (e === void 0) return t;
     if (t === void 0) return e;
     if (Array.isArray(e)) return e;
-    if (!vi(e) || !vi(t)) return e;
-    if (Cl.has(e.nodeType)) return e;
+    if (!qi(e) || !qi(t)) return e;
+    if (!Qr(e, t)) return e;
+    if (sd.has(oe(e))) return e;
     let n = e;
     for (const r of Object.keys(t)) {
       const s = t[r];
       if (r === "__proto__" || r === "constructor" || s === void 0) continue;
       const i = e[r];
-      const a = i === void 0 ? s : typeof i === "object" ? Di(i, s) : i;
+      const a = i === void 0 ? s : typeof i === "object" ? Xi(i, s) : i;
       if (a === i) continue;
       if (n === e) n = { ...e };
       n[r] = a;
     }
     return n;
   };
-  ht = (e, t, n) => {
+  bt = (e, t, n) => {
     const r = (l) => e[l];
     const s = r(t);
     if (typeof s === "string") return s;
@@ -891,338 +973,284 @@ var kr = f(() => {
     if (a.length === 0) return void 0;
     if (a.length === 1) return a[0];
     if (Array.isArray(a[0])) return a[0];
-    return a.reduce((l, d) => Di(l, d));
+    return a.reduce((l, d) => Xi(l, d));
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/interpolableNode.mjs
-var Ur = f(() => {
+var eo = f(() => {
   o();
-  C();
-  mt();
+  L();
+  Ct();
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getContent/plugins.mjs
-var W, dn, Hr, Fr, Br, Gr, Yr, Kr, $r, Vr;
-var un = f(() => {
+var z, Rn, to, no, ro, oo, so, io, ao, co;
+var Sn = f(() => {
   o();
-  C();
-  Lr();
-  ur();
-  Rr();
-  Sr();
-  mt();
-  Mr();
-  Oi();
-  wr();
-  xr();
-  kr();
-  Ur();
-  W = {
+  L();
+  L();
+  Fr();
+  Or();
+  Br();
+  Yr();
+  Ct();
+  zr();
+  zi();
+  qr();
+  Xr();
+  Jr();
+  eo();
+  z = {
     id: "fallback-plugin",
     canHandle: () => false,
     transform: (e) => e
   };
-  dn = (e, t) => c.INTLAYER_NODE_TYPE_TRANSLATION === "false" ? W : {
+  Rn = (e, t) => c.INTLAYER_NODE_TYPE_TRANSLATION === "false" ? z : {
     id: "translation-plugin",
-    canHandle: (n) => typeof n === "object" && n?.nodeType === S,
+    canHandle: (n) => fe(n, C),
     transform: (n, r, s) => {
-      const i = ht(n[S] ?? {}, e, t);
+      const i = bt(W(n, C) ?? {}, e, t);
       return s(i, {
         ...r,
         children: i,
         keyPath: [...r.keyPath, {
-          type: S,
+          type: C,
           key: e
         }]
       });
     }
   };
-  Hr = true ? W : {
+  to = true ? z : {
     id: "enumeration-plugin",
-    canHandle: (e) => typeof e === "object" && e?.nodeType === M,
+    canHandle: (e) => fe(e, $),
     transform: (e, t, n) => {
-      const r = e[M];
-      const s = {};
-      for (const i in r) {
-        const a = r[i];
-        s[i] = n(a, {
-          ...t,
-          children: a,
-          keyPath: [...t.keyPath, {
-            type: M,
-            key: i
-          }]
-        });
-      }
-      return (i) => {
-        const a = typeof i === "number" ? i : i.count;
-        const l = rn(s, a);
-        if (isAwaitingValues(l) && typeof i === "object") return l(i);
-        return l;
+      const r = transformCases(e, $, t, n);
+      return (s) => {
+        const i = typeof s === "number" ? s : s.count;
+        const a = yn(r, i);
+        if (isAwaitingValues(a) && typeof s === "object") return a(s);
+        return a;
       };
     }
   };
-  Fr = (e) => true ? W : {
+  no = (e) => true ? z : {
     id: "plural-plugin",
-    canHandle: (t) => typeof t === "object" && t?.nodeType === w,
+    canHandle: (t) => fe(t, H),
     transform: (t, n, r) => {
-      const s = t[w];
-      const i = {};
-      const a = t.variable ?? "count";
-      const l = (n.plugins ?? []).filter((p) => p.id !== "insertion-string-plugin" && p.id !== "plural-string-plugin");
-      const d = {
+      const s = getPluralVariable(t);
+      const i = (n.plugins ?? []).filter((u) => u.id !== "insertion-string-plugin" && u.id !== "plural-string-plugin");
+      const a = {
         id: "plural-string-plugin",
-        canHandle: (p) => typeof p === "string" || Pl(p),
-        transform: (p, m, A) => {
-          if (m.keyPath.slice(n.keyPath.length).some((D) => D.type === $)) return A(p, {
-            ...m,
-            plugins: m.plugins?.filter((D) => D.id !== "plural-string-plugin")
+        canHandle: (u) => typeof u === "string" || dd(u),
+        transform: (u, p, m) => {
+          if (p.keyPath.slice(n.keyPath.length).some((A) => A.type === K)) return m(u, {
+            ...p,
+            plugins: p.plugins?.filter((A) => A.id !== "plural-string-plugin")
           });
-          if (Pl(p)) return (D) => Ml(p, D, m, l, A);
-          const y = A(p, {
-            ...m,
-            children: p,
-            plugins: l.filter((D) => D.id !== "intlayer-node-plugin")
+          if (dd(u)) return (A) => ud(u, A, p, i, m);
+          const h = m(u, {
+            ...p,
+            children: u,
+            plugins: i.filter((A) => A.id !== "intlayer-node-plugin")
           });
-          return (D) => {
-            const N = ln(y, D);
-            return A(N, {
-              ...m,
-              plugins: l,
-              children: N
+          return (A) => {
+            const D = Ln(h, A);
+            return m(D, {
+              ...p,
+              plugins: i,
+              children: D
             });
           };
         }
       };
-      for (const p in s) {
-        const m = s[p];
-        i[p] = r(m, {
-          ...n,
-          children: m,
-          keyPath: [...n.keyPath, {
-            type: w,
-            key: p
-          }],
-          plugins: [d, ...l]
-        });
-      }
-      const u = String(e ?? n.locale ?? "en");
-      return (p) => {
-        const m = typeof p === "number" ? { [a]: p } : p;
-        const A = Number(m[a]);
-        const y = Dl(i, A, u);
-        if (isAwaitingValues(y)) return y(m);
-        return y;
+      const l = transformCases(t, H, {
+        ...n,
+        plugins: [a, ...i]
+      }, r);
+      const d = String(e ?? n.locale ?? "en");
+      return (u) => {
+        const p = typeof u === "number" ? { [s]: u } : u;
+        const m = Number(p[s]);
+        const h = cd(l, m, d);
+        if (isAwaitingValues(h)) return h(p);
+        return h;
       };
     }
   };
-  Br = true ? W : {
+  ro = true ? z : {
     id: "condition-plugin",
-    canHandle: (e) => typeof e === "object" && e?.nodeType === B,
+    canHandle: (e) => fe(e, G),
     transform: (e, t, n) => {
-      const r = e[B];
-      const s = {};
-      for (const i in r) {
-        const a = r[i];
-        s[i] = n(a, {
-          ...t,
-          children: a,
-          keyPath: [...t.keyPath, {
-            type: B,
-            key: i
-          }]
-        });
-      }
+      const r = transformCases(e, G, t, n);
+      return (s) => {
+        const i = typeof s === "boolean" ? s : s.value;
+        const a = un(r, i);
+        if (isAwaitingValues(a) && typeof s === "object") return a(s);
+        return a;
+      };
+    }
+  };
+  oo = true ? z : Yd(Ln);
+  so = true ? z : {
+    id: "gender-plugin",
+    canHandle: (e) => fe(e, V),
+    transform: (e, t, n) => {
+      const r = transformCases(e, V, t, n);
+      return (s) => {
+        const i = typeof s === "object" && s !== null;
+        const a = ad(r, i ? s.gender : s);
+        if (isAwaitingValues(a) && i) return a(s);
+        return a;
+      };
+    }
+  };
+  io = true ? z : {
+    id: "select-plugin",
+    canHandle: (e) => fe(e, B),
+    transform: (e, t, n) => {
+      const r = transformCases(e, B, t, n);
+      const s = pn(e, "variable");
       return (i) => {
-        const a = typeof i === "boolean" ? i : i.value;
-        const l = Qt(s, a);
+        const a = typeof i === "string" ? i : (s !== void 0 ? i?.[s] : void 0) ?? i?.value;
+        const l = ld(r, a);
         if (isAwaitingValues(l) && typeof i === "object") return l(i);
         return l;
       };
     }
   };
-  Gr = true ? W : ld(ln);
-  Yr = true ? W : {
-    id: "gender-plugin",
-    canHandle: (e) => typeof e === "object" && e?.nodeType === G,
-    transform: (e, t, n) => {
-      const r = e[G];
-      const s = {};
-      for (const i in r) {
-        const a = r[i];
-        s[i] = n(a, {
-          ...t,
-          children: a,
-          keyPath: [...t.keyPath, {
-            type: G,
-            key: i
-          }]
-        });
-      }
-      return (i) => {
-        const a = typeof i === "object" && i !== null;
-        const l = vl(s, a ? i.gender : i);
-        if (isAwaitingValues(l) && a) return l(i);
-        return l;
-      };
-    }
-  };
-  Kr = true ? W : {
-    id: "select-plugin",
-    canHandle: (e) => typeof e === "object" && e?.nodeType === Y,
-    transform: (e, t, n) => {
-      const r = e[Y];
-      const s = {};
-      for (const a in r) {
-        const l = r[a];
-        s[a] = n(l, {
-          ...t,
-          children: l,
-          keyPath: [...t.keyPath, {
-            type: Y,
-            key: a
-          }]
-        });
-      }
-      const i = e.variable;
-      return (a) => {
-        const l = typeof a === "string" ? a : (i !== void 0 ? a?.[i] : void 0) ?? a?.value;
-        const d = bl(s, l);
-        if (isAwaitingValues(d) && typeof a === "object") return d(a);
-        return d;
-      };
-    }
-  };
-  $r = (e) => true ? W : {
+  ao = (e) => true ? z : {
     id: "nested-plugin",
-    canHandle: (t) => typeof t === "object" && (t?.nodeType === se || t?.nodeType === "n"),
-    transform: (t, n) => resolveNesting(t[se].dictionaryKey, t[se].path, {
+    canHandle: (t) => fe(t, Z),
+    transform: (t, n) => resolveNesting(W(t, Z), pn(t, "path"), {
       ...n,
       locale: e ?? n.locale
     })
   };
-  Vr = true ? W : {
+  co = true ? z : {
     id: "file-plugin",
-    canHandle: (e) => typeof e === "object" && e?.nodeType === V,
-    transform: (e, t, n) => n(e.content, {
-      ...t,
-      children: e.content
-    })
+    canHandle: (e) => fe(e, F),
+    transform: (e, t, n) => {
+      const r = pn(e, "content");
+      return n(r, {
+        ...t,
+        children: r
+      });
+    }
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getContent/getContent.mjs
-var bi, Pi, Wr, zr, yt;
-var fn = f(() => {
+var Zi, Ji, lo, uo, Pt;
+var Cn = f(() => {
   o();
-  R();
-  oe();
-  ut();
-  un();
-  bi = (e, t) => [
-    dn(e, t ? E.defaultLocale : void 0),
-    Hr,
-    Fr(e),
-    Br,
-    $r(e),
-    Vr,
-    Yr,
-    Kr
+  S();
+  pe();
+  Lt();
+  Sn();
+  Zi = (e, t) => [
+    Rn(e, t ? g.defaultLocale : void 0),
+    to,
+    no(e),
+    ro,
+    ao(e),
+    co,
+    so,
+    io
   ];
-  Pi = (e) => e !== W;
-  Wr = (e = E.defaultLocale, t = true) => [...bi(e, t), Gr].filter(Pi);
-  zr = (e, t) => {
+  Ji = (e) => e !== z;
+  lo = (e = g.defaultLocale, t = true) => [...Zi(e, t), oo].filter(Ji);
+  uo = (e, t) => {
     const n = /* @__PURE__ */ new Map();
     return (r, s = true, i = "") => {
-      const a = X(r);
+      const a = te(r);
       const l = `${a}_${s}_${i}`;
       const d = n.get(l);
       if (d) return d;
       const u = [
         e,
-        ...bi(a, s),
+        ...Zi(a, s),
         ...t
-      ].filter(Pi);
+      ].filter(Ji);
       n.set(l, u);
       return u;
     };
   };
-  yt = (e, t, n = []) => le(e, {
+  Pt = (e, t, n = []) => he(e, {
     ...t,
     plugins: n
   });
 });
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getDictionary.mjs
-var jr, Z;
-var _t = f(() => {
+var fo, se;
+var Dt = f(() => {
   o();
-  R();
-  Zt();
-  de();
-  Ir();
-  Xt();
-  fn();
-  oe();
-  jr = /* @__PURE__ */ new WeakSet();
-  Z = (e, t, n) => {
-    const { locale: r, selector: s } = false ? pn(t) : {
+  S();
+  mn();
+  ye();
+  Ur();
+  dn();
+  Cn();
+  pe();
+  fo = /* @__PURE__ */ new WeakSet();
+  se = (e, t, n) => {
+    const { locale: r, selector: s } = false ? On(t) : {
       locale: t,
       selector: void 0
     };
-    const i = X(r);
-    const a = false ? xl(e, i) : e;
-    const l = lr(i, false ? Be(s) : "");
-    const d = dr(a, l, n);
+    const i = te(r);
+    const a = false ? pd(e, i) : e;
+    const l = Sr(i, false ? Je(s) : "");
+    const d = Cr(a, l, n);
     if (d.hit) return d.content;
-    const u = n ?? Wr(i);
-    const p = false ? wl(a, s) : a;
-    const m = (A) => {
-      if (false) return Mi(A.metadata, i, E.defaultLocale);
-      const y = {
-        dictionaryKey: A.key,
-        dictionaryPath: A.filePath,
+    const u = n ?? lo(i);
+    const p = false ? fd(a, s) : a;
+    const m = (h) => {
+      if (false) return ea(h.metadata, i, g.defaultLocale);
+      const A = {
+        dictionaryKey: h.key,
+        dictionaryPath: h.filePath,
         keyPath: [],
         plugins: u,
-        nestedDictionaries: A.nestedDictionaries,
-        eager: !jr.has(A)
+        nestedDictionaries: h.nestedDictionaries,
+        eager: !fo.has(h)
       };
-      jr.add(A);
+      fo.add(h);
       try {
-        return yt(A.content, y, u);
+        return Pt(h.content, A, u);
       } finally {
-        if (y.eager) jr.delete(A);
+        if (A.eager) fo.delete(h);
       }
     };
-    if (p === null) return lt(a, l, null, n);
-    if (Array.isArray(p)) return lt(a, l, p.map(m), n);
-    return lt(a, l, m(p), n);
+    if (p === null) return It(a, l, null, n);
+    if (Array.isArray(p)) return It(a, l, p.map(m), n);
+    return It(a, l, m(p), n);
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/live/readForRender.mjs
-var qr = f(() => {
+var po = f(() => {
   o();
-  he();
-  _e();
+  Se();
+  Re();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/analytics.mjs
-var Xr = f(() => {
+var mo = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/auth.mjs
-var Qr = f(() => {
+var go = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/content.mjs
-var mn, Ul;
-var Zr = f(() => {
+var vn, gd;
+var Eo = f(() => {
   o();
-  mn = [
+  vn = [
     "node_modules",
     "dist",
     "build",
@@ -1250,21 +1278,21 @@ var Zr = f(() => {
     ".parcel-cache",
     ".git"
   ];
-  Ul = [
-    ...mn.map((e) => `**/${e}/**`),
+  gd = [
+    ...vn.map((e) => `**/${e}/**`),
     "**/*.test.*",
     "**/*.spec.*"
   ];
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/build.mjs
-var Hl;
-var wi = f(() => {
+var Ed;
+var ta = f(() => {
   o();
-  Zr();
-  Hl = [
+  Eo();
+  Ed = [
     "**/*.{tsx,ts,js,mjs,cjs,jsx,vue,svelte,astro}",
-    ...mn.map((e) => `!**/${e}/**`),
+    ...vn.map((e) => `!**/${e}/**`),
     "!**/*.config.*",
     "!**/*.test.*",
     "!**/*.spec.*",
@@ -1276,118 +1304,118 @@ var wi = f(() => {
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/studio.mjs
-var Jr = f(() => {
+var _o = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/compiler.mjs
-var xi = f(() => {
+var na = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/dictionary.mjs
-var Tt;
-var eo = f(() => {
+var Mt;
+var ho = f(() => {
   o();
-  Tt = "__intlayerPreloaded";
+  Mt = "__intlayerPreloaded";
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/editor.mjs
-var to = f(() => {
+var yo = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/internationalization.mjs
-var $e, ne;
-var no = f(() => {
+var rt, ce;
+var To = f(() => {
   o();
-  $e = ["en"];
-  ne = "en";
+  rt = ["en"];
+  ce = "en";
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/liveContent.mjs
-var ro = f(() => {
+var Ao = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/log.mjs
-var ki;
-var oo = f(() => {
+var ra;
+var No = f(() => {
   o();
-  gt();
-  ki = `${Cr}[intlayer] ${Ge}`;
+  Ot();
+  ra = `${$r}[intlayer] ${et}`;
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/routing.mjs
-var so;
-var io = f(() => {
+var Io;
+var Lo = f(() => {
   o();
-  so = "prefix-no-default";
+  Io = "prefix-no-default";
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/system.mjs
-var Ui = f(() => {
+var oa = f(() => {
   o();
 });
 
 // node_modules/@intlayer/config/dist/esm/defaultValues/index.mjs
-var ye = f(() => {
+var Ce = f(() => {
   o();
-  Xr();
-  Qr();
-  wi();
-  Jr();
-  xi();
-  Zr();
-  eo();
-  to();
-  no();
-  ro();
-  oo();
-  io();
-  Ui();
+  mo();
+  go();
+  ta();
+  _o();
+  na();
+  Eo();
+  ho();
+  yo();
+  To();
+  Ao();
+  No();
+  Lo();
+  oa();
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/preloadedDynamicLoader.mjs
-var ao;
-var En = f(() => {
+var Ro;
+var bn = f(() => {
   o();
-  ye();
-  ao = (e, t) => {
+  Ce();
+  Ro = (e, t) => {
     if (typeof e !== "object" || e === null) return void 0;
-    const n = e[Tt];
+    const n = e[Mt];
     if (!n || n.locale !== t) return void 0;
     return n.dictionary;
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/qualifiedDynamicLoader.mjs
-var At = f(() => {
+var wt = f(() => {
   o();
+  Ce();
   ye();
-  de();
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/plainDynamicLoader.mjs
-var td, lo;
-var uo = f(() => {
+var Md, Co;
+var Oo = f(() => {
   o();
-  R();
-  En();
-  At();
-  td = (e) => {
+  S();
+  bn();
+  wt();
+  Md = (e) => {
     const t = [];
     const n = (r) => {
       if (r && !t.includes(r)) t.push(r);
     };
     n(e);
     n(e.split("-")[0]);
-    n(E.defaultLocale);
-    n(E.defaultLocale?.split("-")[0]);
+    n(g.defaultLocale);
+    n(g.defaultLocale?.split("-")[0]);
     return t;
   };
-  lo = (e, t) => {
-    for (const n of td(t)) {
+  Co = (e, t) => {
+    for (const n of Md(t)) {
       const r = e[n];
       if (typeof r === "function") return {
         locale: n,
@@ -1398,18 +1426,19 @@ var uo = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/dictionaryManipulator/dynamicDictionary.mjs
-var hn, Bi, Gi, Yi, Ki, It, po, Nt;
-var mo = f(() => {
+var Mn, aa, ca, la, da, xt, Do, kt;
+var bo = f(() => {
   o();
-  oe();
-  qr();
-  uo();
-  En();
-  de();
-  At();
-  hn = (e) => {
+  L();
+  pe();
+  po();
+  Oo();
+  bn();
+  ye();
+  wt();
+  Mn = (e) => {
     const t = e.localeOrSelector ?? void 0;
-    const { locale: n, selector: r } = false ? pn(_n({
+    const { locale: n, selector: r } = false ? On(Pn({
       ...e,
       localeOrSelector: t
     })) : {
@@ -1417,17 +1446,17 @@ var mo = f(() => {
       selector: void 0
     };
     return {
-      locale: X(n),
+      locale: te(n),
       selector: r
     };
   };
-  Bi = (e, t) => false ? {
+  aa = (e, t) => false ? {
     locale: e,
     metadataOnly: true
   } : e;
-  Gi = (e, t, n, r) => {
-    if (false) return rd(e, t, n, r);
-    const s = lo(e, n);
+  ca = (e, t, n, r) => {
+    if (false) return xd(e, t, n, r);
+    const s = Co(e, n);
     if (!s) return {
       itemAxisOpen: false,
       missed: true,
@@ -1439,47 +1468,47 @@ var mo = f(() => {
       chunks: [{
         cacheKey: `${t}.${s.locale}`,
         loader: s.loader,
-        preloaded: ao(e, s.locale)
+        preloaded: Ro(e, s.locale)
       }]
     };
   };
-  Yi = (e, t, n) => {
+  la = (e, t, n) => {
     const { loaderMap: r, locale: s, selector: i, transform: a } = e;
-    if (false) return od(n[0], r[gn], i);
-    const l = Bi(s, i);
+    if (false) return kd(n[0], r[Dn], i);
+    const l = aa(s, i);
     const d = (p) => a(p, l);
     if (t.itemAxisOpen) return n.map(d);
     const [u] = n;
     return u ? d(u) : null;
   };
-  Ki = (e) => e.itemAxisOpen ? [] : null;
-  It = async (e) => {
+  da = (e) => e.itemAxisOpen ? [] : null;
+  xt = async (e) => {
     const { loaderMap: t, key: n, locale: r, selector: s } = e;
-    const i = Gi(t, n, r, s);
-    if (i.missed) return Ki(i);
+    const i = ca(t, n, r, s);
+    if (i.missed) return da(i);
     const a = await Promise.all(i.chunks.map((l) => l.preloaded ?? l.loader()));
-    return Yi(e, i, a);
+    return la(e, i, a);
   };
-  po = (e) => {
+  Do = (e) => {
     const t = /* @__PURE__ */ new WeakMap();
     const n = ({ locale: l, selector: d, liveVersion: u }) => {
-      const p = false ? `${l}|${Be(d)}` : l;
+      const p = false ? `${l}|${Je(d)}` : l;
       return u === void 0 ? p : `${p}|${u}`;
     };
-    const r = ({ liveVersion: l, resolveLiveDictionary: d }) => true ? e : (u, p) => nd(() => e(u, p), l, d);
+    const r = ({ liveVersion: l, resolveLiveDictionary: d }) => true ? e : (u, p) => wd(() => e(u, p), l, d);
     const s = (l) => {
       const d = l.resolveLiveDictionary ? void 0 : t.get(l.loaderMap)?.get(n(l))?.settled;
       if (d) return d;
-      const u = Gi(l.loaderMap, l.key, l.locale, l.selector);
-      if (u.missed) return { content: Ki(u) };
+      const u = ca(l.loaderMap, l.key, l.locale, l.selector);
+      if (u.missed) return { content: da(u) };
       if (!u.chunks.every((p) => p.preloaded)) return void 0;
-      return { content: Yi({
+      return { content: la({
         ...l,
         transform: r(l)
       }, u, u.chunks.map((p) => p.preloaded)) };
     };
     const i = (l) => {
-      if (l.resolveLiveDictionary) return It({
+      if (l.resolveLiveDictionary) return xt({
         ...l,
         transform: r(l)
       });
@@ -1488,38 +1517,38 @@ var mo = f(() => {
       const u = n(l);
       const p = d.get(u);
       if (p) return p.promise;
-      const m = { promise: It({
+      const m = { promise: xt({
         ...l,
         transform: r(l)
       }) };
       d.set(u, m);
-      m.promise.then((A) => {
-        m.settled = { content: A };
+      m.promise.then((h) => {
+        m.settled = { content: h };
       }, () => d.delete(u));
       return m.promise;
     };
     const a = (l, d) => {
       let u;
-      return (p, m, A) => {
-        const y = {
+      return (p, m, h) => {
+        const A = {
           loaderMap: l,
           key: d,
           liveVersion: p.liveVersion,
           resolveLiveDictionary: p.resolveLiveDictionary,
-          ...hn({
+          ...Mn({
             ...p,
             dictionaryKey: d
           })
         };
-        u = y;
-        const D = s(y);
+        u = A;
+        const D = s(A);
         if (D) return D;
-        i(y).then((N) => {
-          if (u === y) m(N);
+        i(A).then((N) => {
+          if (u === A) m(N);
         }, (N) => {
-          if (u !== y) return;
-          if (!A) throw N;
-          A(N);
+          if (u !== A) return;
+          if (!h) throw N;
+          h(N);
         });
       };
     };
@@ -1529,31 +1558,31 @@ var mo = f(() => {
       createReader: a
     };
   };
-  Nt = new Proxy(function e() {
+  kt = new Proxy(function e() {
   }, {
     get: (e, t) => {
       if (t === Symbol.toPrimitive || t === "toString" || t === "valueOf") return () => "";
       if (t === Symbol.iterator) return () => [][Symbol.iterator]();
-      if (t === "then" || t === "nodeType" || typeof t === "string" && t.startsWith("_$")) return;
-      return Nt;
+      if (t === "then" || t === "nodeType" || typeof t === "string" && bi(t) || typeof t === "string" && t.startsWith("_$")) return;
+      return kt;
     },
-    apply: () => Nt,
+    apply: () => kt,
     construct: () => ({})
   });
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/checkIsURLAbsolute.mjs
-var j;
-var Te = f(() => {
+var J;
+var Oe = f(() => {
   o();
-  j = (e) => /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(e);
+  J = (e) => /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(e);
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/getCookie.mjs
-var ze;
-var Rn = f(() => {
+var it;
+var Bn = f(() => {
   o();
-  ze = (e, t) => {
+  it = (e, t) => {
     try {
       const n = t ?? (typeof document !== "undefined" ? document.cookie : "");
       if (!n) return void 0;
@@ -1577,10 +1606,10 @@ var Rn = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/parseYaml.mjs
-var jd, Bo;
-var Go = f(() => {
+var Su, Cu, Sa, Ca, Ou, rs;
+var os = f(() => {
   o();
-  jd = /* @__PURE__ */ new Set([
+  Su = /* @__PURE__ */ new Set([
     "true",
     "false",
     "null",
@@ -1593,8 +1622,19 @@ var Go = f(() => {
     "Infinity",
     "-Infinity"
   ]);
-  Bo = (e) => {
-    const t = e.trim();
+  Cu = {
+    n: "\n",
+    t: "	",
+    r: "\r",
+    b: "\b",
+    f: "\f",
+    "0": "\0"
+  };
+  Sa = /x([\da-f]{2})|u([\da-f]{4})|U(0010[\da-f]{4}|000[\da-f]{5})/iy;
+  Ca = /([|>])([-+\d]*)[ \t]*(?:#[^\n]*)?(?=\n|$)/y;
+  Ou = (e) => /:(?:\s|$)/.test(e);
+  rs = (e) => {
+    const t = e.replace(/\r\n?/g, "\n").trim();
     if (!t) return null;
     let n = 0;
     const r = () => t[n];
@@ -1603,254 +1643,293 @@ var Go = f(() => {
     const a = () => {
       while (!i() && " \n	\r".includes(r())) n++;
     };
-    const l = (h) => {
-      s();
-      let g = "";
+    const l = () => {
+      while (!i() && " 	".includes(r())) n++;
+    };
+    const d = () => {
+      while (!i() && r() !== "\n") n++;
+    };
+    const u = () => r() === "-" && (n + 1 >= t.length || " 	\n".includes(t.charAt(n + 1)));
+    const p = () => {
       while (!i()) {
-        const I = s();
-        if (I === h) return g;
-        if (I === "\\" && !i()) g += s();
-        else g += I;
+        const y = n;
+        l();
+        if (r() === "#") d();
+        if (r() === "\n" || r() === "\r") {
+          while (!i() && "\r\n".includes(r())) n++;
+          continue;
+        }
+        n = y;
+        return;
+      }
+    };
+    const m = (y) => {
+      s();
+      let _ = "";
+      while (!i()) {
+        const R = s();
+        if (R === y) {
+          if (y === '"' || r() !== "'") return _;
+          _ += s();
+        } else if (R === "\\" && !i()) _ += y === '"' ? h() : s();
+        else _ += R;
       }
       throw new SyntaxError("Unterminated string");
     };
-    const d = (h) => {
-      const g = n;
-      while (!i() && !h.includes(r())) n++;
-      return t.slice(g, n).trim();
-    };
-    const u = (h) => {
-      if (jd.has(h) || /^0x[0-9a-fA-F]+$/.test(h) || h.startsWith("#")) return h;
-      if (/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(h)) {
-        if (h === "3.14159265359") return Math.PI;
-        return Number(h);
+    const h = () => {
+      Sa.lastIndex = n;
+      const y = Sa.exec(t);
+      if (y) {
+        n += y[0].length;
+        return String.fromCodePoint(Number.parseInt(y[0].slice(1), 16));
       }
-      return h;
+      const _ = s();
+      return Cu[_] ?? _;
     };
-    const p = (h) => {
+    const A = (y) => {
+      Ca.lastIndex = n;
+      const _ = Ca.exec(t);
+      if (!_) return void 0;
+      const [R, Q, x = ""] = _;
+      const ae = [];
+      n += R.length + 1;
+      while (!i()) {
+        const be = t.indexOf("\n", n);
+        const Pe = t.slice(n, be === -1 ? t.length : be);
+        if (Pe.trim() && Pe.search(/[^ ]/) <= y) break;
+        ae.push(Pe);
+        n += Pe.length + 1;
+      }
+      const Ve = Number(x.replace(/\D/g, ""));
+      const De = Ve ? Math.max(y, 0) + Ve : ae.find((be) => be.trim())?.search(/[^ ]/) ?? 0;
+      const Jt = ae.map((be) => be.slice(De)).join("\n");
+      const We = Jt.replace(/\n+$/, "");
+      const Et = !i() || /\n\s*$/.test(e);
+      const je = Q === ">" ? We.replace(/([^\n])\n(\n*)(?=[^\s])/g, (be, Pe, ii) => ii ? `${Pe}${ii}` : `${Pe} `) : We;
+      if (x.includes("-") || !We) return je;
+      if (x.includes("+")) return `${je}${Jt.slice(We.length)}${Et ? "\n" : ""}`;
+      return Et ? `${je}
+` : je;
+    };
+    const D = (y) => {
+      const _ = n;
+      while (!i() && !y.includes(r())) n++;
+      return t.slice(_, n).trim();
+    };
+    const N = (y) => {
+      if (Su.has(y) || /^0x[0-9a-fA-F]+$/.test(y) || y.startsWith("#")) return y;
+      if (/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(y)) {
+        if (y === "3.14159265359") return Math.PI;
+        return Number(y);
+      }
+      return y;
+    };
+    const I = (y) => {
       a();
       if (i()) throw new SyntaxError("Unexpected end of input");
-      const g = r();
-      if (g === "[") return m();
-      if (g === "{") return P();
-      if (g === '"' || g === "'") return l(g);
-      const I = d(h);
-      if (!I) throw new SyntaxError("Empty token");
-      return u(I);
+      const _ = r();
+      if (_ === "[") return b();
+      if (_ === "{") return X();
+      if (_ === '"' || _ === "'") return m(_);
+      const R = D(y);
+      if (!R) throw new SyntaxError("Empty token");
+      return N(R);
     };
-    const m = () => {
+    const b = () => {
       s();
-      const h = [];
+      const y = [];
       a();
       if (r() === "]") {
         s();
-        return h;
+        return y;
       }
       while (true) {
         a();
-        h.push(p(",]"));
+        y.push(I(",]"));
         a();
-        const g = s();
-        if (g === "]") break;
-        if (g !== ",") throw new SyntaxError("Expected ',' or ']' after array element");
+        const _ = s();
+        if (_ === "]") break;
+        if (_ !== ",") throw new SyntaxError("Expected ',' or ']' after array element");
         a();
         if (r() === "]") throw new SyntaxError("Trailing comma in array");
       }
-      return h;
+      return y;
     };
-    const A = () => {
-      const h = y();
+    const E = () => {
+      const y = v();
       s();
       a();
-      const g = r();
-      if (g === "{") return P();
-      if (g === '"' || g === "'") return l(g);
-      const I = t.indexOf("\n", n);
-      const v = t.slice(n, I === -1 ? t.length : I);
-      if (/:/.test(v)) return D(h);
-      return u(d("\n"));
+      const _ = r();
+      if (_ === "{") return X();
+      if (_ === '"' || _ === "'") {
+        const ae = n;
+        const Ve = m(_);
+        if (r() !== ":") return Ve;
+        n = ae;
+        return j(y);
+      }
+      const R = A(y);
+      if (R !== void 0) return R;
+      const Q = t.indexOf("\n", n);
+      const x = t.slice(n, Q === -1 ? t.length : Q);
+      if (Ou(x)) return j(y);
+      return N(D("\n"));
     };
-    const y = () => {
-      const h = t.lastIndexOf("\n", n - 1) + 1;
-      let g = 0;
-      for (let I = h; I < n && t[I] === " "; I++) g++;
-      return g;
+    const v = () => {
+      const y = t.lastIndexOf("\n", n - 1) + 1;
+      let _ = 0;
+      for (let R = y; R < n && t[R] === " "; R++) _++;
+      return _;
     };
-    const D = (h = y()) => {
-      const g = {};
+    const _e = (y) => {
+      const _ = r();
+      if (_ === '"' || _ === "'") {
+        const Q = m(_);
+        d();
+        return Q;
+      }
+      if (_ === "[") return b();
+      if (_ === "{") return X();
+      const R = A(y);
+      if (R !== void 0) {
+        if (!i()) n--;
+        return R;
+      }
+      return N(D("\n").replace(/[ \t]+#.*$/, "").trim());
+    };
+    const j = (y = v()) => {
+      const _ = {};
       while (!i()) {
-        const I = n;
-        const v = I === 0 || t[I - 1] === "\n";
+        p();
+        const R = n;
+        const Q = R === 0 || t[R - 1] === "\n";
         a();
-        const b = y();
-        if (v && b <= h) {
-          n = I;
+        const x = v();
+        if (Q && x <= y) {
+          n = R;
           break;
         }
-        if (r() === "-" || i()) {
-          n = I;
+        if (u() || i()) {
+          n = R;
           break;
         }
-        const ge = r();
-        const we = ge === '"' || ge === "'" ? l(ge) : d(":");
-        if (i() || s() !== ":") break;
-        a();
-        if (r() === "\n") {
+        const ae = r();
+        const Ve = n - (t.lastIndexOf("\n", n - 1) + 1);
+        const De = ae === '"' || ae === "'" ? m(ae) : D(":\n");
+        if (s() !== ":") throw new SyntaxError("Expected ':' after key");
+        l();
+        if (r() === "#") d();
+        if (i()) {
+          _[De] = "";
+          break;
+        }
+        if (r() === "\n" || r() === "\r") {
+          while (!i() && r() === "\r") s();
           s();
-          const rt = n;
-          a();
-          const Ft = y();
-          if (r() === "-") {
-            g[we] = N();
+          const Jt = n;
+          p();
+          l();
+          const We = v();
+          if (u()) {
+            _[De] = U();
             continue;
-          } else if (Ft > b) {
-            const Bt = t.indexOf("\n", n);
-            const Hc = t.slice(n, Bt === -1 ? t.length : Bt);
-            if (/:/.test(Hc)) {
-              g[we] = D(b);
+          } else if (We > x) {
+            const Et = t.indexOf("\n", n);
+            const je = t.slice(n, Et === -1 ? t.length : Et);
+            if (/:/.test(je)) {
+              _[De] = j(x);
               continue;
             }
           }
-          n = rt;
-          g[we] = "";
+          n = Jt;
+          _[De] = "";
           continue;
         }
-        g[we] = u(d("\n"));
+        _[De] = _e(Ve);
+        l();
         if (r() === "\n") s();
       }
-      return g;
+      return _;
     };
-    const N = () => {
-      const h = [];
-      const g = y();
+    const U = () => {
+      const y = [];
+      const _ = v();
       while (!i()) {
+        const R = n;
         while (!i() && " \n	\r".includes(r()) && r() !== "-") s();
-        if (i() || y() < g || r() !== "-") break;
-        h.push(A());
+        if (i() || v() < _ || r() !== "-") {
+          n = R;
+          break;
+        }
+        y.push(E());
       }
-      return h;
+      return y;
     };
-    const L = (h) => {
-      const g = {};
-      a();
-      while (!i() && !h.includes(r())) {
-        const I = r();
-        const v = I === '"' || I === "'" ? l(I) : d(`:
-${h}`);
-        if (!v) return g;
-        if (i() || s() !== ":") throw new SyntaxError("Expected ':' after key");
-        if (r() === " ") s();
-        while (!i() && " 	".includes(r())) s();
-        if (i()) {
-          g[v] = "";
-          return g;
-        }
-        if (r() === "\n") {
-          s();
-          const ge = n;
-          a();
-          const we = y();
-          if (r() === "-") {
-            g[v] = N();
-            a();
-            continue;
-          } else if (h === "" && we > 0) {
-            const Ft = t.indexOf("\n", n);
-            const Bt = t.slice(n, Ft === -1 ? t.length : Ft);
-            if (/:/.test(Bt)) {
-              g[v] = D(0);
-              a();
-              continue;
-            }
-          }
-          n = ge;
-          a();
-          const rt = r();
-          g[v] = "";
-          if (rt && !h.includes(rt) && rt !== "-") continue;
-          return g;
-        }
-        g[v] = p(h.includes("}") ? `,
-${h}` : `
-${h}`);
-        if (i()) return g;
-        const b = r();
-        if (b === "," || b === "\n") {
-          s();
-          a();
-          continue;
-        }
-        if (" 	".includes(b)) {
-          while (!i() && " 	".includes(r())) s();
-          if (r() === "\n") {
-            s();
-            a();
-            continue;
-          }
-          if (i() || h.includes(r())) return g;
-          continue;
-        }
-        if (h.includes(b)) return g;
-      }
-      return g;
-    };
-    const P = () => {
+    const X = () => {
+      const y = {};
       s();
       a();
-      if (r() === "}") {
-        s();
-        return {};
+      while (!i() && r() !== "}") {
+        const _ = r();
+        const R = _ === '"' || _ === "'" ? m(_) : D(":\n}");
+        if (!R) break;
+        if (s() !== ":") throw new SyntaxError("Expected ':' after key");
+        l();
+        if (r() === "\n" || r() === "," || r() === "}") y[R] = "";
+        else y[R] = I(",\n}");
+        a();
+        if (r() === ",") s();
+        a();
       }
-      const h = L("}");
       if (r() !== "}") throw new SyntaxError("Expected '}' at end of object");
       s();
-      return h;
+      return y;
     };
-    const _ = (h) => {
-      let g = 0;
-      let I = null;
-      for (let v = 0; v < h.length; v++) {
-        const b = h[v];
-        if (I) {
-          if (b === "\\") v++;
-          else if (b === I) I = null;
-        } else if (b === '"' || b === "'") I = b;
-        else if (b === "[" || b === "{") g++;
-        else if (b === "]" || b === "}") g = Math.max(0, g - 1);
-        else if (g === 0 && b === ":") {
-          const ge = h[v + 1];
-          if (!ge || " \n".includes(ge)) return true;
+    const Zt = (y) => {
+      let _ = 0;
+      let R = null;
+      for (let Q = 0; Q < y.length; Q++) {
+        const x = y[Q];
+        if (R) {
+          if (x === "\\") Q++;
+          else if (x === R) R = null;
+        } else if (x === '"' || x === "'") R = x;
+        else if (x === "[" || x === "{") _++;
+        else if (x === "]" || x === "}") _ = Math.max(0, _ - 1);
+        else if (_ === 0 && x === ":") {
+          const ae = y[Q + 1];
+          if (!ae || " \n".includes(ae)) return true;
         }
       }
       return false;
     };
     if (t.startsWith("]") || t.startsWith("}")) throw new SyntaxError("Unexpected closing bracket");
-    const F = t.startsWith("[") ? m() : t.startsWith("{") ? P() : _(t) ? L("") : p("");
+    const ml = t.startsWith("[") ? b() : t.startsWith("{") ? X() : u() ? U() : Zt(t) ? j(-1) : I("");
     a();
     if (!i()) throw new SyntaxError("Unexpected trailing characters");
-    return F;
+    return ml;
   };
 });
 
 // node_modules/@intlayer/core/dist/esm/transpiler/translation/translation.mjs
-var bt;
-var Mn = f(() => {
+var Kt;
+var zn = f(() => {
   o();
-  C();
-  bt = (e) => U(S, e);
+  L();
+  Kt = (e) => w(C, e);
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/defineLazyProperty.mjs
-var Aa = f(() => {
+var Ka = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/intlayerNodePrototype.mjs
-var Ia, kf, os;
-var Na = f(() => {
+var Va, Ep, As;
+var Wa = f(() => {
   o();
-  Ia = /* @__PURE__ */ new Map();
-  kf = (e, t) => Object.create(new Proxy(e, {
+  Va = /* @__PURE__ */ new Map();
+  Ep = (e, t) => Object.create(new Proxy(e, {
     get: (n, r, s) => {
       if (typeof r !== "string" || r === "constructor" || r in n) return Reflect.get(n, r, s);
       const { value: i } = s;
@@ -1870,17 +1949,17 @@ var Na = f(() => {
       return this.value ?? "";
     } }
   });
-  os = (e, t = Object.prototype) => {
+  As = (e, t = Object.prototype) => {
     const n = typeof e;
     const r = e === null || e === void 0 ? null : n === "object" || n === "function" ? Object.getPrototypeOf(e) : n;
-    let s = Ia.get(t);
+    let s = Va.get(t);
     if (!s) {
       s = /* @__PURE__ */ new Map();
-      Ia.set(t, s);
+      Va.set(t, s);
     }
     let i = s.get(r);
     if (!i) {
-      i = kf(t, r === null ? null : Object.getPrototypeOf(Object(e)));
+      i = Ep(t, r === null ? null : Object.getPrototypeOf(Object(e)));
       s.set(r, i);
     }
     return i;
@@ -1888,405 +1967,62 @@ var Na = f(() => {
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/isSameKeyPath.mjs
-var wn;
-var La = f(() => {
+var qn;
+var ja = f(() => {
   o();
-  wn = (e, t) => e.every((n, r) => t[r] && t[r].key === n.key && t[r].type === n.type);
+  qn = (e, t) => e.every((n, r) => t[r] && t[r].key === n.key && t[r].type === n.type);
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/isValidReactElement.mjs
-var ss = f(() => {
+var Ns = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/stringifyYaml.mjs
-var Ra = f(() => {
+var za = f(() => {
   o();
 });
 
 // node_modules/@intlayer/core/dist/esm/utils/index.mjs
-var qe = f(() => {
+var ct = f(() => {
   o();
-  Te();
-  Aa();
-  Rn();
-  Q();
-  Na();
-  La();
-  ss();
-  He();
-  Go();
-  Ra();
-});
-
-// ../../main/flags.mjs
-var va = f(() => {
-  o();
-});
-
-// node_modules/@intlayer/core/dist/esm/flags/createFlagStore.mjs
-var ls = f(() => {
-  o();
-});
-
-// node_modules/@intlayer/core/dist/esm/flags/evaluateFlag.mjs
-var ds = f(() => {
-  o();
-});
-
-// node_modules/@intlayer/core/dist/esm/flags/flagContext.mjs
-var Da;
-var us = f(() => {
-  o();
-  oe();
-  Rn();
-  Da = Object.freeze({});
-});
-
-// node_modules/@intlayer/core/dist/esm/flags/getFlag.mjs
-var X0;
-var fs = f(() => {
-  o();
-  va();
-  pt();
-  he();
-  _e();
-  nn();
-  ls();
-  ds();
-  us();
-  X0 = Object.freeze({});
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/clientDictionaryChunks.mjs
-var ba = f(() => {
-  o();
-  ye();
-  fs();
-  de();
-  At();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/dictionaryLocaleLoader.mjs
-var By, Mt;
-var Pa = f(() => {
-  o();
-  Mt = () => By;
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/editDictionaryByKeyPath.mjs
-var kn;
-var Ma = f(() => {
-  o();
-  C();
-  kn = (e, t, n) => {
-    let r = e;
-    let s = null;
-    let i = [];
-    if (t.length === 0) return n;
-    try {
-      for (let a = 0; a < t.length; a++) {
-        const l = t[a];
-        s = r;
-        if (l?.type === ee || l?.type === te) {
-          i = [l.key];
-          if (!r[l.key] || typeof r[l.key] !== "object") r[l.key] = {};
-          r = r[l.key];
-        }
-        if (l?.type === S || l?.type === M || l?.type === w || l?.type === G || l?.type === Y) {
-          i = [l.type, l.key];
-          if (!r[l.type] || typeof r[l.type] !== "object") r[l.type] = {};
-          if (!r[l.type][l.key] || typeof r[l.type][l.key] !== "object") r[l.type][l.key] = {};
-          r = r[l.type][l.key];
-        }
-        if (l?.type === M || l?.type === w || l?.type === B) {
-          if (l.type !== M && l.type !== w) {
-            i = [l.type, l.key];
-            r = r[l.type][l.key];
-          }
-        }
-        if (l?.type === x || l?.type === k || l?.type === $) {
-          i = [l.type];
-          if (r[l.type] == null) r[l.type] = "";
-          r = r[l.type];
-        }
-        if (l?.type === V) {
-          i = ["content"];
-          r = r.content;
-        }
-        const d = i[i.length - 1];
-        if (a === t.length - 1 && s && d !== void 0) {
-          let u = s;
-          for (const p of i.slice(0, -1)) u = u[p];
-          if (typeof n === "undefined") {
-            if (Array.isArray(u)) {
-              const p = Number(d);
-              if (!Number.isNaN(p) && p >= 0 && p < u.length) u.splice(p, 1);
-            } else delete u[d];
-          } else u[d] = n;
-        }
-      }
-      return e;
-    } catch (a) {
-      console.error("Cannot edit dictionary by key path", {
-        dictionaryContent: e,
-        keyPath: t,
-        newValue: n
-      }, a);
-      return e;
-    }
-  };
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getContentNodeByKeyPath.mjs
-var Qe;
-var wa = f(() => {
-  o();
-  C();
-  Qe = (e, t, n) => {
-    let r = e;
-    for (const s of t) {
-      while (r?.nodeType === S && s.type !== S) {
-        const i = r[S];
-        if (!i) break;
-        r = (n && i[n]) ?? Object.values(i)[0];
-      }
-      if (s.type === ee || s.type === te) r = r?.[s.key];
-      if (s.type === S || s.type === B || s.type === M || s.type === w || s.type === G || s.type === Y) r = r?.[s.type]?.[s.key];
-      if (s.type === x || s.type === k || s.type === $ || s.type === V) r = r?.[s.type];
-    }
-    return structuredClone(r);
-  };
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getDefaultNode.mjs
-var xa = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getEmptyNode.mjs
-var ka = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNestedDictionaryReferences.mjs
-var Ua = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNodeChildren.mjs
-var Ha = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNodeType.mjs
-var Aw;
-var ps = f(() => {
-  o();
-  C();
-  ss();
-  Aw = {
-    [S]: true,
-    [M]: true,
-    [w]: true,
-    [B]: true,
-    [$]: true,
-    [V]: true,
-    [ee]: true,
-    [te]: true,
-    [se]: true,
-    [dt]: true,
-    [li]: true,
-    [di]: true,
-    [x]: true,
-    [k]: true,
-    [fr]: true,
-    [pr]: true,
-    [mr]: true,
-    [G]: true,
-    [Y]: true,
-    [ui]: true,
-    [fi]: true
-  };
-});
-
-// node_modules/@intlayer/core/dist/esm/deepTransformPlugins/getMultilingualDictionary.mjs
-var Fa = f(() => {
-  o();
-  ut();
-  Mn();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/mergeDictionaries.mjs
-var ms = f(() => {
-  o();
-  R();
-  Ke();
-  Fa();
-  ps();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/qualifiedDictionaryDeclaration.mjs
-var gs = f(() => {
-  o();
-  de();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/mergeQualifiedDictionaries.mjs
-var Ba = f(() => {
-  o();
-  R();
-  Ke();
-  ms();
-  de();
-  gs();
-});
-
-// node_modules/@intlayer/core/dist/esm/deepTransformPlugins/getLocalizedContent.mjs
-var Ga = f(() => {
-  o();
-  Zt();
-  un();
-  ut();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/orderDictionaries.mjs
-var Es = f(() => {
-  o();
-  R();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/normalizeDictionary.mjs
-var Ya = f(() => {
-  o();
-  Ga();
-  Mn();
-  Es();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/readMaybeGetter.mjs
-var be;
-var Ka = f(() => {
-  o();
-  be = (e) => typeof e === "function" ? e() : e;
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/removeContentNodeByKeyPath.mjs
-var $a = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/renameContentNodeByKeyPath.mjs
-var _s;
-var Va = f(() => {
-  o();
-  C();
-  _s = (e, t, n) => {
-    let r = e;
-    let s = null;
-    let i = null;
-    for (const a of n) {
-      s = r;
-      if (a.type === ee || a.type === te) {
-        i = a.key;
-        r = r[a.key];
-      }
-      if (a.type === S || a.type === M || a.type === w || a.type === B || a.type === G || a.type === Y) {
-        i = a.type;
-        r = r[a.type][a.key];
-      }
-      if (a.type === x || a.type === dt || a.type === k || a.type === $ || a.type === V) {
-        i = a.type;
-        r = r[a.type];
-      }
-    }
-    if (s && i !== null) {
-      if (Array.isArray(s)) s[i] = r;
-      else {
-        const a = {};
-        for (const l of Object.keys(s)) if (l === i && typeof t !== "undefined") a[t] = r;
-        else a[l] = s[l];
-        Object.keys(s).forEach((l) => {
-          delete s[l];
-        });
-        Object.assign(s, a);
-      }
-    }
-    return e;
-  };
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/toBuiltDictionary.mjs
-var Wa = f(() => {
-  o();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/updateNodeChildren.mjs
-var za = f(() => {
-  o();
-  C();
-});
-
-// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/index.mjs
-var Ze = f(() => {
-  o();
-  ba();
-  Pa();
-  mo();
-  Ma();
-  wa();
-  xa();
-  ka();
-  Zt();
-  Ua();
-  Ha();
-  ps();
-  ms();
-  Ba();
-  Ya();
-  Es();
-  uo();
-  En();
-  de();
-  gs();
-  At();
+  Oe();
   Ka();
-  $a();
-  Va();
+  Bn();
+  ne();
   Wa();
+  ja();
+  Ns();
+  Xe();
+  os();
   za();
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/globalManager.mjs
-var Za, ys, Ja, q, wt, Je;
-var xt = f(() => {
+var tc, Ss, nc, ee, Wt, dt;
+var jt = f(() => {
   o();
-  Za = "__intlayer_editor_manager__";
-  ys = "__intlayer_editor_manager_events__";
-  Ja = () => {
+  tc = "__intlayer_editor_manager__";
+  Ss = "__intlayer_editor_manager_events__";
+  nc = () => {
     if (typeof window === "undefined") return new EventTarget();
     const e = window;
-    if (!e[ys]) e[ys] = new EventTarget();
-    return e[ys];
+    if (!e[Ss]) e[Ss] = new EventTarget();
+    return e[Ss];
   };
-  q = () => {
+  ee = () => {
     if (typeof window === "undefined") return null;
-    return window[Za] ?? null;
+    return window[tc] ?? null;
   };
-  wt = (e) => {
+  Wt = (e) => {
     if (typeof window !== "undefined") {
       const t = window;
-      t[Za] = e;
+      t[tc] = e;
     }
-    Ja().dispatchEvent(new CustomEvent("change", { detail: e }));
+    nc().dispatchEvent(new CustomEvent("change", { detail: e }));
   };
-  Je = (e) => {
-    const t = Ja();
+  dt = (e) => {
+    const t = nc();
     const n = (r) => {
       e(r.detail);
     };
@@ -2298,10 +2034,10 @@ var xt = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/messageKey.mjs
-var et;
-var tt = f(() => {
+var ut;
+var ft = f(() => {
   o();
-  et = (function(e) {
+  ut = (function(e) {
     e["INTLAYER_CLIENT_READY"] = "INTLAYER_CLIENT_READY";
     e["INTLAYER_ARE_YOU_THERE"] = "INTLAYER_ARE_YOU_THERE";
     e["INTLAYER_EDITOR_ACTIVATE"] = "INTLAYER_EDITOR_ACTIVATE";
@@ -2323,66 +2059,66 @@ var tt = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/components/ContentSelectorWrapper.mjs
-var zy, ec, jy, qy, Xy, Qy, Pe, Zy, Jy, eT, tT, Ts, Fn;
-var As = f(() => {
+var lT, rc, dT, uT, fT, pT, $e, mT, gT, ET, _T, Cs, Zn;
+var Os = f(() => {
   o();
-  qe();
-  C();
-  xt();
-  tt();
-  zy = 0.3;
-  ec = [
+  ct();
+  L();
+  jt();
+  ft();
+  lT = 0.3;
+  rc = [
     "mouseup",
     "touchend",
     "touchcancel"
   ];
-  jy = (e) => {
+  dT = (e) => {
     const t = e.focusedContent.value;
     const n = () => {
-      for (const r of ec) document.removeEventListener(r, n, true);
+      for (const r of rc) document.removeEventListener(r, n, true);
       setTimeout(() => {
         if (e.focusedContent.value === t) e.focusedContent.set(null);
       });
     };
-    for (const r of ec) document.addEventListener(r, n, true);
+    for (const r of rc) document.addEventListener(r, n, true);
   };
-  qy = (e) => e.parentElement ?? e.getRootNode().host ?? null;
-  Xy = (e) => {
+  uT = (e) => e.parentElement ?? e.getRootNode().host ?? null;
+  fT = (e) => {
     const t = e.transform && e.transform !== "none" ? new DOMMatrixReadOnly(e.transform).m42 : 0;
     const n = Number.parseFloat(e.translate?.split(" ")[1] ?? "");
     return t + (Number.isNaN(n) ? 0 : n);
   };
-  Qy = (e) => {
+  pT = (e) => {
     let t = 0;
-    for (let n = e; n; n = qy(n)) {
+    for (let n = e; n; n = uT(n)) {
       const r = getComputedStyle(n);
-      if (Number.parseFloat(r.opacity) < 1) t += Xy(r);
+      if (Number.parseFloat(r.opacity) < 1) t += fT(r);
     }
     return t;
   };
-  Pe = /* @__PURE__ */ new Map();
-  Zy = (e, t) => {
+  $e = /* @__PURE__ */ new Map();
+  mT = (e, t) => {
     const n = t.compareDocumentPosition(e);
     if (n & Node.DOCUMENT_POSITION_DISCONNECTED) return true;
     return Boolean(n & Node.DOCUMENT_POSITION_FOLLOWING);
   };
-  Jy = () => {
+  gT = () => {
     let e = null;
-    for (const n of Pe.keys()) {
+    for (const n of $e.keys()) {
       if (!n.isConnected) continue;
-      if (!e || !Zy(n, e)) e = n;
+      if (!e || !mT(n, e)) e = n;
     }
-    const t = e ? Pe.get(e) : void 0;
-    Pe.clear();
+    const t = e ? $e.get(e) : void 0;
+    $e.clear();
     t?.();
   };
-  eT = (e, t) => {
-    if (Pe.size === 0) queueMicrotask(Jy);
-    Pe.set(e, t);
+  ET = (e, t) => {
+    if ($e.size === 0) queueMicrotask(gT);
+    $e.set(e, t);
   };
-  tT = typeof HTMLElement !== "undefined" ? HTMLElement : class {
+  _T = typeof HTMLElement !== "undefined" ? HTMLElement : class {
   };
-  Ts = class extends tT {
+  Cs = class extends _T {
     _keyPathJson = "[]";
     _dictionaryKey = "";
     _editorEnabled = false;
@@ -2413,7 +2149,7 @@ var As = f(() => {
     attributeChangedCallback(e, t, n) {
       if (e === "key-path") this._keyPathJson = n ?? "[]";
       else this._dictionaryKey = n ?? "";
-      const r = q();
+      const r = ee();
       if (r) this._updateEditedValue(r);
     }
     connectedCallback() {
@@ -2435,7 +2171,7 @@ var As = f(() => {
       }
     }
     _getFilteredKeyPath() {
-      return this._getRawKeyPath().filter((e) => e.type !== S);
+      return this._getRawKeyPath().filter((e) => e.type !== C);
     }
     _updateEditedValue(e) {
       const t = this._getFilteredKeyPath();
@@ -2446,15 +2182,16 @@ var As = f(() => {
       }
       const n = this._getRawKeyPath();
       const r = n[n.length - 1]?.type;
-      if (r === x || r === k || r === $ || r === V) {
+      if (r === P || r === M || r === K || r === F) {
         this._editedValue = void 0;
         this._render();
         return;
       }
       let s = e.getContentValue(this._dictionaryKey, t);
-      if (s !== null && s !== void 0 && typeof s === "object" && s.nodeType === S) {
+      if (fe(s, C)) {
         const i = e.currentLocale.value;
-        s = i ? s[S][i] : void 0;
+        const a = W(s, C);
+        s = i ? a?.[i] : void 0;
       }
       this._editedValue = s;
       this._render();
@@ -2462,16 +2199,16 @@ var As = f(() => {
     _updateIsSelected(e) {
       if (!e) {
         this._isSelected = false;
-        Pe.delete(this);
+        $e.delete(this);
         this._updateSelectorAttr();
         return;
       }
       const t = this._getFilteredKeyPath();
       const n = this._isSelected;
-      this._isSelected = e.dictionaryKey === this._dictionaryKey && (e.keyPath?.length ?? 0) > 0 && wn(e.keyPath ?? [], t);
+      this._isSelected = e.dictionaryKey === this._dictionaryKey && (e.keyPath?.length ?? 0) > 0 && qn(e.keyPath ?? [], t);
       this._updateSelectorAttr();
-      if (this._isSelected && !n) eT(this, () => this._scrollIntoViewIfNeeded());
-      else if (!this._isSelected) Pe.delete(this);
+      if (this._isSelected && !n) ET(this, () => this._scrollIntoViewIfNeeded());
+      else if (!this._isSelected) $e.delete(this);
     }
     /**
     * Scrolls the selected content to 30vh, unless it is already fully visible
@@ -2481,11 +2218,11 @@ var As = f(() => {
       const e = this._selector?.shadowRoot?.querySelector(".wrapper");
       if (!e) return;
       const t = e.getBoundingClientRect();
-      const n = t.top - Qy(e);
+      const n = t.top - pT(e);
       const r = n + t.height;
       if (n >= 0 && r <= window.innerHeight && !this._isCoveredAt((t.left + t.right) / 2, n + 1)) return;
       window.scrollBy({
-        top: n - window.innerHeight * zy,
+        top: n - window.innerHeight * lT,
         behavior: "smooth"
       });
     }
@@ -2505,9 +2242,9 @@ var As = f(() => {
       else this._selector.removeAttribute("is-selecting");
     }
     _subscribeToManager() {
-      const e = q();
+      const e = ee();
       if (e) this._setupManagerSubscriptions(e);
-      this._unsubManager = Je((t) => {
+      this._unsubManager = dt((t) => {
         this._unsubManagerState?.();
         this._unsubManagerState = null;
         if (t) this._setupManagerSubscriptions(t);
@@ -2544,7 +2281,7 @@ var As = f(() => {
     }
     _handlePress(e) {
       e.stopPropagation();
-      const t = q();
+      const t = ee();
       if (!t) return;
       t.focusedContent.set({
         dictionaryKey: this._dictionaryKey,
@@ -2553,28 +2290,28 @@ var As = f(() => {
     }
     _handleHover(e) {
       e.stopPropagation();
-      q()?.messenger.send(`${"INTLAYER_HOVERED_CONTENT_CHANGED"}/post`, {
+      ee()?.messenger.send(`${"INTLAYER_HOVERED_CONTENT_CHANGED"}/post`, {
         dictionaryKey: this._dictionaryKey,
         keyPath: this._getFilteredKeyPath()
       });
     }
     _handleUnhover(e) {
       e.stopPropagation();
-      q()?.messenger.send(`${"INTLAYER_HOVERED_CONTENT_CHANGED"}/post`, null);
+      ee()?.messenger.send(`${"INTLAYER_HOVERED_CONTENT_CHANGED"}/post`, null);
     }
     _handleClickOutside(e) {
       e.stopPropagation();
       if (e.target !== this._selector) return;
       if (!this._isSelected) return;
-      const t = q();
+      const t = ee();
       if (!t) return;
       const n = (e.detail?.originalEvent?.composedPath() ?? []).filter((r) => r instanceof HTMLElement && r.tagName === "INTLAYER-CONTENT-SELECTOR-WRAPPER");
-      if (n.some((r) => r.dictionaryKey === this._dictionaryKey && wn(r.filteredKeyPath, this._getFilteredKeyPath()))) {
+      if (n.some((r) => r.dictionaryKey === this._dictionaryKey && qn(r.filteredKeyPath, this._getFilteredKeyPath()))) {
         this._selector?.setAttribute("is-selecting", "");
         return;
       }
       if (n.length > 0) {
-        jy(t);
+        dT(t);
         return;
       }
       t.focusedContent.set(null);
@@ -2612,28 +2349,28 @@ var As = f(() => {
       this._renderState = e;
     }
   };
-  Fn = () => {
+  Zn = () => {
     if (typeof customElements === "undefined") return;
-    if (!customElements.get("intlayer-content-selector-wrapper")) customElements.define("intlayer-content-selector-wrapper", Ts);
+    if (!customElements.get("intlayer-content-selector-wrapper")) customElements.define("intlayer-content-selector-wrapper", Cs);
   };
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/selectionClick.mjs
-var tc, nc, Bn;
-var Is = f(() => {
+var oc, sc, Jn;
+var vs = f(() => {
   o();
-  tc = /* @__PURE__ */ new WeakSet();
-  nc = (e) => {
-    tc.add(e);
+  oc = /* @__PURE__ */ new WeakSet();
+  sc = (e) => {
+    oc.add(e);
   };
-  Bn = (e) => tc.has(e);
+  Jn = (e) => oc.has(e);
 });
 
 // node_modules/@intlayer/editor/dist/esm/components/isInteractiveClickTarget.mjs
-var nT, rc, oc, sc;
-var ic = f(() => {
+var hT, ic, ac, cc;
+var lc = f(() => {
   o();
-  nT = [
+  hT = [
     "a[href]",
     "button",
     "input",
@@ -2664,32 +2401,32 @@ var ic = f(() => {
       "textbox"
     ].map((e) => `[role="${e}"]`)
   ].join(",");
-  rc = "intlayer-";
-  oc = (e) => {
-    if (e.localName.startsWith(rc)) return true;
+  ic = "intlayer-";
+  ac = (e) => {
+    if (e.localName.startsWith(ic)) return true;
     const t = e.getRootNode();
-    return t instanceof ShadowRoot && t.host.localName.startsWith(rc);
+    return t instanceof ShadowRoot && t.host.localName.startsWith(ic);
   };
-  sc = (e) => {
+  cc = (e) => {
     const t = e.composedPath().filter((r) => r instanceof Element);
-    const n = t.findLastIndex(oc);
+    const n = t.findLastIndex(ac);
     return t.some((r, s) => {
-      if (oc(r)) return false;
-      if (r.matches(nT)) return true;
+      if (ac(r)) return false;
+      if (r.matches(hT)) return true;
       return s > n && getComputedStyle(r).cursor === "pointer";
     });
   };
 });
 
 // node_modules/@intlayer/editor/dist/esm/components/ContentSelector.mjs
-var ac, rT, oT, sT, Ns, Gn;
-var Ls = f(() => {
+var dc, yT, TT, AT, Ds, er;
+var bs = f(() => {
   o();
-  Is();
-  As();
-  ic();
-  ac = 250;
-  rT = `
+  vs();
+  Os();
+  lc();
+  dc = 250;
+  yT = `
   :host {
     display: contents;
   }
@@ -2722,15 +2459,15 @@ var Ls = f(() => {
     outline: 2px solid currentColor;
   }
 `;
-  oT = (e) => {
+  TT = (e) => {
     const t = e.assignedNodes({ flatten: true });
     return t.length > 0 && t.every((n) => n.nodeType === Node.TEXT_NODE);
   };
-  sT = typeof HTMLElement !== "undefined" ? HTMLElement : class {
+  AT = typeof HTMLElement !== "undefined" ? HTMLElement : class {
   };
-  Ns = class extends sT {
+  Ds = class extends AT {
     _isSelecting = false;
-    _pressDuration = ac;
+    _pressDuration = dc;
     _isHovered = false;
     _isSelectingState = false;
     _wrapper;
@@ -2756,7 +2493,7 @@ var Ls = f(() => {
       super();
       const e = this.attachShadow({ mode: "open" });
       const t = document.createElement("style");
-      t.textContent = rT;
+      t.textContent = yT;
       e.appendChild(t);
       const n = document.createElement("span");
       n.className = "wrapper";
@@ -2766,7 +2503,7 @@ var Ls = f(() => {
       n.appendChild(r);
       e.appendChild(n);
       this._wrapper = n;
-      r.addEventListener("slotchange", () => n.toggleAttribute("data-text", oT(r)));
+      r.addEventListener("slotchange", () => n.toggleAttribute("data-text", TT(r)));
       n.addEventListener("mousedown", () => this._handleMouseDown());
       n.addEventListener("mouseup", () => this._handleMouseUpOrLeave());
       n.addEventListener("mouseleave", () => this._handleMouseUpOrLeave());
@@ -2781,7 +2518,7 @@ var Ls = f(() => {
       if (e === "is-selecting") {
         this._isSelecting = n !== null;
         this._updateActiveState();
-      } else if (e === "press-duration") this._pressDuration = n !== null ? parseInt(n, 10) : ac;
+      } else if (e === "press-duration") this._pressDuration = n !== null ? parseInt(n, 10) : dc;
     }
     connectedCallback() {
       this._clickOutsideHandler = (e) => {
@@ -2847,7 +2584,7 @@ var Ls = f(() => {
       this._updateActiveState();
     }
     _handleClick(e) {
-      if (Bn(e)) return;
+      if (Jn(e)) return;
       const t = e.metaKey || e.ctrlKey;
       if (this._isSelecting || this._isSelectingState || t) {
         e.preventDefault();
@@ -2855,8 +2592,8 @@ var Ls = f(() => {
         if (t) this._select();
         return;
       }
-      if (sc(e)) return;
-      nc(e);
+      if (cc(e)) return;
+      sc(e);
       this._select();
     }
     _handleBlur() {
@@ -2864,18 +2601,18 @@ var Ls = f(() => {
       this._updateActiveState();
     }
   };
-  Gn = () => {
+  er = () => {
     if (typeof customElements === "undefined") return;
-    if (!customElements.get("intlayer-content-selector")) customElements.define("intlayer-content-selector", Ns);
-    Fn();
+    if (!customElements.get("intlayer-content-selector")) customElements.define("intlayer-content-selector", Ds);
+    Zn();
   };
 });
 
 // node_modules/@intlayer/editor/dist/esm/compareUrls.mjs
-var cc;
-var lc = f(() => {
+var uc;
+var fc = f(() => {
   o();
-  cc = (e, t) => {
+  uc = (e, t) => {
     try {
       const n = new URL(e);
       const r = new URL(t);
@@ -2895,12 +2632,12 @@ var lc = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/CrossFrameMessenger.mjs
-var dc, Yn;
-var Rs = f(() => {
+var pc, tr;
+var Ps = f(() => {
   o();
-  lc();
-  dc = () => Math.random().toString(36).slice(2);
-  Yn = class {
+  fc();
+  pc = () => Math.random().toString(36).slice(2);
+  tr = class {
     senderId;
     _config;
     _subscribers = /* @__PURE__ */ new Map();
@@ -2911,7 +2648,7 @@ var Rs = f(() => {
     _warnedRejectedOrigins = /* @__PURE__ */ new Set();
     constructor(e) {
       this._config = e;
-      this.senderId = dc();
+      this.senderId = pc();
     }
     /** Start listening for incoming messages on window. */
     start() {
@@ -2935,7 +2672,7 @@ var Rs = f(() => {
         type: e,
         data: t,
         senderId: this.senderId,
-        messageId: dc()
+        messageId: pc()
       };
       for (const r of this._config.allowedOrigins) if (r) this._config.postMessageFn(n, r);
     }
@@ -2962,7 +2699,7 @@ var Rs = f(() => {
         if (this._seenMessageIds.size > 200) this._seenMessageIds.clear();
       }
       const { allowedOrigins: a } = this._config;
-      if (!(!a || a.length === 0 || a.includes("*") || a.filter((d) => Boolean(d) && d !== "").some((d) => cc(d, e.origin)))) {
+      if (!(!a || a.length === 0 || a.includes("*") || a.filter((d) => Boolean(d) && d !== "").some((d) => uc(d, e.origin)))) {
         if (n.startsWith("INTLAYER") && !this._warnedRejectedOrigins.has(e.origin)) {
           this._warnedRejectedOrigins.add(e.origin);
           console.warn(`[intlayer] Ignored editor message "${n}" from origin "${e.origin}" \u2014 not in allowed origins [${a.join(", ")}]. Check the editor.url / studio.url configuration.`);
@@ -2976,10 +2713,10 @@ var Rs = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/CrossFrameStateManager.mjs
-var ae;
-var Ss = f(() => {
+var ge;
+var Ms = f(() => {
   o();
-  ae = class extends EventTarget {
+  ge = class extends EventTarget {
     _value;
     _key;
     _messenger;
@@ -3047,19 +2784,19 @@ var Ss = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/IframeClickInterceptor.mjs
-var iT, Kn;
-var Cs = f(() => {
+var NT, nr;
+var ws = f(() => {
   o();
-  tt();
-  Is();
-  iT = () => {
+  ft();
+  vs();
+  NT = () => {
     for (const e of ["mousedown", "click"]) window.dispatchEvent(new MouseEvent(e, {
       bubbles: true,
       cancelable: true,
       view: window
     }));
   };
-  Kn = class {
+  nr = class {
     _messenger;
     _clickHandler = null;
     _unsubscribeMerge = null;
@@ -3069,13 +2806,13 @@ var Cs = f(() => {
     startInterceptor() {
       if (typeof window === "undefined") return;
       this._clickHandler = (e) => {
-        if (Bn(e)) return;
+        if (Jn(e)) return;
         this._messenger.send("INTLAYER_IFRAME_CLICKED");
       };
       window.addEventListener("click", this._clickHandler);
     }
     startMerger() {
-      this._unsubscribeMerge = this._messenger.subscribe("INTLAYER_IFRAME_CLICKED", iT);
+      this._unsubscribeMerge = this._messenger.subscribe("INTLAYER_IFRAME_CLICKED", NT);
     }
     stopInterceptor() {
       if (this._clickHandler) {
@@ -3091,10 +2828,10 @@ var Cs = f(() => {
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/sharedWindowState.mjs
-var kt;
-var Os = f(() => {
+var zt;
+var xs = f(() => {
   o();
-  kt = (e) => {
+  zt = (e) => {
     const t = `__intlayer_shared_${e}__`;
     const n = () => {
       const r = {
@@ -3134,12 +2871,23 @@ var Os = f(() => {
   };
 });
 
-// node_modules/@intlayer/editor/dist/esm/core/UrlStateManager.mjs
-var $n;
-var vs = f(() => {
+// node_modules/@intlayer/editor/dist/esm/core/sortDictionariesByLocale.mjs
+var mc, rr;
+var ks = f(() => {
   o();
-  tt();
-  $n = class {
+  mc = ({ locale: e }, t) => {
+    if (!e) return 1;
+    return e === t ? 0 : 2;
+  };
+  rr = (e, t) => [...e].sort((n, r) => mc(n, t) - mc(r, t));
+});
+
+// node_modules/@intlayer/editor/dist/esm/core/UrlStateManager.mjs
+var or;
+var Us = f(() => {
+  o();
+  ft();
+  or = class {
     _messenger;
     _originalPushState = null;
     _originalReplaceState = null;
@@ -3188,47 +2936,376 @@ var vs = f(() => {
   };
 });
 
+// ../../main/flags.mjs
+var gc = f(() => {
+  o();
+});
+
+// node_modules/@intlayer/core/dist/esm/flags/createFlagStore.mjs
+var Hs = f(() => {
+  o();
+});
+
+// node_modules/@intlayer/core/dist/esm/flags/evaluateFlag.mjs
+var Fs = f(() => {
+  o();
+});
+
+// node_modules/@intlayer/core/dist/esm/flags/flagContext.mjs
+var Ec;
+var Bs = f(() => {
+  o();
+  pe();
+  Bn();
+  Ec = Object.freeze({});
+});
+
+// node_modules/@intlayer/core/dist/esm/flags/getFlag.mjs
+var Yx;
+var Ys = f(() => {
+  o();
+  gc();
+  St();
+  Se();
+  Re();
+  hn();
+  Hs();
+  Fs();
+  Bs();
+  Yx = Object.freeze({});
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/clientDictionaryChunks.mjs
+var _c = f(() => {
+  o();
+  Ce();
+  Ys();
+  ye();
+  wt();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/dictionaryLocaleLoader.mjs
+var UT, qt;
+var hc = f(() => {
+  o();
+  qt = () => UT;
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/editDictionaryByKeyPath.mjs
+var sr;
+var yc = f(() => {
+  o();
+  L();
+  sr = (e, t, n) => {
+    let r = e;
+    let s = null;
+    let i = [];
+    if (t.length === 0) return n;
+    try {
+      for (let a = 0; a < t.length; a++) {
+        const l = t[a];
+        s = r;
+        if (l?.type === de || l?.type === ue) {
+          i = [l.key];
+          if (!r[l.key] || typeof r[l.key] !== "object") r[l.key] = {};
+          r = r[l.key];
+        }
+        if (l?.type === C || l?.type === $ || l?.type === H || l?.type === G || l?.type === V || l?.type === B) {
+          const u = re[l.type];
+          i = [u, l.key];
+          if (!r[u] || typeof r[u] !== "object") r[u] = {};
+          if (!r[u][l.key] || typeof r[u][l.key] !== "object") r[u][l.key] = {};
+          r = r[u][l.key];
+        }
+        if (l?.type === P || l?.type === M || l?.type === K) {
+          const u = re[l.type];
+          i = [u];
+          if (r[u] == null) r[u] = "";
+          r = r[u];
+        }
+        if (l?.type === F) {
+          i = [fn.content];
+          r = r[fn.content];
+        }
+        const d = i[i.length - 1];
+        if (a === t.length - 1 && s && d !== void 0) {
+          let u = s;
+          for (const p of i.slice(0, -1)) u = u[p];
+          if (typeof n === "undefined") {
+            if (Array.isArray(u)) {
+              const p = Number(d);
+              if (!Number.isNaN(p) && p >= 0 && p < u.length) u.splice(p, 1);
+            } else delete u[d];
+          } else u[d] = n;
+        }
+      }
+      return e;
+    } catch (a) {
+      console.error("Cannot edit dictionary by key path", {
+        dictionaryContent: e,
+        keyPath: t,
+        newValue: n
+      }, a);
+      return e;
+    }
+  };
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getContentNodeByKeyPath.mjs
+var pt;
+var Tc = f(() => {
+  o();
+  L();
+  pt = (e, t, n) => {
+    let r = e;
+    for (const s of t) {
+      while (fe(r, C) && s.type !== C) {
+        const i = W(r, C);
+        if (!i) break;
+        r = (n && i[n]) ?? Object.values(i)[0];
+      }
+      if (s.type === de || s.type === ue) r = r?.[s.key];
+      if (s.type === C || s.type === G || s.type === $ || s.type === H || s.type === V || s.type === B) r = r?.[re[s.type]]?.[s.key];
+      if (s.type === P || s.type === M || s.type === K || s.type === F) r = r?.[re[s.type]];
+    }
+    return structuredClone(r);
+  };
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getDefaultNode.mjs
+var Ac = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getEmptyNode.mjs
+var Nc = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNestedDictionaryReferences.mjs
+var Ic = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNodeChildren.mjs
+var Lc = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getNodeType.mjs
+var $s = f(() => {
+  o();
+  L();
+  Ns();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/getTranslationChanges.mjs
+var Rc = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/deepTransformPlugins/getMultilingualDictionary.mjs
+var Sc = f(() => {
+  o();
+  L();
+  Lt();
+  zn();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/mergeDictionaries.mjs
+var Gs = f(() => {
+  o();
+  S();
+  nt();
+  Sc();
+  Zr();
+  $s();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/qualifiedDictionaryDeclaration.mjs
+var Ks = f(() => {
+  o();
+  ye();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/mergeQualifiedDictionaries.mjs
+var Cc = f(() => {
+  o();
+  S();
+  nt();
+  Gs();
+  ye();
+  Ks();
+});
+
+// node_modules/@intlayer/core/dist/esm/deepTransformPlugins/getLocalizedContent.mjs
+var Oc = f(() => {
+  o();
+  mn();
+  Sn();
+  Lt();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/orderDictionaries.mjs
+var Vs = f(() => {
+  o();
+  S();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/normalizeDictionary.mjs
+var vc = f(() => {
+  o();
+  Oc();
+  zn();
+  Vs();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/readMaybeGetter.mjs
+var Ge;
+var Dc = f(() => {
+  o();
+  Ge = (e) => typeof e === "function" ? e() : e;
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/removeContentNodeByKeyPath.mjs
+var bc = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/renameContentNodeByKeyPath.mjs
+var Ws;
+var Pc = f(() => {
+  o();
+  L();
+  Ws = (e, t, n) => {
+    let r = e;
+    let s = null;
+    let i = null;
+    for (const a of n) {
+      s = r;
+      if (a.type === de || a.type === ue) {
+        i = a.key;
+        r = r[a.key];
+      }
+      if (a.type === C || a.type === $ || a.type === H || a.type === G || a.type === V || a.type === B) {
+        i = re[a.type];
+        r = r[i][a.key];
+      }
+      if (a.type === P || a.type === Ze || a.type === M || a.type === K || a.type === F) {
+        i = re[a.type];
+        r = r[i];
+      }
+    }
+    if (s && i !== null) {
+      if (Array.isArray(s)) s[i] = r;
+      else {
+        const a = {};
+        for (const l of Object.keys(s)) if (l === i && typeof t !== "undefined") a[t] = r;
+        else a[l] = s[l];
+        Object.keys(s).forEach((l) => {
+          delete s[l];
+        });
+        Object.assign(s, a);
+      }
+    }
+    return e;
+  };
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/toBuiltDictionary.mjs
+var Mc = f(() => {
+  o();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/updateNodeChildren.mjs
+var wc = f(() => {
+  o();
+  L();
+});
+
+// node_modules/@intlayer/core/dist/esm/dictionaryManipulator/index.mjs
+var mt = f(() => {
+  o();
+  _c();
+  hc();
+  bo();
+  yc();
+  Tc();
+  Ac();
+  Nc();
+  mn();
+  Ic();
+  Lc();
+  $s();
+  Rc();
+  Gs();
+  Cc();
+  vc();
+  Vs();
+  Oo();
+  bn();
+  ye();
+  Ks();
+  wt();
+  Dc();
+  bc();
+  Pc();
+  Mc();
+  wc();
+});
+
 // ../../unmerged_dictionary/app.json
-var fc;
-var uc = f(() => {
-  fc = [{ key: "app", content: { description: { nodeType: "translation", translation: { en: "No bundler. Module resolution is handled entirely by the browser via an import map generated from the Intlayer configuration.", es: "Sin empaquetador. La resoluci\xF3n de m\xF3dulos es completamente manejada por el navegador mediante un mapa de importaciones generado desde la configuraci\xF3n de Intlayer.", fr: "Aucun bundler. La r\xE9solution des modules est enti\xE8rement g\xE9r\xE9e par le navigateur via une import map g\xE9n\xE9r\xE9e depuis la configuration Intlayer." } }, langLabel: { nodeType: "translation", translation: { en: "Language", es: "Idioma", fr: "Langue" } }, title: { nodeType: "translation", translation: { en: "Hello from Vanilla JS + Intlayer!", es: "\xA1Hola desde Vanilla JS + Intlayer!", fr: "Bonjour depuis Vanilla JS + Intlayer !" } } }, location: "hybrid", localId: "app::local::src/app.content.mjs", filePath: "src/app.content.mjs" }];
+var kc;
+var xc = f(() => {
+  kc = [{ key: "app", content: { description: { $t: { en: "No bundler. Module resolution is handled entirely by the browser via an import map generated from the Intlayer configuration.", es: "Sin empaquetador. La resoluci\xF3n de m\xF3dulos es completamente manejada por el navegador mediante un mapa de importaciones generado desde la configuraci\xF3n de Intlayer.", fr: "Aucun bundler. La r\xE9solution des modules est enti\xE8rement g\xE9r\xE9e par le navigateur via une import map g\xE9n\xE9r\xE9e depuis la configuration Intlayer." } }, langLabel: { $t: { en: "Language", es: "Idioma", fr: "Langue" } }, title: { $t: { en: "Hello from Vanilla JS + Intlayer!", es: "\xA1Hola desde Vanilla JS + Intlayer!", fr: "Bonjour depuis Vanilla JS + Intlayer !" } } }, location: "hybrid", localId: "app::local::src/app.content.mjs", filePath: "src/app.content.mjs" }];
 });
 
 // ../../main/unmerged_dictionaries.mjs
-var mc = {};
-ot(mc, {
-  default: () => lT,
-  getUnmergedDictionaries: () => cT
+var Hc = {};
+_t(Hc, {
+  default: () => qT,
+  getUnmergedDictionaries: () => zT
 });
-var pc, cT, lT;
-var gc = f(() => {
+var Uc, zT, qT;
+var Fc = f(() => {
   o();
-  uc();
-  pc = {
-    "app": fc
+  xc();
+  Uc = {
+    "app": kc
   };
-  cT = () => pc;
-  lT = pc;
+  zT = () => Uc;
+  qT = Uc;
 });
 
 // node_modules/@intlayer/editor/dist/esm/core/EditorStateManager.mjs
-var Ds, bs, dT, uT, fT, Vn;
-var Ps = f(() => {
+var js, zs, XT, QT, ZT, JT, ir;
+var qs = f(() => {
   o();
-  Ze();
-  C();
-  tt();
-  Rs();
-  Ss();
-  Cs();
-  Os();
-  vs();
-  Ds = 3e3;
-  bs = 1e4;
-  dT = (e) => typeof e === "object" && e !== null && typeof e.isActivated === "boolean";
-  uT = kt("edited_content");
-  fT = kt("focused_content");
-  Vn = class {
+  mt();
+  L();
+  ft();
+  Ps();
+  Ms();
+  ws();
+  xs();
+  ks();
+  Us();
+  js = 3e3;
+  zs = 1e4;
+  XT = (e) => typeof e === "object" && e !== null && typeof e.isActivated === "boolean";
+  QT = zt("edited_content");
+  ZT = zt("focused_content");
+  JT = async () => {
+    const { getUnmergedDictionaries: e } = await Promise.resolve().then(() => (Fc(), Hc));
+    return e();
+  };
+  ir = class {
     messenger;
     editorEnabled;
     focusedContent;
@@ -3241,6 +3318,7 @@ var Ps = f(() => {
     _iframeInterceptor;
     _mode;
     _configuration;
+    _getDictionaries;
     _unsubAreYouThere = null;
     _unsubActivate = null;
     _unsubClientReady = null;
@@ -3254,35 +3332,36 @@ var Ps = f(() => {
     constructor(e) {
       this._mode = e.mode;
       this._configuration = e.configuration;
-      this.messenger = new Yn(e.messenger);
-      this.editorEnabled = new ae("INTLAYER_EDITOR_ENABLED", this.messenger, {
+      this._getDictionaries = e.loadDictionaries ?? JT;
+      this.messenger = new tr(e.messenger);
+      this.editorEnabled = new ge("INTLAYER_EDITOR_ENABLED", this.messenger, {
         emit: false,
         receive: true,
         initialValue: false
       });
-      this.focusedContent = new ae("INTLAYER_FOCUSED_CONTENT_CHANGED", this.messenger, {
+      this.focusedContent = new ge("INTLAYER_FOCUSED_CONTENT_CHANGED", this.messenger, {
         emit: true,
         receive: true,
         initialValue: null
       });
-      this.localeDictionaries = new ae("INTLAYER_LOCALE_DICTIONARIES_CHANGED", this.messenger);
-      this.editedContent = new ae("INTLAYER_EDITED_CONTENT_CHANGED", this.messenger);
-      this.configuration = new ae("INTLAYER_CONFIGURATION", this.messenger, {
+      this.localeDictionaries = new ge("INTLAYER_LOCALE_DICTIONARIES_CHANGED", this.messenger);
+      this.editedContent = new ge("INTLAYER_EDITED_CONTENT_CHANGED", this.messenger);
+      this.configuration = new ge("INTLAYER_CONFIGURATION", this.messenger, {
         emit: true,
         receive: false,
         ...e.configuration ? { initialValue: e.configuration } : {}
       });
-      this.currentLocale = new ae("INTLAYER_CURRENT_LOCALE", this.messenger, {
+      this.currentLocale = new ge("INTLAYER_CURRENT_LOCALE", this.messenger, {
         emit: e.mode === "client",
         receive: e.mode === "editor"
       });
-      this.displayedDictionaryKeys = new ae("INTLAYER_DISPLAYED_DICTIONARY_KEYS", this.messenger, {
+      this.displayedDictionaryKeys = new ge("INTLAYER_DISPLAYED_DICTIONARY_KEYS", this.messenger, {
         emit: e.mode === "client",
         receive: e.mode === "editor",
         initialValue: e.mode === "client" ? [] : void 0
       });
-      this._urlManager = new $n(this.messenger);
-      this._iframeInterceptor = new Kn(this.messenger);
+      this._urlManager = new or(this.messenger);
+      this._iframeInterceptor = new nr(this.messenger);
     }
     start() {
       this.messenger.start();
@@ -3293,7 +3372,7 @@ var Ps = f(() => {
       this.configuration.start();
       this.currentLocale.start();
       this.displayedDictionaryKeys.start();
-      this._stopSharedStateSyncs = [this._syncWithSharedState(this.editedContent, uT, (e) => Object.keys(e).length > 0), this._syncWithSharedState(this.focusedContent, fT)];
+      this._stopSharedStateSyncs = [this._syncWithSharedState(this.editedContent, QT, (e) => Object.keys(e).length > 0), this._syncWithSharedState(this.focusedContent, ZT)];
       if (this._mode === "client") {
         this._urlManager.start();
         this._iframeInterceptor.startInterceptor();
@@ -3401,17 +3480,17 @@ var Ps = f(() => {
         let u = 0;
         const p = n.slice(0, -1);
         const m = n[n.length - 1];
-        let A = m.key;
-        while (typeof Qe(a, l) !== "undefined") {
+        let h = m.key;
+        while (typeof pt(a, l) !== "undefined") {
           u++;
-          A = u === 0 ? m.key : `${m.key} (${u})`;
+          h = u === 0 ? m.key : `${m.key} (${u})`;
           l = [...p, {
             ...m,
-            key: A
+            key: h
           }];
         }
       }
-      const d = kn(a, l, t);
+      const d = sr(a, l, t);
       this.editedContent.set({
         ...s,
         [e]: {
@@ -3424,7 +3503,7 @@ var Ps = f(() => {
       const r = this.editedContent.value ?? {};
       const s = (this.localeDictionaries.value ?? {})[e]?.content;
       const i = structuredClone(r[e]?.content ?? s);
-      const a = _s(i, t, n);
+      const a = Ws(i, t, n);
       this.editedContent.set({
         ...r,
         [e]: {
@@ -3437,8 +3516,8 @@ var Ps = f(() => {
       const n = this.editedContent.value ?? {};
       const r = (this.localeDictionaries.value ?? {})[e]?.content;
       const s = structuredClone(n[e]?.content ?? r);
-      const i = Qe(r, t);
-      const a = kn(s, t, i);
+      const i = pt(r, t);
+      const a = sr(s, t, i);
       this.editedContent.set({
         ...n,
         [e]: {
@@ -3454,18 +3533,25 @@ var Ps = f(() => {
     getContentValue(e, t) {
       const n = this.editedContent.value;
       if (!n) return void 0;
-      const r = t.filter((a) => a.type !== S);
+      const r = t.filter((p) => p.type !== C);
       const s = this.localeDictionaries.value;
       if (e.includes(":local:") || e.includes(":remote:")) {
         if (s && !(e in s)) return;
-        const a = n[e]?.content ?? {};
-        return Qe(a, r, this.currentLocale.value);
+        const p = n[e]?.content ?? {};
+        return pt(p, r, this.currentLocale.value);
       }
-      const i = Object.keys(n).filter((a) => a.startsWith(`${e}:`) && (!s || a in s));
-      for (const a of i) {
-        const l = n[a]?.content ?? {};
-        const d = Qe(l, r, this.currentLocale.value);
-        if (d) return d;
+      const i = Object.keys(n).filter((p) => p.startsWith(`${e}:`) && (!s || p in s));
+      const a = this.currentLocale.value;
+      const l = (p = {}) => pt(p, r, a);
+      const d = rr(i.map((p) => ({
+        content: n[p]?.content,
+        locale: (s ?? n)[p]?.locale
+      })), a);
+      const u = () => Object.values(s ?? {}).some(({ key: p, locale: m, content: h }) => p === e && m === a && Boolean(l(h)));
+      for (const { content: p, locale: m } of d) {
+        const h = l(p);
+        if (!h) continue;
+        return m && a && m !== a && u() ? void 0 : h;
       }
     }
     /**
@@ -3539,7 +3625,7 @@ var Ps = f(() => {
     */
     _setupEditorHandshake() {
       this._unsubClientReady = this.messenger.subscribe("INTLAYER_CLIENT_READY", (e) => {
-        if (!dT(e)) {
+        if (!XT(e)) {
           this.editorEnabled.set(true);
           this.messenger.send("INTLAYER_EDITOR_ACTIVATE");
           return;
@@ -3560,10 +3646,10 @@ var Ps = f(() => {
     _startClientHeartbeat() {
       if (this._clientHeartbeatTimer) return;
       this._clientHeartbeatTimer = setInterval(() => {
-        const e = Date.now() - this._lastClientReadyAt > bs;
+        const e = Date.now() - this._lastClientReadyAt > zs;
         if (this.editorEnabled.value && e) this.editorEnabled.set(false);
         this.messenger.send("INTLAYER_ARE_YOU_THERE");
-      }, Ds);
+      }, js);
     }
     _stopClientHeartbeat() {
       if (this._clientHeartbeatTimer) clearInterval(this._clientHeartbeatTimer);
@@ -3591,7 +3677,7 @@ var Ps = f(() => {
     }
     async _loadDictionaries() {
       try {
-        const e = (await Promise.resolve().then(() => (gc(), mc))).getUnmergedDictionaries();
+        const e = await this._getDictionaries();
         const t = Object.fromEntries(Object.values(e).flat().map((n) => [n.localId, n]));
         this.localeDictionaries.set(t);
         if (this.editorEnabled.value) this._broadcastData();
@@ -3602,26 +3688,98 @@ var Ps = f(() => {
   };
 });
 
-// node_modules/@intlayer/editor/dist/esm/core/editedContentSource.mjs
-var Ms, Ec;
-var _c = f(() => {
+// node_modules/@intlayer/editor/dist/esm/core/getLocalEditorParentOrigin.mjs
+var eA, Bc, Yc;
+var $c = f(() => {
   o();
-  C();
-  xt();
-  Ms = (e, t) => {
+  eA = /* @__PURE__ */ new Set([
+    "localhost",
+    "127.0.0.1",
+    "[::1]"
+  ]);
+  Bc = (e) => {
+    try {
+      return eA.has(new URL(e).hostname);
+    } catch {
+      return false;
+    }
+  };
+  Yc = (e, t) => {
+    if (!e || !t) return void 0;
+    if (!Bc(e) || !Bc(t)) return;
+    return new URL(t).origin;
+  };
+});
+
+// node_modules/@intlayer/editor/dist/esm/core/createEditorClient.mjs
+var tA, ar, Gc, Xs;
+var Qs = f(() => {
+  o();
+  bs();
+  qs();
+  $c();
+  jt();
+  tA = ({ editor: e, studio: t }) => {
+    const n = typeof window !== "undefined" ? window.location.origin : void 0;
+    const r = typeof window !== "undefined" ? Yc(e?.url, window.location.ancestorOrigins?.[0]) : void 0;
+    return {
+      allowedOrigins: [...new Set([
+        e?.url,
+        t?.url,
+        n,
+        r
+      ].filter(Boolean))],
+      postMessageFn: (s, i) => {
+        if (typeof window === "undefined") return;
+        if (!(window.self !== window.top)) return;
+        window.parent?.postMessage(s, i);
+      }
+    };
+  };
+  ar = 0;
+  Gc = (e) => {
+    ar++;
+    const t = ee();
+    if (t) return t;
+    const n = new ir({
+      mode: "client",
+      messenger: tA(e),
+      configuration: { editor: e.editor },
+      loadDictionaries: e.loadDictionaries
+    });
+    Wt(n);
+    er();
+    n.start();
+    return n;
+  };
+  Xs = () => {
+    ar = Math.max(0, ar - 1);
+    if (ar > 0) return;
+    ee()?.stop();
+    Wt(null);
+  };
+});
+
+// node_modules/@intlayer/editor/dist/esm/core/editedContentSource.mjs
+var Zs, Kc;
+var Vc = f(() => {
+  o();
+  L();
+  jt();
+  Zs = (e, t) => {
     let n = e;
     while (n && typeof n === "object") {
-      const r = n;
-      if (r.nodeType === S) {
-        const s = r[S];
+      const r = oe(n);
+      if (r === C) {
+        const s = W(n, r);
         n = t ? s?.[t] : void 0;
-      } else if (r.nodeType === x || r.nodeType === k) n = r[r.nodeType];
-      else if (r.nodeType === V) n = r.content;
+      } else if (r === P || r === M) n = W(n, r);
+      else if (r === F) n = pn(n, "content");
       else return;
     }
     return typeof n === "string" ? n : void 0;
   };
-  Ec = (e, t, n) => {
+  Kc = (e, t, n) => {
     let r;
     let s = null;
     const i = (d) => {
@@ -3636,7 +3794,7 @@ var _c = f(() => {
         i(void 0);
         return;
       }
-      const u = () => i(Ms(d.getContentValue(e, t), d.currentLocale.value));
+      const u = () => i(Zs(d.getContentValue(e, t), d.currentLocale.value));
       u();
       d.editedContent.addEventListener("change", u);
       d.currentLocale.addEventListener("change", u);
@@ -3645,8 +3803,8 @@ var _c = f(() => {
         d.currentLocale.removeEventListener("change", u);
       };
     };
-    a(q());
-    const l = Je(a);
+    a(ee());
+    const l = dt(a);
     return () => {
       l();
       s?.();
@@ -3654,198 +3812,141 @@ var _c = f(() => {
   };
 });
 
-// node_modules/@intlayer/editor/dist/esm/core/getLocalEditorParentOrigin.mjs
-var pT, hc, yc;
-var Tc = f(() => {
-  o();
-  pT = /* @__PURE__ */ new Set([
-    "localhost",
-    "127.0.0.1",
-    "[::1]"
-  ]);
-  hc = (e) => {
-    try {
-      return pT.has(new URL(e).hostname);
-    } catch {
-      return false;
-    }
-  };
-  yc = (e, t) => {
-    if (!e || !t) return void 0;
-    if (!hc(e) || !hc(t)) return;
-    return new URL(t).origin;
-  };
-});
-
 // node_modules/@intlayer/editor/dist/esm/core/initEditorClient.mjs
-var mT, Wn, Ac, Ic;
-var Nc = f(() => {
+var Wc;
+var jc = f(() => {
   o();
-  R();
-  Ls();
-  Ps();
-  Tc();
-  xt();
-  mT = () => {
-    const e = typeof window !== "undefined" ? window.location.origin : void 0;
-    const t = typeof window !== "undefined" ? yc(xe?.url, window.location.ancestorOrigins?.[0]) : void 0;
-    return {
-      allowedOrigins: [...new Set([
-        xe?.url,
-        qn?.url,
-        e,
-        t
-      ].filter(Boolean))],
-      postMessageFn: (n, r) => {
-        if (typeof window === "undefined") return;
-        if (!(window.self !== window.top)) return;
-        window.parent?.postMessage(n, r);
-      }
-    };
-  };
-  Wn = 0;
-  Ac = () => {
-    Wn++;
-    const e = q();
-    if (e) return e;
-    const t = new Vn({
-      mode: "client",
-      messenger: mT(),
-      configuration: { editor: xe }
-    });
-    wt(t);
-    Gn();
-    t.start();
-    return t;
-  };
-  Ic = () => {
-    Wn = Math.max(0, Wn - 1);
-    if (Wn > 0) return;
-    q()?.stop();
-    wt(null);
-  };
+  S();
+  Qs();
+  Wc = () => Gc({
+    editor: ht,
+    studio: fr
+  });
 });
 
 // node_modules/@intlayer/editor/dist/esm/index.mjs
-var ws = {};
-ot(ws, {
-  CLIENT_HEARTBEAT_INTERVAL_MS: () => Ds,
-  CLIENT_HEARTBEAT_TIMEOUT_MS: () => bs,
-  CrossFrameMessenger: () => Yn,
-  CrossFrameStateManager: () => ae,
-  EditorStateManager: () => Vn,
-  IframeClickInterceptor: () => Kn,
-  IntlayerContentSelectorElement: () => Ns,
-  IntlayerContentSelectorWrapperElement: () => Ts,
-  MessageKey: () => et,
-  UrlStateManager: () => $n,
-  createSharedWindowState: () => kt,
-  defineIntlayerContentSelectorWrapper: () => Fn,
-  defineIntlayerElements: () => Gn,
-  getGlobalEditorManager: () => q,
-  initEditorClient: () => Ac,
-  onGlobalEditorManagerChange: () => Je,
-  resolveEditedSource: () => Ms,
-  setGlobalEditorManager: () => wt,
-  stopEditorClient: () => Ic,
-  subscribeToEditedContentSource: () => Ec
+var zc = {};
+_t(zc, {
+  CLIENT_HEARTBEAT_INTERVAL_MS: () => js,
+  CLIENT_HEARTBEAT_TIMEOUT_MS: () => zs,
+  CrossFrameMessenger: () => tr,
+  CrossFrameStateManager: () => ge,
+  EditorStateManager: () => ir,
+  IframeClickInterceptor: () => nr,
+  IntlayerContentSelectorElement: () => Ds,
+  IntlayerContentSelectorWrapperElement: () => Cs,
+  MessageKey: () => ut,
+  UrlStateManager: () => or,
+  createSharedWindowState: () => zt,
+  defineIntlayerContentSelectorWrapper: () => Zn,
+  defineIntlayerElements: () => er,
+  getGlobalEditorManager: () => ee,
+  initEditorClient: () => Wc,
+  onGlobalEditorManagerChange: () => dt,
+  resolveEditedSource: () => Zs,
+  setGlobalEditorManager: () => Wt,
+  sortDictionariesByLocale: () => rr,
+  stopEditorClient: () => Xs,
+  subscribeToEditedContentSource: () => Kc
 });
-var xs = f(() => {
+var qc = f(() => {
   o();
-  xt();
-  tt();
-  As();
-  Ls();
-  Rs();
-  Ss();
-  Cs();
+  jt();
+  ft();
   Os();
-  vs();
+  bs();
   Ps();
-  _c();
-  Nc();
+  Ms();
+  ws();
+  xs();
+  ks();
+  Us();
+  qs();
+  Qs();
+  Vc();
+  jc();
 });
 
 // <stdin>
 o();
 
 // node_modules/intlayer/dist/esm/index.mjs
-var is = {};
-ot(is, {
-  ALL_LOCALES: () => Sa,
-  Intl: () => ei,
-  LocaleStorageClient: () => it,
-  LocaleStorageServer: () => Zn,
-  Locales: () => Pt,
-  compact: () => Qs,
-  comparePaths: () => _o,
-  cond: () => Qo,
-  currency: () => Zs,
-  date: () => Js,
-  defaultLocale: () => Ny,
-  enu: () => Zo,
-  file: () => Ys,
-  gender: () => Jo,
-  generateSitemap: () => Ao,
-  generateSitemapUrl: () => Ln,
-  getBrowserLocale: () => No,
-  getCanonicalPath: () => Se,
-  getCondition: () => Qt,
-  getCookie: () => ze,
-  getDictionary: () => Z,
-  getDictionaryAsync: () => go,
-  getEnumeration: () => rn,
-  getHTMLTextDir: () => Lo,
-  getIntlayer: () => br,
-  getLocale: () => Ct,
-  getLocaleFromPath: () => We,
-  getLocaleFromRequest: () => Ro,
-  getLocaleFromStorageClient: () => re,
-  getLocaleFromStorageServer: () => Ue,
-  getLocaleLang: () => So,
-  getLocaleName: () => Co,
-  getLocalizedPath: () => Rt,
-  getLocalizedUrl: () => Ce,
-  getMarkdownMetadata: () => De,
-  getMultilingualUrls: () => St,
-  getNesting: () => cn,
-  getPathWithoutLocale: () => ue,
-  getPrefix: () => J,
-  getRewriteRules: () => fe,
-  getTranslation: () => ht,
-  html: () => es,
-  insert: () => ts,
-  isDeclaredLocale: () => pe,
-  list: () => ti,
-  localeDetector: () => Ve,
-  localeFlatMap: () => vo,
-  localeMap: () => Oo,
-  localeRecord: () => Do,
-  localeResolver: () => Oe,
-  locales: () => Ay,
-  localize: () => Ho,
-  localizeHref: () => me,
-  md: () => On,
-  nest: () => ns,
-  normalizePath: () => Lt,
-  number: () => ni,
-  percentage: () => ri,
-  plural: () => Nr,
-  relativeTime: () => oi,
-  requiredLocales: () => Iy,
-  select: () => rs,
-  setLocaleInStorageClient: () => ke,
-  setLocaleInStorageServer: () => Wt,
-  t: () => bt,
-  units: () => si,
-  validatePrefix: () => Fo
+var Is = {};
+_t(Is, {
+  ALL_LOCALES: () => qa,
+  Intl: () => yi,
+  LocaleStorageClient: () => Tt,
+  LocaleStorageServer: () => gr,
+  Locales: () => Vt,
+  compact: () => Ei,
+  comparePaths: () => wo,
+  cond: () => ms,
+  currency: () => _i,
+  date: () => hi,
+  defaultLocale: () => rT,
+  enu: () => gs,
+  file: () => ai,
+  gender: () => Es,
+  generateSitemap: () => Ho,
+  generateSitemapUrl: () => Fn,
+  getBrowserLocale: () => Bo,
+  getCanonicalPath: () => Ue,
+  getCondition: () => un,
+  getCookie: () => it,
+  getDictionary: () => se,
+  getDictionaryAsync: () => Po,
+  getEnumeration: () => yn,
+  getHTMLTextDir: () => Yo,
+  getIntlayer: () => Wr,
+  getLocale: () => Bt,
+  getLocaleFromPath: () => st,
+  getLocaleFromRequest: () => $o,
+  getLocaleFromStorageClient: () => le,
+  getLocaleFromStorageServer: () => qe,
+  getLocaleLang: () => Go,
+  getLocaleName: () => Ko,
+  getLocalizedPath: () => Ht,
+  getLocalizedUrl: () => He,
+  getMarkdownMetadata: () => Ye,
+  getMultilingualUrls: () => Ft,
+  getNesting: () => In,
+  getPathWithoutLocale: () => Te,
+  getPrefix: () => ie,
+  getRewriteRules: () => Ae,
+  getTranslation: () => bt,
+  html: () => _s,
+  insert: () => hs,
+  isDeclaredLocale: () => Ne,
+  list: () => Ti,
+  localeDetector: () => ot,
+  localeFlatMap: () => Wo,
+  localeMap: () => Vo,
+  localeRecord: () => jo,
+  localeResolver: () => Fe,
+  locales: () => tT,
+  localize: () => ts,
+  localizeHref: () => Ie,
+  md: () => Gn,
+  nest: () => ys,
+  normalizePath: () => Ut,
+  number: () => Ai,
+  percentage: () => Ni,
+  plural: () => Hr,
+  relativeTime: () => Ii,
+  requiredLocales: () => nT,
+  select: () => Ts,
+  setLocaleInStorageClient: () => ze,
+  setLocaleInStorageServer: () => sn,
+  t: () => Kt,
+  units: () => Li,
+  validatePrefix: () => ns
 });
 o();
-R();
+S();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/file/fileBrowser.mjs
 o();
-var Ys = (e) => {
+var ai = (e) => {
   throw new Error("file is not available in browser");
 };
 
@@ -3854,32 +3955,36 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/formatters/index.mjs
 o();
-Q();
+ne();
 
 // node_modules/@intlayer/core/dist/esm/formatters/compact.mjs
 o();
-Q();
-var Jn = (e, t) => O("NumberFormat", t?.locale, {
+ne();
+var Er = (e, t) => O("NumberFormat", t?.locale, {
   ...t,
   notation: "compact"
 }).format(Number(e));
 
 // node_modules/@intlayer/core/dist/esm/formatters/currency.mjs
 o();
-Q();
-var er = (e, t) => O("NumberFormat", t?.locale, {
-  style: "currency",
-  currency: t?.currency ?? "USD",
-  currencyDisplay: t?.currencyDisplay ?? "symbol",
-  minimumFractionDigits: t?.minimumFractionDigits ?? 2,
-  maximumFractionDigits: t?.maximumFractionDigits ?? 2,
-  ...t
-}).format(Number(e));
+ne();
+var _r = (e, t) => {
+  const n = t?.minimumFractionDigits ?? Math.min(2, t?.maximumFractionDigits ?? 2);
+  const r = t?.maximumFractionDigits ?? Math.max(2, n);
+  return O("NumberFormat", t?.locale, {
+    style: "currency",
+    currency: t?.currency ?? "USD",
+    currencyDisplay: t?.currencyDisplay ?? "symbol",
+    ...t,
+    minimumFractionDigits: n,
+    maximumFractionDigits: r
+  }).format(Number(e));
+};
 
 // node_modules/@intlayer/core/dist/esm/formatters/date.mjs
 o();
-Q();
-var Xs = {
+ne();
+var gi = {
   short: {
     year: "2-digit",
     month: "2-digit",
@@ -3913,17 +4018,17 @@ var Xs = {
     second: "numeric"
   }
 };
-var tr = (e, t) => {
+var hr = (e, t) => {
   const n = new Date(e);
-  const r = typeof t === "string" ? Xs[t] ?? {} : t;
+  const r = typeof t === "string" ? gi[t] ?? {} : t;
   const s = typeof t === "object" ? t?.locale : void 0;
   return O("DateTimeFormat", s, r).format(n);
 };
 
 // node_modules/@intlayer/core/dist/esm/formatters/list.mjs
 o();
-Q();
-var nr = (e, t) => O("ListFormat", t?.locale, {
+ne();
+var yr = (e, t) => O("ListFormat", t?.locale, {
   type: t?.type ?? "conjunction",
   style: t?.style ?? "long",
   ...t
@@ -3931,13 +4036,13 @@ var nr = (e, t) => O("ListFormat", t?.locale, {
 
 // node_modules/@intlayer/core/dist/esm/formatters/number.mjs
 o();
-Q();
-var rr = (e, { locale: t, ...n } = {}) => O("NumberFormat", t, n).format(Number(e));
+ne();
+var Tr = (e, { locale: t, ...n } = {}) => O("NumberFormat", t, n).format(Number(e));
 
 // node_modules/@intlayer/core/dist/esm/formatters/percentage.mjs
 o();
-Q();
-var or = (e, { locale: t, ...n } = {}) => {
+ne();
+var Ar = (e, { locale: t, ...n } = {}) => {
   let r = Number(e);
   if (r > 1) r /= 100;
   return O("NumberFormat", t, {
@@ -3948,8 +4053,8 @@ var or = (e, { locale: t, ...n } = {}) => {
 
 // node_modules/@intlayer/core/dist/esm/formatters/relativeTime.mjs
 o();
-Q();
-var zc = (e, t, n) => {
+ne();
+var Il = (e, t, n) => {
   const r = (t.getTime() - e.getTime()) / 1e3;
   switch (n) {
     case "second":
@@ -3970,18 +4075,18 @@ var zc = (e, t, n) => {
       return r;
   }
 };
-var sr = (e, t = /* @__PURE__ */ new Date(), n) => {
+var Nr = (e, t = /* @__PURE__ */ new Date(), n) => {
   const r = new Date(e);
   const s = new Date(t);
   const i = n?.unit ?? "second";
-  const a = zc(r, s, i);
+  const a = Il(r, s, i);
   return O("RelativeTimeFormat", n?.locale, n).format(Math.round(a), i);
 };
 
 // node_modules/@intlayer/core/dist/esm/formatters/units.mjs
 o();
-Q();
-var ir = (e, t) => O("NumberFormat", t?.locale, {
+ne();
+var Ir = (e, t) => O("NumberFormat", t?.locale, {
   style: "unit",
   unit: t?.unit ?? "day",
   unitDisplay: t?.unitDisplay ?? "short",
@@ -3989,103 +4094,103 @@ var ir = (e, t) => O("NumberFormat", t?.locale, {
 }).format(Number(e));
 
 // node_modules/intlayer/dist/esm/deprecatedFormatters.mjs
-var Qs = Jn;
-var Zs = er;
-var Js = tr;
-var ei = Fe;
-var ti = nr;
-var ni = rr;
-var ri = or;
-var oi = sr;
-var si = ir;
+var Ei = Er;
+var _i = _r;
+var hi = hr;
+var yi = Qe;
+var Ti = yr;
+var Ai = Tr;
+var Ni = Ar;
+var Ii = Nr;
+var Li = Ir;
 
 // node_modules/@intlayer/core/dist/esm/interpreter/index.mjs
 o();
-cr();
-Xt();
-ur();
-ut();
-_t();
+Rr();
+dn();
+Or();
+Lt();
+Dt();
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getDictionaryAsync.mjs
 o();
-mo();
-de();
-Xt();
-_t();
-oe();
-var sd = jt();
-var id = (e) => typeof e === "object" && e !== null && "content" in e;
-var yn = async (e, t, n, r) => {
+bo();
+ye();
+dn();
+Dt();
+pe();
+var Ud = cn();
+var Hd = (e) => typeof e === "object" && e !== null && "content" in e;
+var wn = async (e, t, n, r) => {
   let s;
   let i;
   if (false) {
-    const A = pn(n);
-    s = A.locale;
-    i = A.selector;
+    const h = On(n);
+    s = h.locale;
+    i = h.selector;
   } else s = n;
-  const a = s ?? await at();
+  const a = s ?? await At();
   const l = r(a);
-  if (id(e)) return Z(e, false ? {
+  if (Hd(e)) return se(e, false ? {
     ...i,
     locale: a
   } : a, l);
-  const d = `${t}_${a}_${false ? Be(i) : ""}`;
-  const u = qt(sd, l, true);
+  const d = `${t}_${a}_${false ? Je(i) : ""}`;
+  const u = ln(Ud, l, true);
   const p = u.get(d);
   if (p) return p;
-  const m = It({
+  const m = xt({
     loaderMap: e,
     key: t,
     locale: a,
     selector: i,
-    transform: (A, y) => Z(A, y, l)
+    transform: (h, A) => se(h, A, l)
   });
   u.set(d, m);
   m.catch(() => u.delete(d));
   return m;
 };
-var go = (e, t, n, r) => yn(e, t, n, () => r);
+var Po = (e, t, n, r) => wn(e, t, n, () => r);
 
 // node_modules/@intlayer/core/dist/esm/interpreter/index.mjs
-Rr();
-Sr();
+Br();
+Yr();
 
 // node_modules/@intlayer/core/dist/esm/interpreter/getHTML.mjs
 o();
 
 // node_modules/@intlayer/core/dist/esm/interpreter/index.mjs
-mt();
-Pr();
-Mr();
-wr();
-xr();
-kr();
-un();
-fn();
-Ur();
-oe();
+Ct();
+jr();
+zr();
+qr();
+Xr();
+Jr();
+Sn();
+Cn();
+eo();
+pe();
 
 // node_modules/@intlayer/core/dist/esm/interpreter/splitAndJoinInsertion.mjs
 o();
-mt();
+Ct();
 
 // node_modules/@intlayer/core/dist/esm/localization/index.mjs
 o();
 
 // node_modules/@intlayer/core/dist/esm/localization/basePath.mjs
 o();
-R();
-var Eo = (e) => {
+S();
+var Mo = (e) => {
   const t = e?.replace(/^\/+|\/+$/g, "");
   return t ? `/${t}` : "";
 };
-var Ie = (e, t) => {
+var Me = (e, t) => {
   if (true) return {
     basePath: "",
     pathname: e
   };
-  const n = Eo(t ?? T?.basePath);
+  const n = Mo(t ?? T?.basePath);
   if (n && (e === n || e.startsWith(`${n}/`))) return {
     basePath: n,
     pathname: e.slice(n.length) || "/"
@@ -4095,28 +4200,28 @@ var Ie = (e, t) => {
     pathname: e
   };
 };
-var Ne = (e, t) => true ? e : Ie(e, t).pathname;
-var Le = (e, t) => true ? t : e && t === "/" ? e : `${e}${t}`;
+var we = (e, t) => true ? e : Me(e, t).pathname;
+var xe = (e, t) => true ? t : e && t === "/" ? e : `${e}${t}`;
 
 // node_modules/@intlayer/core/dist/esm/localization/comparePaths.mjs
 o();
-Te();
+Oe();
 
 // node_modules/@intlayer/core/dist/esm/localization/getPathWithoutLocale.mjs
 o();
-R();
-Te();
-var ud = false;
-var fd = true;
-var ue = (e, t = E?.locales) => {
-  const n = j(e);
+S();
+Oe();
+var Gd = false;
+var Kd = true;
+var Te = (e, t = g?.locales) => {
+  const n = J(e);
   let r = e;
   if (e?.endsWith("/")) r = e.slice(0, -1);
   const s = n ? new URL(r) : new URL(r, "http://e.com");
   const i = s.pathname;
   if (!i.startsWith("/")) s.pathname = `/${i}`;
-  if (!ud) {
-    const { basePath: a, pathname: l } = false ? Ie(i) : {
+  if (!Gd) {
+    const { basePath: a, pathname: l } = false ? Me(i) : {
       basePath: "",
       pathname: i
     };
@@ -4124,11 +4229,11 @@ var ue = (e, t = E?.locales) => {
     const u = d[1];
     if (t?.includes(u)) {
       d.splice(1, 1);
-      const p = d.join("/") || "/";
-      s.pathname = false ? Le(a, p) : p;
+      const p = d.join("/").replace(/^\/*/, "/");
+      s.pathname = false ? xe(a, p) : p;
     }
   }
-  if (!fd) {
+  if (!Kd) {
     const a = new URLSearchParams(s.search);
     if (a.has("locale")) {
       a.delete("locale");
@@ -4140,49 +4245,49 @@ var ue = (e, t = E?.locales) => {
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/comparePaths.mjs
-var Lt = (e, t) => {
-  const n = ue(e || "/", t);
-  const r = j(n) ? new URL(n) : new URL(n, "http://e.com");
-  const s = Ne(r.pathname);
+var Ut = (e, t) => {
+  const n = Te(e || "/", t);
+  const r = J(n) ? new URL(n) : new URL(n, "http://e.com");
+  const s = we(r.pathname);
   if (s.length > 1 && s.endsWith("/")) return s.slice(0, -1);
   return s || "/";
 };
-var _o = (e, t, n) => Lt(e, n) === Lt(t, n);
+var wo = (e, t, n) => Ut(e, n) === Ut(t, n);
 
 // node_modules/@intlayer/core/dist/esm/localization/domainUtils.mjs
 o();
-var Re = (e) => {
+var ke = (e) => {
   try {
     return /^https?:\/\//.test(e) ? new URL(e).hostname : e;
   } catch {
     return e;
   }
 };
-var ho = (e) => /^https?:\/\//.test(e) ? e : `https://${e}`;
+var xo = (e) => /^https?:\/\//.test(e) ? e : `https://${e}`;
 
 // node_modules/@intlayer/core/dist/esm/localization/generateSitemap.mjs
 o();
-Te();
+Oe();
 
 // node_modules/@intlayer/core/dist/esm/localization/getMultilingualUrls.mjs
 o();
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocalizedUrl.mjs
 o();
-R();
-Te();
+S();
+Oe();
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocalizedPath.mjs
 o();
-R();
+S();
 
 // node_modules/@intlayer/core/dist/esm/localization/getCanonicalPath.mjs
 o();
-R();
+S();
 
 // node_modules/@intlayer/core/dist/esm/localization/rewriteMatch.mjs
 o();
-var fe = (e, t = "url") => {
+var Ae = (e, t = "url") => {
   if (!e || true) return void 0;
   if (Array.isArray(e.rules)) return e;
   if ("url" in e) return e[t];
@@ -4193,27 +4298,27 @@ var fe = (e, t = "url") => {
     }))
   })) };
 };
-var $i = /* @__PURE__ */ new Map();
-var pd = (e) => {
-  const t = $i.get(e);
+var ua = /* @__PURE__ */ new Map();
+var Vd = (e) => {
+  const t = ua.get(e);
   if (t) return t;
   const n = e.replace(/\//g, "\\/").replace(/\\\/:(?:[^/\\*+?]+)\*/g, "(?:\\/(.*))?").replace(/\\\/:(?:[^/\\*+?]+)\?/g, "(?:\\/([^\\/]+))?").replace(/:([^/\\*+?]+)\*/g, "(.*)").replace(/:([^/\\*+?]+)\?/g, "([^\\/]*)").replace(/:([^/\\*+?]+)\+/g, "(.+)").replace(/:([^/\\*+?]+)/g, "([^\\/]+)");
   const r = new RegExp(`^${n}$`);
-  $i.set(e, r);
+  ua.set(e, r);
   return r;
 };
-var Tn = (e, t) => {
+var xn = (e, t) => {
   let n = 0;
   return e.replace(/:([^/\\*+?]+)[*+?]?/g, () => t[n++] ?? "").replace(/\/+/g, "/").replace(/\/$/, "") || "/";
 };
-var An = (e, t) => {
-  const n = pd(t);
+var kn = (e, t) => {
+  const n = Vd(t);
   const r = e.match(n);
   return r ? r.slice(1) : null;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getCanonicalPath.mjs
-var md = (e) => {
+var Wd = (e) => {
   if (!e.includes("%")) return e;
   try {
     return decodeURI(e);
@@ -4221,18 +4326,18 @@ var md = (e) => {
     return e;
   }
 };
-var Se = (e, t, n) => {
-  const r = fe(n ?? T?.rewrite, "url");
+var Ue = (e, t, n) => {
+  const r = Ae(n ?? T?.rewrite, "url");
   if (!r || true) return e;
-  const s = md(e);
+  const s = Wd(e);
   for (const i of r.rules) {
     const { canonical: a, localized: l } = i;
     const d = t ? [t] : Object.keys(l);
     for (const u of d) {
       const p = l[u];
       if (!p) continue;
-      const m = An(s, p);
-      if (m) return Tn(a, m);
+      const m = kn(s, p);
+      if (m) return xn(a, m);
     }
   }
   return e;
@@ -4240,21 +4345,21 @@ var Se = (e, t, n) => {
 
 // node_modules/@intlayer/core/dist/esm/localization/getPrefix.mjs
 o();
-R();
-ye();
-var H = (e = {}) => ({
+S();
+Ce();
+var Y = (e = {}) => ({
   ...e,
-  defaultLocale: e.defaultLocale ?? E?.defaultLocale ?? ne,
-  mode: e.mode ?? T?.mode ?? so,
-  locales: e.locales ?? E?.locales ?? $e,
+  defaultLocale: e.defaultLocale ?? g?.defaultLocale ?? ce,
+  mode: e.mode ?? T?.mode ?? Io,
+  locales: e.locales ?? g?.locales ?? rt,
   rewrite: e.rewrite ?? T?.rewrite,
   domains: e.domains ?? T?.domains,
   basePath: e.basePath ?? T?.basePath
 });
-var pe = (e, t) => !!e && (t ?? E.locales).includes(e);
-var J = (e, t = {}) => {
-  const { defaultLocale: n, mode: r, locales: s, domains: i } = H(t);
-  if (!e || !pe(e, s)) return {
+var Ne = (e, t) => !!e && (t ?? g.locales).includes(e);
+var ie = (e, t = {}) => {
+  const { defaultLocale: n, mode: r, locales: s, domains: i } = Y(t);
+  if (!e || !Ne(e, s)) return {
     prefix: "",
     localePrefix: void 0
   };
@@ -4274,19 +4379,19 @@ var J = (e, t = {}) => {
 
 // node_modules/@intlayer/core/dist/esm/localization/rewriteUtils.mjs
 o();
-R();
-var In = (e, t, n) => {
+S();
+var Un = (e, t, n) => {
   if (!n || true) return {
     path: e,
     isRewritten: false
   };
   for (const r of n.rules) {
     const { canonical: s, localized: i } = r;
-    const a = An(e, s);
+    const a = kn(e, s);
     if (a) {
-      const l = i[t ?? E.defaultLocale];
+      const l = i[t ?? g.defaultLocale];
       if (l) return {
-        path: Tn(l, a),
+        path: xn(l, a),
         isRewritten: true
       };
     }
@@ -4296,80 +4401,80 @@ var In = (e, t, n) => {
     isRewritten: false
   };
 };
-var yo = (e, t, n) => {
+var ko = (e, t, n) => {
   if (true) return void 0;
-  const r = fe(n, "url");
+  const r = Ae(n, "url");
   if (!r) return void 0;
-  const { basePath: s, pathname: i } = Ie(e);
-  const a = Se(i, void 0, r);
-  const { path: l, isRewritten: d } = In(a, t, r);
-  if (d && l !== i) return Le(s, l);
+  const { basePath: s, pathname: i } = Me(e);
+  const a = Ue(i, void 0, r);
+  const { path: l, isRewritten: d } = Un(a, t, r);
+  if (d && l !== i) return xe(s, l);
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocalizedPath.mjs
-var Ed = 1e3;
-var Nn = /* @__PURE__ */ new Map();
-var Vi = (e, t, n) => {
-  const { defaultLocale: r, mode: s, locales: i, rewrite: a, domains: l, basePath: d } = H(n);
-  const u = fe(a, "url");
+var zd = 1e3;
+var Hn = /* @__PURE__ */ new Map();
+var fa = (e, t, n) => {
+  const { defaultLocale: r, mode: s, locales: i, rewrite: a, domains: l, basePath: d } = Y(n);
+  const u = Ae(a, "url");
   const p = new URL(e, "http://e.com");
-  const { basePath: m, pathname: A } = Ie(p.pathname, d);
-  const y = new URL(ue(`${A}${p.search}${p.hash}`, i), "http://e.com");
-  const D = In(Se(y.pathname, void 0, u), t, u).path;
-  if (false) return `${Le(m, D)}${y.search}${y.hash}`;
+  const { basePath: m, pathname: h } = Me(p.pathname, d);
+  const A = new URL(Te(`${h}${p.search}${p.hash}`, i), "http://e.com");
+  const D = Un(Ue(A.pathname, void 0, u), t, u).path;
+  if (false) return `${xe(m, D)}${A.search}${A.hash}`;
   if (false) {
-    const P = new URLSearchParams(y.search);
-    P.set("locale", t.toString());
-    const _ = P.toString();
-    return `${Le(m, D)}${_ ? `?${_}` : ""}${y.hash}`;
+    const b = new URLSearchParams(A.search);
+    b.set("locale", t.toString());
+    const E = b.toString();
+    return `${xe(m, D)}${E ? `?${E}` : ""}${A.hash}`;
   }
-  const { prefix: N } = J(t, {
+  const { prefix: N } = ie(t, {
     defaultLocale: r,
     mode: s,
     locales: i,
     domains: l
   });
-  let L = `/${N}${D}`.replace(/\/+/g, "/");
-  if (L.length > 1 && L.endsWith("/")) L = L.slice(0, -1);
-  return `${Le(m, L)}${y.search}${y.hash}`;
+  let I = `/${N}${D}`.replace(/\/+/g, "/");
+  if (I.length > 1 && I.endsWith("/")) I = I.slice(0, -1);
+  return `${xe(m, I)}${A.search}${A.hash}`;
 };
-var Rt = (e, t = E?.defaultLocale, n = {}) => {
-  for (const i in n) if (i !== "currentDomain" && n[i] !== void 0) return Vi(e, t, n);
+var Ht = (e, t = g?.defaultLocale, n = {}) => {
+  for (const i in n) if (i !== "currentDomain" && n[i] !== void 0) return fa(e, t, n);
   const r = `${t} ${e}`;
-  let s = Nn.get(r);
+  let s = Hn.get(r);
   if (s === void 0) {
-    if (Nn.size >= Ed) Nn.clear();
-    s = Vi(e, t, n);
-    Nn.set(r, s);
+    if (Hn.size >= zd) Hn.clear();
+    s = fa(e, t, n);
+    Hn.set(r, s);
   }
   return s;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocalizedUrl.mjs
-var Ce = (e, t = E?.defaultLocale, n = {}) => {
-  const { domains: r, currentDomain: s, basePath: i } = H(n);
-  const a = j(e);
+var He = (e, t = g?.defaultLocale, n = {}) => {
+  const { domains: r, currentDomain: s, basePath: i } = Y(n);
+  const a = J(e);
   const l = a ? new URL(e) : new URL(e, "http://e.com");
-  const d = false ? Re(s ?? (a ? l.hostname : void 0) ?? (typeof window !== "undefined" ? window?.location?.hostname : void 0) ?? "") || null : null;
+  const d = false ? ke(s ?? (a ? l.hostname : void 0) ?? (typeof window !== "undefined" ? window?.location?.hostname : void 0) ?? "") || null : null;
   const u = false ? r?.[t] : void 0;
-  const p = u ? Re(u) : null;
-  const m = p !== null && (d === null || p !== d) && u ? ho(u) : null;
-  const A = m ? m : a ? `${l.protocol}//${l.host}` : "";
-  const y = Rt(`${l.pathname}${l.search}${l.hash}`, t, n);
-  if (false) return `${A}${Le(Eo(i), y)}`;
-  return `${A}${y}`;
+  const p = u ? ke(u) : null;
+  const m = p !== null && (d === null || p !== d) && u ? xo(u) : null;
+  const h = m ? m : a ? `${l.protocol}//${l.host}` : "";
+  const A = Ht(`${l.pathname}${l.search}${l.hash}`, t, n);
+  if (false) return `${h}${xe(Mo(i), A)}`;
+  return `${h}${A}`;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getMultilingualUrls.mjs
-var St = (e, t = {}) => {
-  const n = H(t);
-  return Object.fromEntries((n.locales ?? []).map((r) => [r, Ce(e, r, n)]));
+var Ft = (e, t = {}) => {
+  const n = Y(t);
+  return Object.fromEntries((n.locales ?? []).map((r) => [r, He(e, r, n)]));
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/generateSitemap.mjs
-var Wi = (e, t, n) => t && (e !== "no-prefix" || _d(n));
-var _d = (e) => Object.values(e ?? {}).some((t) => typeof t === "string" && t.length > 0);
-var To = (e, t, n) => {
+var pa = (e, t, n) => t && (e !== "no-prefix" || qd(n));
+var qd = (e) => Object.values(e ?? {}).some((t) => typeof t === "string" && t.length > 0);
+var Uo = (e, t, n) => {
   const { lastmod: r, changefreq: s, priority: i } = t;
   return [
     "  <url>",
@@ -4381,28 +4486,28 @@ var To = (e, t, n) => {
     "  </url>"
   ].filter(Boolean).join("\n");
 };
-var Ln = (e, t) => {
+var Fn = (e, t) => {
   const { siteUrl: n, changefreq: r, priority: s, lastmod: i, xhtmlLinks: a = true, entryPerLocale: l = false, ...d } = t;
-  const u = H(d);
+  const u = Y(d);
   const p = `${n}${e}`;
   const m = {
     changefreq: r,
     priority: s,
     lastmod: i
   };
-  const A = /\.[a-z0-9]+$/i.test(e);
-  if (!(Wi(u.mode, a, u.domains) && !A)) return To(p, m, []);
-  const y = St(e, d);
-  const D = (L) => j(L) ? L : `${n}${L}`;
-  const N = [...Object.entries(y).map(([L, P]) => `    <xhtml:link rel="alternate" hreflang="${L}" href="${D(P)}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${p}"/>`];
-  if (!l) return To(p, m, N);
-  return Object.values(y).map(D).filter((L) => L.startsWith(n)).filter((L, P, _) => _.indexOf(L) === P).map((L) => To(L, m, N)).join("\n");
+  const h = /\.[a-z0-9]+$/i.test(e);
+  if (!(pa(u.mode, a, u.domains) && !h)) return Uo(p, m, []);
+  const A = Ft(e, d);
+  const D = (I) => J(I) ? I : `${n}${I}`;
+  const N = [...Object.entries(A).map(([I, b]) => `    <xhtml:link rel="alternate" hreflang="${I}" href="${D(b)}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${p}"/>`];
+  if (!l) return Uo(p, m, N);
+  return Object.values(A).map(D).filter((I) => I.startsWith(n)).filter((I, b, E) => E.indexOf(I) === b).map((I) => Uo(I, m, N)).join("\n");
 };
-var Ao = (e, t) => {
+var Ho = (e, t) => {
   const { siteUrl: n, xhtmlLinks: r = true, entryPerLocale: s = false, ...i } = t;
-  const a = H(i);
-  const l = Wi(a.mode, r, a.domains);
-  const d = e.map((u) => Ln(u.path, {
+  const a = Y(i);
+  const l = pa(a.mode, r, a.domains);
+  const d = e.map((u) => Fn(u.path, {
     ...u,
     siteUrl: n,
     xhtmlLinks: r,
@@ -4419,17 +4524,17 @@ ${d.join("\n")}
 
 // node_modules/@intlayer/core/dist/esm/localization/getBrowserLocale.mjs
 o();
-R();
-ye();
-He();
+S();
+Ce();
+Xe();
 
 // node_modules/@intlayer/core/dist/esm/localization/localeDetector.mjs
 o();
 
 // node_modules/@intlayer/core/dist/esm/localization/localeResolver.mjs
 o();
-R();
-var Oe = (e, t = E?.locales, n = E?.defaultLocale) => {
+S();
+var Fe = (e, t = g?.locales, n = g?.defaultLocale) => {
   if (t?.includes(e)) return e;
   const r = [e].flat();
   const s = (i) => i.trim().toLowerCase();
@@ -4448,23 +4553,23 @@ var Oe = (e, t = E?.locales, n = E?.defaultLocale) => {
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/localeDetector.mjs
-var hd = /^\s*([^\s\-;]+)(?:-([^\s;]+))?\s*(?:;(.*))?$/;
-var yd = 1;
-var Td = 512;
-var Ad = 128;
-var qi = (e, t, n) => {
-  if (e.size >= Td) e.delete(e.keys().next().value);
+var Xd = /^\s*([^\s\-;]+)(?:-([^\s;]+))?\s*(?:;(.*))?$/;
+var Qd = 1;
+var Zd = 512;
+var Jd = 128;
+var Ea = (e, t, n) => {
+  if (e.size >= Zd) e.delete(e.keys().next().value);
   e.set(t, n);
   return n;
 };
-var Xi = (e, t) => {
-  const n = hd.exec(e);
+var _a = (e, t) => {
+  const n = Xd.exec(e);
   if (!n) return null;
   const r = n[1];
   const s = n[2];
   const i = n[3];
   const a = s ? `${r}-${s}` : r;
-  let l = yd;
+  let l = Qd;
   if (i) {
     const d = i.split(";");
     for (const u of d) {
@@ -4482,25 +4587,25 @@ var Xi = (e, t) => {
     languageCodeLower: r.toLowerCase()
   };
 };
-var zi = /* @__PURE__ */ new Map();
-var Id = (e) => {
-  const t = zi.get(e);
+var ma = /* @__PURE__ */ new Map();
+var eu = (e) => {
+  const t = ma.get(e);
   if (t !== void 0) return t;
-  return qi(zi, e, Xi(e, 0));
+  return Ea(ma, e, _a(e, 0));
 };
-var Nd = (e) => {
+var tu = (e) => {
   const t = e.split(",");
   const n = [];
   for (let r = 0; r < t.length; r++) {
     const s = t[r]?.trim();
     if (s) {
-      const i = Xi(s, r);
+      const i = _a(s, r);
       if (i) n.push(i);
     }
   }
   return n;
 };
-var Ld = (e, t, n) => {
+var nu = (e, t, n) => {
   let r = 0;
   if (t.fullLocaleLower === e.fullLocaleLower) r |= 4;
   else if (t.languageCodeLower === e.fullLocaleLower) r |= 2;
@@ -4513,58 +4618,58 @@ var Ld = (e, t, n) => {
     specificityScore: r
   };
 };
-var Rd = (e, t, n) => {
+var ru = (e, t, n) => {
   let r = {
     headerIndex: -1,
     qualityScore: 0,
     specificityScore: 0,
     providedIndex: n
   };
-  const s = Id(e);
+  const s = eu(e);
   if (!s) return r;
   for (const i of t) {
-    const a = Ld(s, i, n);
+    const a = nu(s, i, n);
     if (a) {
       if ((r.specificityScore - a.specificityScore || r.qualityScore - a.qualityScore || r.headerIndex - a.headerIndex) < 0) r = a;
     }
   }
   return r;
 };
-var Sd = (e, t) => {
+var ou = (e, t) => {
   return t.qualityScore - e.qualityScore || t.specificityScore - e.specificityScore || e.headerIndex - t.headerIndex || e.providedIndex - t.providedIndex || 0;
 };
-var Io = (e, t) => {
-  const n = Nd(e === void 0 ? "*" : e || "");
+var Fo = (e, t) => {
+  const n = tu(e === void 0 ? "*" : e || "");
   if (!t) return n.filter((r) => r.qualityScore > 0).sort((r, s) => s.qualityScore - r.qualityScore).map((r) => r.fullLocale);
-  return t.map((r, s) => Rd(r, n, s)).filter((r) => r.qualityScore > 0).sort(Sd).map((r) => t[r.providedIndex]);
+  return t.map((r, s) => ru(r, n, s)).filter((r) => r.qualityScore > 0).sort(ou).map((r) => t[r.providedIndex]);
 };
-var ji = /* @__PURE__ */ new Map();
-var Cd = (e, t) => {
+var ga = /* @__PURE__ */ new Map();
+var su = (e, t) => {
   if (!e || !t || e[0] === t || !e.includes(t)) return e;
   return [t, ...e.filter((n) => n !== t)];
 };
-var Ve = (e, t, n) => {
+var ot = (e, t, n) => {
   const r = e["accept-language"];
-  const s = (r?.length ?? 0) <= Ad ? `${r === void 0 ? "\0" : `=${r}`}${t?.join(",") ?? "\0"}${n ?? "\0"}` : void 0;
+  const s = (r?.length ?? 0) <= Jd ? `${r === void 0 ? "\0" : `=${r}`}${t?.join(",") ?? "\0"}${n ?? "\0"}` : void 0;
   if (s !== void 0) {
-    const l = ji.get(s);
+    const l = ga.get(s);
     if (l !== void 0) return l;
   }
-  const i = Io(r, Cd(t, n));
-  const a = Oe(i, t, n);
-  if (s !== void 0) qi(ji, s, a);
+  const i = Fo(r, su(t, n));
+  const a = Fe(i, t, n);
+  if (s !== void 0) Ea(ga, s, a);
   return a;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getBrowserLocale.mjs
-var VC = (function(e) {
+var BO = (function(e) {
   e["Querystring"] = "querystring";
   e["Storage"] = "storage";
   e["Navigator"] = "navigator";
   e["HtmlTag"] = "htmlTag";
   return e;
 })({});
-var Od = () => {
+var iu = () => {
   return {
     order: [
       "querystring",
@@ -4576,7 +4681,7 @@ var Od = () => {
     htmlTag: typeof document !== "undefined" ? document.documentElement : null
   };
 };
-var vd = (e, t) => {
+var au = (e, t) => {
   const n = {};
   const r = () => {
     if (typeof window === "undefined" || !window.location) return;
@@ -4586,13 +4691,13 @@ var vd = (e, t) => {
   };
   const s = () => {
     if (typeof window === "undefined") return;
-    const d = re({
+    const d = le({
       getCookie: (u) => {
         try {
           const p = document.cookie.split(";");
           const m = `${u}=`;
-          const A = p.find((y) => y.trim().startsWith(m));
-          if (A) return A.split("=")[1]?.trim();
+          const h = p.find((A) => A.trim().startsWith(m));
+          if (h) return h.split("=")[1]?.trim();
         } catch {
         }
       },
@@ -4614,7 +4719,7 @@ var vd = (e, t) => {
   const i = () => {
     if (typeof navigator === "undefined") return;
     const d = navigator.languages ?? [navigator.language];
-    const u = Ve({ "accept-language": d.join(",") }, E.locales, E.defaultLocale);
+    const u = ot({ "accept-language": d.join(",") }, g.locales, g.defaultLocale);
     if (u) n["navigator"] = u;
   };
   const a = () => {
@@ -4622,7 +4727,7 @@ var vd = (e, t) => {
     if (d && typeof d.getAttribute === "function") {
       const u = d.getAttribute("lang");
       if (u) {
-        const p = Ve({ "accept-language": u }, E.locales, E.defaultLocale);
+        const p = ot({ "accept-language": u }, g.locales, g.defaultLocale);
         n["htmlTag"] = p;
       }
     }
@@ -4638,25 +4743,25 @@ var vd = (e, t) => {
   });
   return n;
 };
-var Dd = (e, t) => {
+var cu = (e, t) => {
   for (const n of t) {
     const r = e[n];
-    if (r && E.locales.includes(r)) return r;
+    if (r && g.locales.includes(r)) return r;
   }
-  return E?.defaultLocale ?? ne;
+  return g?.defaultLocale ?? ce;
 };
-var No = (e = {}) => {
+var Bo = (e = {}) => {
   const t = {
-    ...Od(),
+    ...iu(),
     ...e
   };
-  const n = vd(t.order ?? [], t);
-  return Dd(n, t.order ?? []);
+  const n = au(t.order ?? [], t);
+  return cu(n, t.order ?? []);
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getHTMLTextDir.mjs
 o();
-var bd = [
+var lu = [
   "Arab",
   "Hebr",
   "Thaa",
@@ -4666,14 +4771,14 @@ var bd = [
   "Rohg",
   "Nkoo"
 ];
-var Lo = (e) => {
+var Yo = (e) => {
   if (!e) return "ltr";
   try {
     const t = new Intl.Locale(e);
     if ("getTextInfo" in t) return t.getTextInfo().direction;
     if ("textInfo" in t) return t.textInfo.direction;
     const n = t.maximize();
-    return bd.includes(n.script ?? "") ? "rtl" : "ltr";
+    return lu.includes(n.script ?? "") ? "rtl" : "ltr";
   } catch {
     return "ltr";
   }
@@ -4681,117 +4786,117 @@ var Lo = (e) => {
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocale.mjs
 o();
-R();
-ye();
-He();
-var Ct = async (e = {}) => {
-  const t = E?.defaultLocale ?? ne;
-  const n = E?.locales ?? $e;
-  const r = Ue({
+S();
+Ce();
+Xe();
+var Bt = async (e = {}) => {
+  const t = g?.defaultLocale ?? ce;
+  const n = g?.locales ?? rt;
+  const r = qe({
     getCookie: e.getCookie,
     getHeader: e.getHeader
   });
   if (r) return r;
   const s = e.getHeader?.("accept-language");
   if (!s) return t;
-  const i = Io(s, n);
-  const a = Oe(i, n, t);
+  const i = Fo(s, n);
+  const a = Fe(i, n, t);
   if (a) return a;
   return t;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocaleFromPath.mjs
 o();
-Te();
-var We = (e = "/", t) => {
-  const { defaultLocale: n, locales: r, mode: s, basePath: i } = H(t);
+Oe();
+var st = (e = "/", t) => {
+  const { defaultLocale: n, locales: r, mode: s, basePath: i } = Y(t);
   if (!n || !r) return n;
-  const a = j(e);
+  const a = J(e);
   const l = e?.endsWith("/") && e.length > 1 ? e.slice(0, -1) : e;
   const d = a ? new URL(l) : new URL(l, "http://e.com");
   if (false) {
     const p = d.searchParams.get("locale");
-    if (pe(p, r)) return p;
+    if (Ne(p, r)) return p;
     return n;
   }
   if (s === "no-prefix") return n;
-  const u = Ne(d.pathname, i).split("/")[1];
-  if (pe(u, r)) return u;
+  const u = we(d.pathname, i).split("/")[1];
+  if (Ne(u, r)) return u;
   if (s === "prefix-no-default") return n;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocaleFromRequest.mjs
 o();
-R();
-Rn();
-var Pd = true;
-var Md = true;
-var wd = false;
-var Qi = (e) => {
-  if (!Pd && T?.mode === "no-prefix") return void 0;
-  if (!Md && T?.mode === "search-params") {
+S();
+Bn();
+var du = true;
+var uu = true;
+var fu = false;
+var ha = (e) => {
+  if (!du && T?.mode === "no-prefix") return void 0;
+  if (!uu && T?.mode === "search-params") {
     const t = new URL(e.toString(), "http://localhost").searchParams.get("locale");
-    return pe(t) ? t : void 0;
+    return Ne(t) ? t : void 0;
   }
-  if (!wd) return We(e.toString());
+  if (!fu) return st(e.toString());
 };
-var Ro = async ({ url: e, headers: t }) => {
-  const n = Qi(e);
+var $o = async ({ url: e, headers: t }) => {
+  const n = ha(e);
   if (n) return n;
-  return Ct({
+  return Bt({
     getHeader: (r) => t.get(r),
-    getCookie: (r) => ze(r, t.get("cookie") ?? void 0)
+    getCookie: (r) => it(r, t.get("cookie") ?? void 0)
   });
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocaleLang.mjs
 o();
-var So = (e) => e?.split("-")[0] ?? "";
+var Go = (e) => e?.split("-")[0] ?? "";
 
 // node_modules/@intlayer/core/dist/esm/localization/getLocaleName.mjs
 o();
-Q();
-var xd = (e, t) => e.charAt(0).toLocaleUpperCase(t) + e.slice(1);
-var Co = (e, t = e) => {
-  const n = new Fe.DisplayNames(t, { type: "language" }).of(e);
+ne();
+var pu = (e, t) => e.charAt(0).toLocaleUpperCase(t) + e.slice(1);
+var Ko = (e, t = e) => {
+  const n = new Qe.DisplayNames(t, { type: "language" }).of(e);
   if (!n) return "Unknown locale";
   if (n === e) return n;
-  return xd(n, t);
+  return pu(n, t);
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/localeMapper.mjs
 o();
-R();
-ye();
-var Oo = (e, t = E.locales ?? [], n = E.defaultLocale ?? ne, r = T?.mode ?? "prefix-no-default") => (t ?? []).map((s) => e({
+S();
+Ce();
+var Vo = (e, t = g.locales ?? [], n = g.defaultLocale ?? ce, r = T?.mode ?? "prefix-no-default") => (t ?? []).map((s) => e({
   locale: s,
   defaultLocale: n,
   locales: t,
   isDefault: s === n,
-  urlPrefix: J(s, {
+  urlPrefix: ie(s, {
     defaultLocale: n,
     mode: r,
     locales: t
   }).localePrefix ? `/${s}` : ""
 }));
-var vo = (e, t = E.locales ?? [], n = E.defaultLocale ?? ne, r = T?.mode ?? "prefix-no-default") => t.flatMap((s) => e({
+var Wo = (e, t = g.locales ?? [], n = g.defaultLocale ?? ce, r = T?.mode ?? "prefix-no-default") => t.flatMap((s) => e({
   locale: s,
   defaultLocale: n,
   locales: t,
   isDefault: s === n,
-  urlPrefix: J(s, {
+  urlPrefix: ie(s, {
     defaultLocale: n,
     mode: r,
     locales: t
   }).localePrefix ? `/${s}` : ""
 }));
-var Do = (e, t = E.locales ?? [], n = E.defaultLocale ?? ne, r = T?.mode ?? "prefix-no-default") => (t ?? []).reduce((s, i) => {
+var jo = (e, t = g.locales ?? [], n = g.defaultLocale ?? ce, r = T?.mode ?? "prefix-no-default") => (t ?? []).reduce((s, i) => {
   s[i] = e({
     locale: i,
     defaultLocale: n,
     locales: t,
     isDefault: i === n,
-    urlPrefix: J(i, {
+    urlPrefix: ie(i, {
       defaultLocale: n,
       mode: r,
       locales: t
@@ -4805,30 +4910,30 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/localization/localizeHref.mjs
 o();
-R();
-Te();
-var kd = /\.(?:avif|css|csv|gif|ico|jpe?g|json|mp3|mp4|ogg|pdf|png|svg|txt|vtt|wav|webm|webmanifest|webp|woff2?|xml|zip)$/i;
-var bo = (e) => {
+S();
+Oe();
+var mu = /\.(?:avif|css|csv|gif|ico|jpe?g|json|mp3|mp4|ogg|pdf|png|svg|txt|vtt|wav|webm|webmanifest|webp|woff2?|xml|zip)$/i;
+var zo = (e) => {
   const t = e.search(/[?#]/);
-  return kd.test(t === -1 ? e : e.slice(0, t));
+  return mu.test(t === -1 ? e : e.slice(0, t));
 };
-var Ud = (e, t) => {
+var gu = (e, t) => {
   if (!/^https?:\/\//i.test(e)) return false;
-  const { domains: n, currentDomain: r } = H(t);
-  const s = Re(e);
+  const { domains: n, currentDomain: r } = Y(t);
+  const s = ke(e);
   const i = r ?? (typeof window !== "undefined" ? window?.location?.hostname : void 0);
-  if (i && Re(i) === s) return true;
-  return Object.values(n ?? {}).some((a) => typeof a === "string" && Re(a) === s);
+  if (i && ke(i) === s) return true;
+  return Object.values(n ?? {}).some((a) => typeof a === "string" && ke(a) === s);
 };
-var Zi = (e, t, n) => {
+var ya = (e, t, n) => {
   if (e === "" || e.startsWith("//")) return e;
-  if (j(e)) {
-    if (!Ud(e, n)) return e;
+  if (J(e)) {
+    if (!gu(e, n)) return e;
   } else if (!e.startsWith("/")) return e;
-  if (bo(e)) return e;
-  return Ce(e, t, n);
+  if (zo(e)) return e;
+  return He(e, t, n);
 };
-var Hd = (e, t) => {
+var Eu = (e, t) => {
   const n = Object.fromEntries(t);
   if (typeof e.query === "object" && e.query !== null) return { query: {
     ...e.query,
@@ -4842,48 +4947,48 @@ var Hd = (e, t) => {
   for (const [s, i] of t) r.set(s, i);
   return { search: `?${r.toString()}` };
 };
-var Fd = (e, t, n) => {
+var _u = (e, t, n) => {
   const r = typeof e.pathname === "string" ? "pathname" : typeof e.path === "string" ? "path" : void 0;
   if (!r) return e;
   const s = e[r];
-  const i = Zi(s, t, n);
+  const i = ya(s, t, n);
   if (i === s) return e;
   const a = new URL(i, "http://e.com");
-  const l = j(i) ? a.origin : "";
+  const l = J(i) ? a.origin : "";
   return {
     ...e,
     [r]: `${l}${a.pathname}`,
-    ...a.search ? Hd(e, a.searchParams) : void 0
+    ...a.search ? Eu(e, a.searchParams) : void 0
   };
 };
-var me = (e, t = E?.defaultLocale, n = {}) => {
-  if (typeof e === "string") return Zi(e, t, n);
-  if (typeof e === "object" && e !== null) return Fd(e, t, n);
+var Ie = (e, t = g?.defaultLocale, n = {}) => {
+  if (typeof e === "string") return ya(e, t, n);
+  if (typeof e === "object" && e !== null) return _u(e, t, n);
   return e;
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/localize.mjs
 o();
-R();
+S();
 
 // node_modules/@intlayer/core/dist/esm/localization/localizeDestination.mjs
 o();
-R();
-var Mo = ["to", "href"];
-var ve = (e) => {
+S();
+var Xo = ["to", "href"];
+var Be = (e) => {
   if (typeof e !== "object" || e === null) return false;
   const t = Object.getPrototypeOf(e);
   return t === Object.prototype || t === null;
 };
-var Po = (e, t) => {
+var qo = (e, t) => {
   if (!t) return { ...e };
   const { locale: n, ...r } = e;
   return r;
 };
-var Ot = ({ keys: e = Mo, routing: t = {}, routePattern: n } = {}) => {
+var Yt = ({ keys: e = Xo, routing: t = {}, routePattern: n } = {}) => {
   const r = (a, l) => {
     const d = a;
-    if (!n || typeof d.pathname !== "string" || n.toPattern(d.pathname) !== d.pathname) return me(a, l, t);
+    if (!n || typeof d.pathname !== "string" || n.toPattern(d.pathname) !== d.pathname) return Ie(a, l, t);
     const { localeKey: u } = n;
     const p = n.setLocaleParam(d[u], l);
     return p === d[u] ? a : {
@@ -4896,61 +5001,61 @@ var Ot = ({ keys: e = Mo, routing: t = {}, routePattern: n } = {}) => {
     const u = (d ? a.locale : void 0) ?? l;
     let p;
     let m = false;
-    for (const A of e) {
-      const y = a[A];
-      if (y === void 0 || y === null) continue;
+    for (const h of e) {
+      const A = a[h];
+      if (A === void 0 || A === null) continue;
       m = true;
-      const D = typeof y === "string" ? n?.toPattern(y) : void 0;
+      const D = typeof A === "string" ? n?.toPattern(A) : void 0;
       if (D !== void 0 && n) {
-        const { localeKey: L } = n;
-        const P = n.setLocaleParam(a[L], u);
-        if (D !== y || P !== a[L]) {
-          p ??= Po(a, d);
-          p[A] = D;
-          p[L] = P;
+        const { localeKey: I } = n;
+        const b = n.setLocaleParam(a[I], u);
+        if (D !== A || b !== a[I]) {
+          p ??= qo(a, d);
+          p[h] = D;
+          p[I] = b;
         }
         continue;
       }
-      if (typeof y !== "string" && !ve(y)) continue;
-      const N = r(y, u);
-      if (N !== y) {
-        p ??= Po(a, d);
-        p[A] = N;
+      if (typeof A !== "string" && !Be(A)) continue;
+      const N = r(A, u);
+      if (N !== A) {
+        p ??= qo(a, d);
+        p[h] = N;
       }
     }
     if (!m && (typeof a.pathname === "string" || typeof a.path === "string")) return r(a, l);
-    return p ?? (d ? Po(a, true) : a);
+    return p ?? (d ? qo(a, true) : a);
   };
   const i = (a, l) => {
-    const d = l ?? E?.defaultLocale;
-    if (typeof a === "string") return n?.toPattern(a) ?? me(a, d, t);
-    return ve(a) ? s(a, d) : a;
+    const d = l ?? g?.defaultLocale;
+    if (typeof a === "string") return n?.toPattern(a) ?? Ie(a, d, t);
+    return Be(a) ? s(a, d) : a;
   };
   return Object.assign(i, { keys: e });
 };
-var Ji = Ot();
+var Ta = Yt();
 
 // node_modules/@intlayer/core/dist/esm/localization/localizeNavigation.mjs
 o();
-oe();
+pe();
 
 // node_modules/@intlayer/core/dist/esm/localization/nativeTarget.mjs
 o();
-var ea = /* @__PURE__ */ new WeakMap();
-var wo = (e) => typeof e === "object" && e !== null || typeof e === "function";
-var Sn = (e, t) => {
-  if (wo(e) && e !== t) ea.set(e, t);
+var Aa = /* @__PURE__ */ new WeakMap();
+var Qo = (e) => typeof e === "object" && e !== null || typeof e === "function";
+var Yn = (e, t) => {
+  if (Qo(e) && e !== t) Aa.set(e, t);
   return e;
 };
-var xo = (e) => wo(e) ? ea.get(e) ?? e : e;
+var Zo = (e) => Qo(e) ? Aa.get(e) ?? e : e;
 
 // node_modules/@intlayer/core/dist/esm/localization/localizeNavigation.mjs
-var ko = () => X();
-var ta = (e, t) => {
+var Jo = () => te();
+var Na = (e, t) => {
   const n = Reflect.getOwnPropertyDescriptor(e, t);
   return Boolean(n && !n.configurable && n.writable === false);
 };
-var na = () => {
+var Ia = () => {
   const e = /* @__PURE__ */ new WeakMap();
   return (t, n, r) => {
     let s = e.get(t);
@@ -4969,68 +5074,68 @@ var na = () => {
 
 // node_modules/@intlayer/core/dist/esm/localization/routePattern.mjs
 o();
-var Bd = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-var ra = (e) => {
+var hu = (e) => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+var La = (e) => {
   const t = /[$:]([A-Za-z_]\w*)|\[{1,2}(?:\.{3})?([A-Za-z_]\w*)/.exec(e);
   return t?.[1] ?? t?.[2];
 };
-var Gd = (e) => {
-  const t = Bd(e);
+var yu = (e) => {
+  const t = hu(e);
   return new RegExp(`(^|/)(\\{-?\\$${t}\\}|\\$${t}|:${t}\\??|\\[\\[?${t}\\]\\]?)(?=/|$|[?#])`);
 };
-var Uo = ({ prefix: e, localeParam: t, routing: n = {} } = {}) => {
-  const r = t ?? (e ? ra(e) : void 0) ?? "locale";
-  const s = Gd(r);
-  const { mode: i, locales: a } = H(n);
+var es = ({ prefix: e, localeParam: t, routing: n = {} } = {}) => {
+  const r = t ?? (e ? La(e) : void 0) ?? "locale";
+  const s = yu(r);
+  const { mode: i, locales: a } = Y(n);
   const l = i === "search-params";
   const d = i === "prefix-all" || i === "prefix-no-default";
   const u = l ? "locale" : r;
   const p = /* @__PURE__ */ new Map();
   const m = new Set(a);
+  const h = (N) => {
+    const I = N.slice(1).search(/[/?#]/);
+    const b = I === -1 ? N.slice(1) : N.slice(1, I + 1);
+    if (!m.has(b)) return N;
+    const E = N.slice(b.length + 1);
+    return E.startsWith("/") ? E : `/${E}`;
+  };
   const A = (N) => {
-    const L = N.slice(1).search(/[/?#]/);
-    const P = L === -1 ? N.slice(1) : N.slice(1, L + 1);
-    if (!m.has(P)) return N;
-    const _ = N.slice(P.length + 1);
-    return _.startsWith("/") ? _ : `/${_}`;
-  };
-  const y = (N) => {
     if (s.test(N)) return N;
-    if (!e || !N.startsWith("/") || N.startsWith("//") || bo(N)) return;
+    if (!e || !N.startsWith("/") || N.startsWith("//") || zo(N)) return;
     if (!d) return N;
-    const L = A(N);
-    return `/${e}${L.length === 1 || L[1] === "?" || L[1] === "#" ? L.slice(1) : L}`;
+    const I = h(N);
+    return `/${e}${I.length === 1 || I[1] === "?" || I[1] === "#" ? I.slice(1) : I}`;
   };
-  const D = (N, L) => {
+  const D = (N, I) => {
     if (!l && !d) return N;
-    if (!p.has(L)) p.set(L, l ? L : J(L, n).localePrefix);
-    const P = p.get(L);
-    if (typeof N === "function" || N === true) return (_) => ({
-      ...N === true ? _ : N(_),
-      [u]: P
+    if (!p.has(I)) p.set(I, l ? I : ie(I, n).localePrefix);
+    const b = p.get(I);
+    if (typeof N === "function" || N === true) return (E) => ({
+      ...N === true ? E : N(E),
+      [u]: b
     });
-    if (ve(N)) return u in N ? N : {
+    if (Be(N)) return u in N ? N : {
       ...N,
-      [u]: P
+      [u]: b
     };
-    return { [u]: P };
+    return { [u]: b };
   };
   return {
-    toPattern: y,
+    toPattern: A,
     localeKey: l ? "search" : "params",
     setLocaleParam: D
   };
 };
 
 // node_modules/@intlayer/core/dist/esm/localization/localize.mjs
-var Yd = (e) => {
+var Tu = (e) => {
   if (typeof e === "function") return true;
   if (typeof e !== "object" || e === null) return false;
   if (Object.prototype.toString.call(e) !== "[object Object]") return false;
   if (typeof e.then === "function") return false;
   return !("$$typeof" in e || "__v_isVNode" in e || "__v_isRef" in e);
 };
-var Kd = [
+var Au = [
   "locales",
   "defaultLocale",
   "mode",
@@ -5038,17 +5143,17 @@ var Kd = [
   "domains",
   "currentDomain"
 ];
-var $d = (e = {}) => {
-  const { keys: t = Mo, localeParam: n, locale: r, prefix: s, map: i, ...a } = typeof e === "function" ? { map: e } : e;
-  const l = Object.fromEntries(Kd.filter((d) => a[d] !== void 0).map((d) => [d, a[d]]));
+var Nu = (e = {}) => {
+  const { keys: t = Xo, localeParam: n, locale: r, prefix: s, map: i, ...a } = typeof e === "function" ? { map: e } : e;
+  const l = Object.fromEntries(Au.filter((d) => a[d] !== void 0).map((d) => [d, a[d]]));
   return {
     locale: r,
     map: i,
     routing: l,
-    localizeDestination: Ot({
+    localizeDestination: Yt({
       keys: t,
       routing: l,
-      routePattern: Uo({
+      routePattern: es({
         prefix: s,
         localeParam: n,
         routing: l
@@ -5056,87 +5161,87 @@ var $d = (e = {}) => {
     })
   };
 };
-var oa = (e = {}) => {
-  const t = e.getLocale ?? ko;
+var Ra = (e = {}) => {
+  const t = e.getLocale ?? Jo;
   const n = (r, s) => {
-    const i = xo(r);
-    const a = $d(s);
-    const l = na();
+    const i = Zo(r);
+    const a = Nu(s);
+    const l = Ia();
     const d = /* @__PURE__ */ new WeakMap();
-    const u = (_) => a.locale ?? _() ?? E?.defaultLocale;
-    const p = (_, F) => {
-      const { map: h } = a;
-      if (h) {
-        const I = ve(_) && _.locale || u(F);
-        return h(_, {
-          locale: I,
-          localizeHref: (v) => me(v, I, a.routing)
+    const u = (E) => a.locale ?? E() ?? g?.defaultLocale;
+    const p = (E, v) => {
+      const { map: _e } = a;
+      if (_e) {
+        const U = Be(E) && E.locale || u(v);
+        return _e(E, {
+          locale: U,
+          localizeHref: (X) => Ie(X, U, a.routing)
         });
       }
-      const { localizeDestination: g } = a;
-      if (typeof _ === "string") return g(_, u(F));
-      if (Array.isArray(_)) {
-        const [I, ...v] = _;
-        if (typeof I !== "string") return _;
-        const b = g(I, u(F));
-        return b === I ? _ : [b, ...v];
+      const { localizeDestination: j } = a;
+      if (typeof E === "string") return j(E, u(v));
+      if (Array.isArray(E)) {
+        const [U, ...X] = E;
+        if (typeof U !== "string") return E;
+        const Zt = j(U, u(v));
+        return Zt === U ? E : [Zt, ...X];
       }
-      if (!ve(_)) return _;
-      return e.viewObject ? e.viewObject(_, g.keys, (I) => g(I, u(F))) : g(_, u(F));
+      if (!Be(E)) return E;
+      return e.viewObject ? e.viewObject(E, j.keys, (U) => j(U, u(v))) : j(E, u(v));
     };
-    const m = (_, F) => {
-      if (_[0] !== void 0 && _[0] !== null) _[0] = p(_[0], F);
-      return _;
+    const m = (E, v) => {
+      if (E[0] !== void 0 && E[0] !== null) E[0] = p(E[0], v);
+      return E;
     };
-    const A = (_) => typeof _ === "object" && _ !== null && d.get(_) || _;
-    const y = (_, F) => Yd(_) ? l(_, F, () => D(_, F)) : _;
-    const D = (_, F) => {
-      if (typeof _ === "function") return new Proxy(_, { apply: (g, I, v) => y(Reflect.apply(g, A(I), m(v, F)), F) });
-      const h = new Proxy(_, { get: (g, I) => {
-        const v = Reflect.get(g, I);
-        return typeof v === "function" && !ta(g, I) ? y(v, F) : v;
+    const h = (E) => typeof E === "object" && E !== null && d.get(E) || E;
+    const A = (E, v) => Tu(E) ? l(E, v, () => D(E, v)) : E;
+    const D = (E, v) => {
+      if (typeof E === "function") return new Proxy(E, { apply: (j, U, X) => A(Reflect.apply(j, h(U), m(X, v)), v) });
+      const _e = new Proxy(E, { get: (j, U) => {
+        const X = Reflect.get(j, U);
+        return typeof X === "function" && !Na(j, U) ? A(X, v) : X;
       } });
-      d.set(h, _);
-      return h;
+      d.set(_e, E);
+      return _e;
     };
-    const N = (_) => new Proxy(_, { apply: (F, h, g) => {
-      const I = (a.locale === void 0 ? e.useLocaleGetter?.() : void 0) ?? t;
-      return y(Reflect.apply(F, A(h), m(g, I)), I);
+    const N = (E) => new Proxy(E, { apply: (v, _e, j) => {
+      const U = (a.locale === void 0 ? e.useLocaleGetter?.() : void 0) ?? t;
+      return A(Reflect.apply(v, h(_e), m(j, U)), U);
     } });
-    const L = {
+    const I = {
       wrapFunction: N,
-      localize: (_) => n(_, s),
+      localize: (E) => n(E, s),
       localizeValue: p
     };
-    const P = (_) => Sn(_, i);
-    if (typeof i === "object" && i !== null) return P(e.wrapComponent?.(i, L) ?? y(i, t));
-    if (typeof i === "function") return P(e.wrapComponent?.(i, L) ?? N(i));
+    const b = (E) => Yn(E, i);
+    if (typeof i === "object" && i !== null) return b(e.wrapComponent?.(i, I) ?? A(i, t));
+    if (typeof i === "function") return b(e.wrapComponent?.(i, I) ?? N(i));
     return p(i, t);
   };
   return n;
 };
-var Ho = oa();
+var ts = Ra();
 
 // node_modules/@intlayer/core/dist/esm/localization/proxyMode.mjs
 o();
-gt();
-Ke();
+Ot();
+nt();
 
 // node_modules/@intlayer/core/dist/esm/localization/resolveBrowserLocale.mjs
 o();
-He();
+Xe();
 
 // node_modules/@intlayer/core/dist/esm/localization/validatePrefix.mjs
 o();
-var Wd = true;
-var zd = true;
-var Fo = (e, t) => {
-  const { defaultLocale: n, mode: r, locales: s } = H(t);
-  if (!Wd && r === "no-prefix" || !zd && r === "search-params") return {
+var Lu = true;
+var Ru = true;
+var ns = (e, t) => {
+  const { defaultLocale: n, mode: r, locales: s } = Y(t);
+  if (!Lu && r === "no-prefix" || !Ru && r === "search-params") return {
     isValid: true,
     localePrefix: void 0
   };
-  const { localePrefix: i } = J(e || n, {
+  const { localePrefix: i } = ie(e || n, {
     mode: r,
     locales: s,
     defaultLocale: n
@@ -5160,8 +5265,8 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/markdown/getMarkdownMetadata.mjs
 o();
-Go();
-var qd = (e) => {
+os();
+var vu = (e) => {
   let t = 0;
   let n = false;
   let r = 0;
@@ -5180,11 +5285,11 @@ var qd = (e) => {
     t = s + 1;
   }
 };
-var De = (e) => {
+var Ye = (e) => {
   try {
-    const t = qd(e);
+    const t = vu(e);
     if (t === void 0) return {};
-    return Bo(t) ?? {};
+    return rs(t) ?? {};
   } catch {
     return {};
   }
@@ -5195,7 +5300,7 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/html/validateHTML.mjs
 o();
-var Yo = /* @__PURE__ */ new Set([
+var ss = /* @__PURE__ */ new Set([
   "area",
   "base",
   "br",
@@ -5210,11 +5315,11 @@ var Yo = /* @__PURE__ */ new Set([
   "track",
   "wbr"
 ]);
-var Xd = /<(\/)?([a-zA-Z][a-zA-Z0-9.-]*)\s*((?:[^\n]|\n(?!\n))*?)(\/?)>/g;
-var vt = (e) => {
+var Du = /<(\/)?([a-zA-Z][a-zA-Z0-9.-]*)\s*((?:[^\n]|\n(?!\n))*?)(\/?)>/g;
+var $t = (e) => {
   const t = [];
   const n = [];
-  for (const r of e.matchAll(Xd)) {
+  for (const r of e.matchAll(Du)) {
     const [, s, i = "", a = "", l] = r;
     const d = !!s;
     const u = !!l;
@@ -5230,7 +5335,7 @@ var vt = (e) => {
         message: `Mismatched closing tag: expected </${p.tag}> but found </${i}>`
       });
     } else {
-      const p = Yo.has(i.toLowerCase());
+      const p = ss.has(i.toLowerCase());
       if (!u && !p) n.push({ tag: i });
     }
   }
@@ -5245,7 +5350,7 @@ var vt = (e) => {
 };
 
 // node_modules/@intlayer/core/dist/esm/transpiler/markdown/validateMarkdown.mjs
-var Qd = (e) => {
+var bu = (e) => {
   const t = e.split("\n");
   const n = [];
   let r = false;
@@ -5268,7 +5373,7 @@ var Qd = (e) => {
   }
   return n.join("\n");
 };
-var Zd = (e) => {
+var Pu = (e) => {
   const t = [];
   const n = e.split("\n");
   let r = false;
@@ -5293,9 +5398,9 @@ var Zd = (e) => {
   });
   return t;
 };
-var Cn = (e) => {
-  const t = Zd(e);
-  const n = vt(Qd(e)).issues;
+var $n = (e) => {
+  const t = Pu(e);
+  const n = $t(bu(e)).issues;
   const r = [...t, ...n];
   return {
     valid: r.filter((s) => s.type === "error").length === 0,
@@ -5305,12 +5410,12 @@ var Cn = (e) => {
 
 // node_modules/@intlayer/core/dist/esm/transpiler/markdown/markdown.mjs
 o();
-C();
-fn();
+L();
+Cn();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/html/getHTMLCustomComponents.mjs
 o();
-var Jd = (e) => {
+var Mu = (e) => {
   const t = {};
   if (!e?.trim()) return t;
   [...e.matchAll(/([a-zA-Z0-9-:_@]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^>\s]+))?/g)].forEach(([, n = ""]) => {
@@ -5318,7 +5423,7 @@ var Jd = (e) => {
   });
   return t;
 };
-var ie = (e) => {
+var me = (e) => {
   if (typeof e !== "string") throw new Error("content must be a string");
   const t = [...e.matchAll(/<(\/)?([a-zA-Z0-9.-]+)\s*([\s\S]*?)(\/?)>/g)];
   const n = {};
@@ -5333,7 +5438,7 @@ var ie = (e) => {
     if (!n[i]) n[i] = {};
     if (n[i] === true) return;
     if (d) return;
-    const p = Jd(a);
+    const p = Mu(a);
     const m = n[i];
     Object.assign(m, p);
     if (!u) m.children = "string";
@@ -5342,41 +5447,41 @@ var ie = (e) => {
 };
 
 // node_modules/@intlayer/core/dist/esm/transpiler/markdown/markdown.mjs
-var eu = async (e) => {
+var wu = async (e) => {
   if (typeof e === "string" || typeof e === "object") return e;
   if (typeof e === "function") return e();
   if (typeof e.then === "function") return await e;
 };
-var On = (e, t) => {
+var Gn = (e, t) => {
   const n = async () => {
-    const s = await eu(e);
-    const i = yt(s, {
+    const s = await wu(e);
+    const i = Pt(s, {
       dictionaryKey: "",
       keyPath: []
     });
     if (typeof i === "string") {
       if (true) {
-        const { issues: a } = Cn(i);
+        const { issues: a } = $n(i);
         for (const l of a) if (l.type === "error") console.error(`[intlayer/markdown] ${l.message}`);
         else console.warn(`[intlayer/markdown] ${l.message}`);
       }
-      return De(i);
+      return Ye(i);
     }
   };
   const r = () => {
     if (t) return t;
-    if (typeof e === "string") return ie(e);
+    if (typeof e === "string") return me(e);
     let s;
     if (typeof e === "function") s = e();
-    else if (typeof e.then === "function") s = async () => ie(await e);
-    if (typeof s === "string") return ie(s);
+    else if (typeof e.then === "function") s = async () => me(await e);
+    if (typeof s === "string") return me(s);
     try {
-      return ie(JSON.stringify(e));
+      return me(JSON.stringify(e));
     } catch (i) {
       return [];
     }
   };
-  return U(x, e, {
+  return w(P, e, {
     metadata: n,
     tags: r()
   });
@@ -5387,18 +5492,18 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/markdown/constants.mjs
 o();
-if (false) Object.keys(_a).forEach((e) => {
-  _a[e] = e;
+if (false) Object.keys(Ba).forEach((e) => {
+  Ba[e] = e;
 });
-var vn = {
+var Kn = {
   BLOCK: 1,
   INLINE: 2,
   BOTH: 3
 };
-var Ko = vn.BLOCK;
-var $o = vn.INLINE;
-var sa = vn.BOTH;
-var ia = [
+var is = Kn.BLOCK;
+var as = Kn.INLINE;
+var Oa = Kn.BOTH;
+var va = [
   "allowFullScreen",
   "autoComplete",
   "autoFocus",
@@ -5444,41 +5549,41 @@ var ia = [
   class: "className",
   for: "htmlFor"
 });
-var Dn = "(?:\\d+\\.)";
-var bn = "(?:[*+-])";
-var Dt = (e) => `(?=[\\s\\S]+?\\1${e ? "\\1" : ""})`;
-var tu = (e) => {
+var Vn = "(?:\\d+\\.)";
+var Wn = "(?:[*+-])";
+var Gt = (e) => `(?=[\\s\\S]+?\\1${e ? "\\1" : ""})`;
+var xu = (e) => {
   const t = `(?=[\\s\\S]*?${e})`;
   const n = "(?=(\\[.*?\\][([].*?[)\\]]))\\3";
   const r = "<[^>\\n\\r\\u2028\\u2029]*>";
   return `((?:(?:${n}|${r}${`[^<\\n\\r\\u2028\\u2029]*${r}`}|${r}|\`[^\`\\n\\r\\u2028\\u2029]*\`|\\\\[^\\s])${t}|[\\s\\S])+?)`;
 };
-var Pn = (e, t, n) => new RegExp(`^${e}${t}${tu(n)}${n}`);
-var aa = Pn("([*_])\\1", Dt(1), "\\1\\1(?!\\1)");
-var ca = Pn("([*_])", Dt(0), "\\1(?!\\1)");
-var la = Pn("(==)", Dt(0), "\\1");
-var da = Pn("(~~)", Dt(0), "\\1");
-var Vo = (e) => {
-  return `( *)(${e === 1 ? Dn : bn}) +`;
+var jn = (e, t, n) => new RegExp(`^${e}${t}${xu(n)}${n}`);
+var Da = jn("([*_])\\1", Gt(1), "\\1\\1(?!\\1)");
+var ba = jn("([*_])", Gt(0), "\\1(?!\\1)");
+var Pa = jn("(==)", Gt(0), "\\1");
+var Ma = jn("(~~)", Gt(0), "\\1");
+var cs = (e) => {
+  return `( *)(${e === 1 ? Vn : Wn}) +`;
 };
-var Wo = Vo(1);
-var zo = Vo(2);
-var jo = (e) => {
-  return new RegExp(`^${e === 1 ? Wo : zo}`);
+var ls = cs(1);
+var ds = cs(2);
+var us = (e) => {
+  return new RegExp(`^${e === 1 ? ls : ds}`);
 };
-var ua = jo(1);
-var fa = jo(2);
-var qo = (e) => {
-  return new RegExp(`^${e === 1 ? Wo : zo}[^\\n]*(?:\\n(?!\\1${e === 1 ? Dn : bn} )[^\\n]*)*(\\n|$)`, "gm");
+var wa = us(1);
+var xa = us(2);
+var fs = (e) => {
+  return new RegExp(`^${e === 1 ? ls : ds}[^\\n]*(?:\\n(?!\\1${e === 1 ? Vn : Wn} )[^\\n]*)*(\\n|$)`, "gm");
 };
-var pa = qo(1);
-var ma = qo(2);
-var Xo = (e) => {
-  const t = e === 1 ? Dn : bn;
+var ka = fs(1);
+var Ua = fs(2);
+var ps = (e) => {
+  const t = e === 1 ? Vn : Wn;
   return new RegExp(`^( *)(${t}) (?=[\\s\\S])(?:[^\\n]*(?:\\n|$))+?(?:\\n+(?! )(?!\\1${t} (?!${t} ))\\n*|\\s*$)`);
 };
-var ga = Xo(1);
-var Ea = Xo(2);
+var Ha = ps(1);
+var Fa = ps(2);
 
 // node_modules/@intlayer/core/dist/esm/markdown/elementScanner.mjs
 o();
@@ -5493,55 +5598,55 @@ o();
 o();
 
 // node_modules/@intlayer/core/dist/esm/markdown/compiler.mjs
-var bf = "(?:\\[[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]|[^\\[\\]])*";
-var Ta = (e) => `>?(?:\\s+['"]${e}['"])?\\s*\\)`;
-var ha = `(?=${Ta("[\\s\\S]*?")})`;
-var ya = "(?:\\([^)]*\\)|[^\\s\\\\(]|\\\\.)";
-var Pf = `${ya}*?${ha}|${ya}*\\((?:[^\\s\\\\)]|\\\\(?!\\)).)*?${ha}`;
-var nb = new RegExp(`^\\[(${bf})\\]\\(\\s*<?(${Pf})${Ta("([\\s\\S]*?)")}`);
+var up = "(?:\\[[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]|[^\\[\\]])*";
+var Ga = (e) => `>?(?:\\s+['"]${e}['"])?\\s*\\)`;
+var Ya = `(?=${Ga("[\\s\\S]*?")})`;
+var $a = "(?:\\([^)]*\\)|[^\\s\\\\(]|\\\\.)";
+var fp = `${$a}*?${Ya}|${$a}*\\((?:[^\\s\\\\)]|\\\\(?!\\)).)*?${Ya}`;
+var Qb = new RegExp(`^\\[(${up})\\]\\(\\s*<?(${fp})${Ga("([\\s\\S]*?)")}`);
 
 // node_modules/@intlayer/core/dist/esm/transpiler/index.mjs
 o();
-Lr();
+Fr();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/condition/condition.mjs
 o();
-C();
-var Qo = (e) => U(B, e);
+L();
+var ms = (e) => w(G, e);
 
 // node_modules/@intlayer/core/dist/esm/transpiler/enumeration/enumeration.mjs
 o();
-C();
-var Zo = (e) => U(M, e);
+L();
+var gs = (e) => w($, e);
 
 // node_modules/@intlayer/core/dist/esm/transpiler/gender/gender.mjs
 o();
-C();
-var Jo = (e) => U(G, e);
+L();
+var Es = (e) => w(V, e);
 
 // node_modules/@intlayer/core/dist/esm/transpiler/html/html.mjs
 o();
-C();
-var es = (e, t) => {
+L();
+var _s = (e, t) => {
   const n = () => {
     if (t) return t;
     if (typeof e === "string") {
-      const { issues: s } = vt(e);
+      const { issues: s } = $t(e);
       for (const i of s) if (i.type === "error") console.error(`[intlayer/html] ${i.message}`);
       else console.warn(`[intlayer/html] ${i.message}`);
-      return ie(e);
+      return me(e);
     }
     let r;
     if (typeof e === "function") r = e();
-    else if (typeof e.then === "function") r = async () => ie(await e);
-    if (typeof r === "string") return ie(r);
+    else if (typeof e.then === "function") r = async () => me(await e);
+    if (typeof r === "string") return me(r);
     try {
-      return ie(JSON.stringify(e));
+      return me(JSON.stringify(e));
     } catch (s) {
       return [];
     }
   };
-  return U(k, e, { tags: n() });
+  return w(M, e, { tags: n() });
 };
 
 // node_modules/@intlayer/core/dist/esm/transpiler/html/htmlTags.mjs
@@ -5549,7 +5654,7 @@ o();
 
 // node_modules/@intlayer/core/dist/esm/transpiler/insertion/getInsertionValues.mjs
 o();
-var je = (e) => {
+var at = (e) => {
   const t = [...e.matchAll(/{{\s*(.*?)\s*}}/g)];
   if (t.length === 0) return [];
   return [...new Set(t.map(([, n = ""]) => n.trim()))].filter(Boolean);
@@ -5557,824 +5662,822 @@ var je = (e) => {
 
 // node_modules/@intlayer/core/dist/esm/transpiler/insertion/insertion.mjs
 o();
-C();
-var ts = (e) => {
+L();
+var hs = (e) => {
   const t = () => {
-    if (typeof e === "string") return je(e);
+    if (typeof e === "string") return at(e);
     let n;
     if (typeof e === "function") n = e();
-    else if (typeof e.then === "function") n = async () => je(await e);
-    if (typeof n === "string") return je(n);
+    else if (typeof e.then === "function") n = async () => at(await e);
+    if (typeof n === "string") return at(n);
     try {
-      return je(JSON.stringify(e));
+      return at(JSON.stringify(e));
     } catch (r) {
       return [];
     }
   };
-  return U($, e, { fields: t() });
+  return w(K, e, { fields: t() });
 };
 
 // node_modules/@intlayer/core/dist/esm/transpiler/nesting/nesting.mjs
 o();
-C();
-var ns = (e, t) => U(se, {
-  dictionaryKey: e,
-  path: t
-});
+L();
+var ys = (e, t) => w(Z, e, { path: t });
 
 // node_modules/@intlayer/core/dist/esm/transpiler/select/select.mjs
 o();
-C();
-var rs = (e, t) => U(Y, e, { variable: t });
+L();
+var Ts = (e, t) => w(B, e, { variable: t });
 
 // node_modules/@intlayer/core/dist/esm/transpiler/index.mjs
-Mn();
+zn();
 
 // node_modules/intlayer/dist/esm/index.mjs
-qe();
+ct();
 
 // node_modules/@intlayer/types/dist/esm/allLocales.mjs
 o();
 
 // node_modules/@intlayer/types/dist/esm/locales.mjs
-var Pt = {};
-ot(Pt, {
-  AFRIKAANS: () => Ff,
-  AFRIKAANS_SOUTH_AFRICA: () => Bf,
-  ALBANIAN: () => Gf,
-  ALBANIAN_ALBANIA: () => Yf,
-  AMHARIC: () => Kf,
-  AMHARIC_ETHIOPIA: () => $f,
-  ARABIC: () => Vf,
-  ARABIC_ALGERIA: () => Wf,
-  ARABIC_BAHRAIN: () => zf,
-  ARABIC_CHAD: () => jf,
-  ARABIC_COMOROS: () => qf,
-  ARABIC_DJIBOUTI: () => Xf,
-  ARABIC_EGYPT: () => Qf,
-  ARABIC_IRAQ: () => Zf,
-  ARABIC_JORDAN: () => Jf,
-  ARABIC_KUWAIT: () => ep,
-  ARABIC_LEBANON: () => tp,
-  ARABIC_LIBYA: () => np,
-  ARABIC_MAURITANIA: () => rp,
-  ARABIC_MOROCCO: () => op,
-  ARABIC_OMAN: () => sp,
-  ARABIC_PALESTINE: () => ip,
-  ARABIC_QATAR: () => ap,
-  ARABIC_SAUDI_ARABIA: () => cp,
-  ARABIC_SOMALIA: () => lp,
-  ARABIC_SUDAN: () => dp,
-  ARABIC_SYRIA: () => up,
-  ARABIC_TUNISIA: () => fp,
-  ARABIC_UNITED_ARAB_EMIRATES: () => pp,
-  ARABIC_WORLD: () => mp,
-  ARABIC_YEMEN: () => gp,
-  ARMENIAN: () => Ep,
-  ARMENIAN_ARMENIA: () => _p,
-  ASSAMESE: () => hp,
-  ASSAMESE_INDIA: () => yp,
-  AZERI_LATIN: () => Tp,
-  AZERI_LATIN_AZERBAIJAN: () => Ap,
-  BASQUE: () => Ip,
-  BASQUE_SPAIN: () => Np,
-  BELARUSIAN: () => Lp,
-  BELARUSIAN_BELARUS: () => Rp,
-  BENGALI: () => Sp,
-  BENGALI_BANGLADESH: () => Cp,
-  BENGALI_INDIA: () => Op,
-  BENGALI_MYANMAR: () => vp,
-  BOSNIAN: () => Dp,
-  BOSNIAN_BOSNIA_AND_HERZEGOVINA: () => bp,
-  BRETON: () => Pp,
-  BRETON_FRANCE: () => Mp,
-  BULGARIAN: () => wp,
-  BULGARIAN_BULGARIA: () => xp,
-  BURMESE: () => kp,
-  BURMESE_MYANMAR: () => Up,
-  CANTONESE: () => Hp,
-  CANTONESE_HONG_KONG: () => Fp,
-  CATALAN: () => Bp,
-  CATALAN_SPAIN: () => Gp,
-  CENTRAL_KURDISH: () => Yp,
-  CENTRAL_KURDISH_IRAQ: () => Kp,
-  CHEROKEE: () => $p,
-  CHEROKEE_UNITED_STATES: () => Vp,
-  CHINESE: () => Wp,
-  CHINESE_HONG_KONG: () => zp,
-  CHINESE_MACAU: () => jp,
-  CHINESE_SIMPLIFIED: () => qp,
-  CHINESE_SIMPLIFIED_CHINA: () => Xp,
-  CHINESE_SINGAPORE: () => Qp,
-  CHINESE_TAIWAN: () => Zp,
-  CHINESE_TRADITIONAL: () => Jp,
-  CHINESE_TRADITIONAL_HONG_KONG: () => em,
-  CHINESE_TRADITIONAL_TAIWAN: () => tm,
-  CROATIAN: () => nm,
-  CROATIAN_BOSNIA_AND_HERZEGOVINA: () => rm,
-  CROATIAN_CROATIA: () => om,
-  CZECH: () => sm,
-  CZECH_CZECH_REPUBLIC: () => im,
-  DANISH: () => am,
-  DANISH_DENMARK: () => cm,
-  DIVEHI: () => lm,
-  DIVEHI_MALDIVES: () => dm,
-  DUTCH: () => um,
-  DUTCH_BELGIUM: () => fm,
-  DUTCH_NETHERLANDS: () => pm,
-  ENGLISH: () => mm,
-  ENGLISH_AUSTRALIA: () => gm,
-  ENGLISH_BELIZE: () => Em,
-  ENGLISH_BOTSWANA: () => _m,
-  ENGLISH_CANADA: () => hm,
-  ENGLISH_CARIBBEAN: () => ym,
-  ENGLISH_GHANA: () => Tm,
-  ENGLISH_HONG_KONG: () => Am,
-  ENGLISH_INDIA: () => Im,
-  ENGLISH_IRELAND: () => Nm,
-  ENGLISH_JAMAICA: () => Lm,
-  ENGLISH_KENYA: () => Rm,
-  ENGLISH_MALAYSIA: () => Sm,
-  ENGLISH_NEW_ZEALAND: () => Cm,
-  ENGLISH_NIGERIA: () => Om,
-  ENGLISH_PAKISTAN: () => vm,
-  ENGLISH_PHILIPPINES: () => Dm,
-  ENGLISH_SINGAPORE: () => bm,
-  ENGLISH_SOUTH_AFRICA: () => Pm,
-  ENGLISH_TANZANIA: () => Mm,
-  ENGLISH_TRINIDAD_AND_TOBAGO: () => wm,
-  ENGLISH_UGANDA: () => xm,
-  ENGLISH_UNITED_KINGDOM: () => km,
-  ENGLISH_UNITED_STATES: () => Um,
-  ENGLISH_ZIMBABWE: () => Hm,
-  ESPERANTO: () => Fm,
-  ESTONIAN: () => Bm,
-  ESTONIAN_ESTONIA: () => Gm,
-  FAROESE: () => Ym,
-  FAROESE_FAROE_ISLANDS: () => Km,
-  FARSI: () => $m,
-  FARSI_IRAN: () => Vm,
-  FILIPINO: () => Wm,
-  FILIPINO_PHILIPPINES: () => zm,
-  FINNISH: () => jm,
-  FINNISH_FINLAND: () => qm,
-  FRENCH: () => Xm,
-  FRENCH_ALGERIA: () => Qm,
-  FRENCH_BELGIUM: () => Zm,
-  FRENCH_CAMEROON: () => Jm,
-  FRENCH_CANADA: () => eg,
-  FRENCH_COTE_D_IVOIRE: () => tg,
-  FRENCH_DEMOCRATIC_REPUBLIC_OF_THE_CONGO: () => ng,
-  FRENCH_FRANCE: () => rg,
-  FRENCH_HAITI: () => og,
-  FRENCH_LUXEMBOURG: () => sg,
-  FRENCH_MOROCCO: () => ig,
-  FRENCH_PRINCIPALITY_OF_MONACO: () => ag,
-  FRENCH_SENEGAL: () => cg,
-  FRENCH_SWITZERLAND: () => lg,
-  FRENCH_TUNISIA: () => dg,
-  FYRO_MACEDONIAN: () => ug,
-  FYRO_MACEDONIAN_MACEDONIA: () => fg,
-  GALICIAN: () => pg,
-  GALICIAN_SPAIN: () => mg,
-  GEORGIAN: () => gg,
-  GEORGIAN_GEORGIA: () => Eg,
-  GERMAN: () => _g,
-  GERMAN_AUSTRIA: () => hg,
-  GERMAN_GERMANY: () => yg,
-  GERMAN_LIECHTENSTEIN: () => Tg,
-  GERMAN_LUXEMBOURG: () => Ag,
-  GERMAN_SWITZERLAND: () => Ig,
-  GREEK: () => Ng,
-  GREEK_GREECE: () => Lg,
-  GUJARATI: () => Rg,
-  GUJARATI_INDIA: () => Sg,
-  HAITIAN_CREOLE: () => Cg,
-  HAITIAN_CREOLE_HAITI: () => Og,
-  HAUSA: () => vg,
-  HAUSA_NIGERIA: () => Dg,
-  HEBREW: () => bg,
-  HEBREW_ISRAEL: () => Pg,
-  HINDI: () => Mg,
-  HINDI_INDIA: () => wg,
-  HUNGARIAN: () => xg,
-  HUNGARIAN_HUNGARY: () => kg,
-  ICELANDIC: () => Ug,
-  ICELANDIC_ICELAND: () => Hg,
-  IGBO: () => Fg,
-  IGBO_NIGERIA: () => Bg,
-  INDONESIAN: () => Gg,
-  INDONESIAN_INDONESIA: () => Yg,
-  IRISH: () => Kg,
-  IRISH_IRELAND: () => $g,
-  ITALIAN: () => Vg,
-  ITALIAN_ITALY: () => Wg,
-  ITALIAN_SWITZERLAND: () => zg,
-  JAPANESE: () => jg,
-  JAPANESE_JAPAN: () => qg,
-  JAVANESE: () => Xg,
-  JAVANESE_INDONESIA: () => Qg,
-  KANNADA: () => Zg,
-  KANNADA_INDIA: () => Jg,
-  KAZAKH: () => eE,
-  KAZAKH_KAZAKHSTAN: () => tE,
-  KHMER: () => nE,
-  KHMER_CAMBODIA: () => rE,
-  KONKANI: () => oE,
-  KONKANI_INDIA: () => sE,
-  KOREAN: () => iE,
-  KOREAN_KOREA: () => aE,
-  KURDISH: () => cE,
-  KURDISH_TURKEY: () => lE,
-  KYRGYZ: () => dE,
-  KYRGYZ_KYRGYZSTAN: () => uE,
-  LAO: () => fE,
-  LAO_LAOS: () => pE,
-  LATVIAN: () => mE,
-  LATVIAN_LATVIA: () => gE,
-  LITHUANIAN: () => EE,
-  LITHUANIAN_LITHUANIA: () => _E,
-  LOWER_SORBIAN: () => hE,
-  LOWER_SORBIAN_GERMANY: () => yE,
-  LUXEMBOURGISH: () => TE,
-  LUXEMBOURGISH_LUXEMBOURG: () => AE,
-  MALAGASY: () => IE,
-  MALAGASY_MADAGASCAR: () => NE,
-  MALAY: () => LE,
-  MALAYALAM: () => CE,
-  MALAYALAM_INDIA: () => OE,
-  MALAY_BRUNEI_DARUSSALAM: () => RE,
-  MALAY_MALAYSIA: () => SE,
-  MALTESE: () => vE,
-  MALTESE_MALTA: () => DE,
-  MAORI: () => bE,
-  MAORI_NEW_ZEALAND: () => PE,
-  MARATHI: () => ME,
-  MARATHI_INDIA: () => wE,
-  MONGOLIAN: () => xE,
-  MONGOLIAN_MONGOLIA: () => kE,
-  NEPALI: () => UE,
-  NEPALI_NEPAL: () => HE,
-  NORTHERN_SOTHO: () => FE,
-  NORTHERN_SOTHO_SOUTH_AFRICA: () => BE,
-  NORWEGIAN: () => GE,
-  NORWEGIAN_BOKMAL: () => YE,
-  NORWEGIAN_BOKMAL_NORWAY: () => KE,
-  NORWEGIAN_NYNORSK: () => $E,
-  NORWEGIAN_NYNORSK_NORWAY: () => VE,
-  ODIA: () => WE,
-  ODIA_INDIA: () => zE,
-  PASHTO: () => jE,
-  PASHTO_AFGHANISTAN: () => qE,
-  POLISH: () => XE,
-  POLISH_POLAND: () => QE,
-  PORTUGUESE: () => ZE,
-  PORTUGUESE_ANGOLA: () => JE,
-  PORTUGUESE_BRAZIL: () => e_,
-  PORTUGUESE_CAPE_VERDE: () => t_,
-  PORTUGUESE_GUINEA_BISSAU: () => n_,
-  PORTUGUESE_MACAU: () => r_,
-  PORTUGUESE_MOZAMBIQUE: () => o_,
-  PORTUGUESE_PORTUGAL: () => s_,
-  PORTUGUESE_SAO_TOME_AND_PRINCIPE: () => i_,
-  PORTUGUESE_TIMOR_LESTE: () => a_,
-  PUNJABI: () => c_,
-  PUNJABI_INDIA: () => l_,
-  QUECHUA: () => d_,
-  QUECHUA_BOLIVIA: () => u_,
-  QUECHUA_ECUADOR: () => f_,
-  QUECHUA_PERU: () => p_,
-  ROMANIAN: () => m_,
-  ROMANIAN_MOLDOVA: () => g_,
-  ROMANIAN_ROMANIA: () => E_,
-  ROMANSH: () => __,
-  ROMANSH_SWITZERLAND: () => h_,
-  RUSSIAN: () => y_,
-  RUSSIAN_MOLDOVA: () => T_,
-  RUSSIAN_RUSSIA: () => A_,
-  SAMI_NORTHERN: () => I_,
-  SAMI_NORTHERN_FINLAND: () => N_,
-  SAMI_NORTHERN_NORWAY: () => L_,
-  SAMI_NORTHERN_SWEDEN: () => R_,
-  SANSKRIT: () => S_,
-  SANSKRIT_INDIA: () => C_,
-  SCOTTISH_GAELIC: () => O_,
-  SCOTTISH_GAELIC_UNITED_KINGDOM: () => v_,
-  SERBIAN_CYRILLIC: () => D_,
-  SERBIAN_CYRILLIC_BOSNIA_AND_HERZEGOVINA: () => b_,
-  SERBIAN_CYRILLIC_SERBIA: () => P_,
-  SERBIAN_LATIN: () => M_,
-  SERBIAN_LATIN_BOSNIA_AND_HERZEGOVINA: () => w_,
-  SERBIAN_LATIN_MONTENEGRO: () => x_,
-  SERBIAN_LATIN_SERBIA: () => k_,
-  SINDHI: () => U_,
-  SINDHI_PAKISTAN: () => H_,
-  SINHALA: () => F_,
-  SINHALA_SRI_LANKA: () => B_,
-  SLOVAK: () => G_,
-  SLOVAK_SLOVAKIA: () => Y_,
-  SLOVENIAN: () => K_,
-  SLOVENIAN_SLOVENIA: () => $_,
-  SOMALI: () => V_,
-  SOMALI_SOMALIA: () => W_,
-  SPANISH: () => z_,
-  SPANISH_ARGENTINA: () => j_,
-  SPANISH_BOLIVIA: () => q_,
-  SPANISH_CHILE: () => X_,
-  SPANISH_COLOMBIA: () => Q_,
-  SPANISH_COSTA_RICA: () => Z_,
-  SPANISH_CUBA: () => J_,
-  SPANISH_DOMINICAN_REPUBLIC: () => eh,
-  SPANISH_ECUADOR: () => th,
-  SPANISH_EL_SALVADOR: () => nh,
-  SPANISH_GUATEMALA: () => rh,
-  SPANISH_HONDURAS: () => oh,
-  SPANISH_LATIN_AMERICA: () => sh,
-  SPANISH_MEXICO: () => ih,
-  SPANISH_NICARAGUA: () => ah,
-  SPANISH_PANAMA: () => ch,
-  SPANISH_PARAGUAY: () => lh,
-  SPANISH_PERU: () => dh,
-  SPANISH_PUERTO_RICO: () => uh,
-  SPANISH_SPAIN: () => fh,
-  SPANISH_UNITED_STATES: () => ph,
-  SPANISH_URUGUAY: () => mh,
-  SPANISH_VENEZUELA: () => gh,
-  SWAHILI: () => Eh,
-  SWAHILI_KENYA: () => _h,
-  SWAHILI_TANZANIA: () => hh,
-  SWEDISH: () => yh,
-  SWEDISH_FINLAND: () => Th,
-  SWEDISH_SWEDEN: () => Ah,
-  SYRIAC: () => Ih,
-  SYRIAC_SYRIA: () => Nh,
-  TAGALOG: () => Lh,
-  TAGALOG_PHILIPPINES: () => Rh,
-  TAJIK: () => Sh,
-  TAJIK_TAJIKISTAN: () => Ch,
-  TAMIL: () => Oh,
-  TAMIL_INDIA: () => vh,
-  TATAR: () => Dh,
-  TATAR_RUSSIA: () => bh,
-  TELUGU: () => Ph,
-  TELUGU_INDIA: () => Mh,
-  THAI: () => wh,
-  THAI_THAILAND: () => xh,
-  TIGRINYA: () => kh,
-  TIGRINYA_ERITREA: () => Uh,
-  TIGRINYA_ETHIOPIA: () => Hh,
-  TSONGA: () => Fh,
-  TSONGA_SOUTH_AFRICA: () => Bh,
-  TSWANA: () => Gh,
-  TSWANA_SOUTH_AFRICA: () => Yh,
-  TURKISH: () => Kh,
-  TURKISH_TURKEY: () => $h,
-  TURKMEN: () => Vh,
-  TURKMEN_TURKMENISTAN: () => Wh,
-  UKRAINIAN: () => zh,
-  UKRAINIAN_UKRAINE: () => jh,
-  UPPER_SORBIAN: () => qh,
-  UPPER_SORBIAN_GERMANY: () => Xh,
-  URDU: () => Qh,
-  URDU_ISLAMIC_REPUBLIC_OF_PAKISTAN: () => Zh,
-  UYGHUR: () => Jh,
-  UYGHUR_CHINA: () => ey,
-  UZBEK_LATIN: () => ty,
-  UZBEK_LATIN_UZBEKISTAN: () => ny,
-  VENDA: () => ry,
-  VENDA_SOUTH_AFRICA: () => oy,
-  VIETNAMESE: () => sy,
-  VIETNAMESE_VIET_NAM: () => iy,
-  WELSH: () => ay,
-  WELSH_UNITED_KINGDOM: () => cy,
-  WESTERN_FRISIAN: () => ly,
-  WESTERN_FRISIAN_NETHERLANDS: () => dy,
-  WOLOF: () => uy,
-  WOLOF_SENEGAL: () => fy,
-  XHOSA: () => py,
-  XHOSA_SOUTH_AFRICA: () => my,
-  YIDDISH: () => gy,
-  YIDDISH_WORLD: () => Ey,
-  YORUBA: () => _y,
-  YORUBA_NIGERIA: () => hy,
-  ZULU: () => yy,
-  ZULU_SOUTH_AFRICA: () => Ty
+var Vt = {};
+_t(Vt, {
+  AFRIKAANS: () => yp,
+  AFRIKAANS_SOUTH_AFRICA: () => Tp,
+  ALBANIAN: () => Ap,
+  ALBANIAN_ALBANIA: () => Np,
+  AMHARIC: () => Ip,
+  AMHARIC_ETHIOPIA: () => Lp,
+  ARABIC: () => Rp,
+  ARABIC_ALGERIA: () => Sp,
+  ARABIC_BAHRAIN: () => Cp,
+  ARABIC_CHAD: () => Op,
+  ARABIC_COMOROS: () => vp,
+  ARABIC_DJIBOUTI: () => Dp,
+  ARABIC_EGYPT: () => bp,
+  ARABIC_IRAQ: () => Pp,
+  ARABIC_JORDAN: () => Mp,
+  ARABIC_KUWAIT: () => wp,
+  ARABIC_LEBANON: () => xp,
+  ARABIC_LIBYA: () => kp,
+  ARABIC_MAURITANIA: () => Up,
+  ARABIC_MOROCCO: () => Hp,
+  ARABIC_OMAN: () => Fp,
+  ARABIC_PALESTINE: () => Bp,
+  ARABIC_QATAR: () => Yp,
+  ARABIC_SAUDI_ARABIA: () => $p,
+  ARABIC_SOMALIA: () => Gp,
+  ARABIC_SUDAN: () => Kp,
+  ARABIC_SYRIA: () => Vp,
+  ARABIC_TUNISIA: () => Wp,
+  ARABIC_UNITED_ARAB_EMIRATES: () => jp,
+  ARABIC_WORLD: () => zp,
+  ARABIC_YEMEN: () => qp,
+  ARMENIAN: () => Xp,
+  ARMENIAN_ARMENIA: () => Qp,
+  ASSAMESE: () => Zp,
+  ASSAMESE_INDIA: () => Jp,
+  AZERI_LATIN: () => em,
+  AZERI_LATIN_AZERBAIJAN: () => tm,
+  BASQUE: () => nm,
+  BASQUE_SPAIN: () => rm,
+  BELARUSIAN: () => om,
+  BELARUSIAN_BELARUS: () => sm,
+  BENGALI: () => im,
+  BENGALI_BANGLADESH: () => am,
+  BENGALI_INDIA: () => cm,
+  BENGALI_MYANMAR: () => lm,
+  BOSNIAN: () => dm,
+  BOSNIAN_BOSNIA_AND_HERZEGOVINA: () => um,
+  BRETON: () => fm,
+  BRETON_FRANCE: () => pm,
+  BULGARIAN: () => mm,
+  BULGARIAN_BULGARIA: () => gm,
+  BURMESE: () => Em,
+  BURMESE_MYANMAR: () => _m,
+  CANTONESE: () => hm,
+  CANTONESE_HONG_KONG: () => ym,
+  CATALAN: () => Tm,
+  CATALAN_SPAIN: () => Am,
+  CENTRAL_KURDISH: () => Nm,
+  CENTRAL_KURDISH_IRAQ: () => Im,
+  CHEROKEE: () => Lm,
+  CHEROKEE_UNITED_STATES: () => Rm,
+  CHINESE: () => Sm,
+  CHINESE_HONG_KONG: () => Cm,
+  CHINESE_MACAU: () => Om,
+  CHINESE_SIMPLIFIED: () => vm,
+  CHINESE_SIMPLIFIED_CHINA: () => Dm,
+  CHINESE_SINGAPORE: () => bm,
+  CHINESE_TAIWAN: () => Pm,
+  CHINESE_TRADITIONAL: () => Mm,
+  CHINESE_TRADITIONAL_HONG_KONG: () => wm,
+  CHINESE_TRADITIONAL_TAIWAN: () => xm,
+  CROATIAN: () => km,
+  CROATIAN_BOSNIA_AND_HERZEGOVINA: () => Um,
+  CROATIAN_CROATIA: () => Hm,
+  CZECH: () => Fm,
+  CZECH_CZECH_REPUBLIC: () => Bm,
+  DANISH: () => Ym,
+  DANISH_DENMARK: () => $m,
+  DIVEHI: () => Gm,
+  DIVEHI_MALDIVES: () => Km,
+  DUTCH: () => Vm,
+  DUTCH_BELGIUM: () => Wm,
+  DUTCH_NETHERLANDS: () => jm,
+  ENGLISH: () => zm,
+  ENGLISH_AUSTRALIA: () => qm,
+  ENGLISH_BELIZE: () => Xm,
+  ENGLISH_BOTSWANA: () => Qm,
+  ENGLISH_CANADA: () => Zm,
+  ENGLISH_CARIBBEAN: () => Jm,
+  ENGLISH_GHANA: () => eg,
+  ENGLISH_HONG_KONG: () => tg,
+  ENGLISH_INDIA: () => ng,
+  ENGLISH_IRELAND: () => rg,
+  ENGLISH_JAMAICA: () => og,
+  ENGLISH_KENYA: () => sg,
+  ENGLISH_MALAYSIA: () => ig,
+  ENGLISH_NEW_ZEALAND: () => ag,
+  ENGLISH_NIGERIA: () => cg,
+  ENGLISH_PAKISTAN: () => lg,
+  ENGLISH_PHILIPPINES: () => dg,
+  ENGLISH_SINGAPORE: () => ug,
+  ENGLISH_SOUTH_AFRICA: () => fg,
+  ENGLISH_TANZANIA: () => pg,
+  ENGLISH_TRINIDAD_AND_TOBAGO: () => mg,
+  ENGLISH_UGANDA: () => gg,
+  ENGLISH_UNITED_KINGDOM: () => Eg,
+  ENGLISH_UNITED_STATES: () => _g,
+  ENGLISH_ZIMBABWE: () => hg,
+  ESPERANTO: () => yg,
+  ESTONIAN: () => Tg,
+  ESTONIAN_ESTONIA: () => Ag,
+  FAROESE: () => Ng,
+  FAROESE_FAROE_ISLANDS: () => Ig,
+  FARSI: () => Lg,
+  FARSI_IRAN: () => Rg,
+  FILIPINO: () => Sg,
+  FILIPINO_PHILIPPINES: () => Cg,
+  FINNISH: () => Og,
+  FINNISH_FINLAND: () => vg,
+  FRENCH: () => Dg,
+  FRENCH_ALGERIA: () => bg,
+  FRENCH_BELGIUM: () => Pg,
+  FRENCH_CAMEROON: () => Mg,
+  FRENCH_CANADA: () => wg,
+  FRENCH_COTE_D_IVOIRE: () => xg,
+  FRENCH_DEMOCRATIC_REPUBLIC_OF_THE_CONGO: () => kg,
+  FRENCH_FRANCE: () => Ug,
+  FRENCH_HAITI: () => Hg,
+  FRENCH_LUXEMBOURG: () => Fg,
+  FRENCH_MOROCCO: () => Bg,
+  FRENCH_PRINCIPALITY_OF_MONACO: () => Yg,
+  FRENCH_SENEGAL: () => $g,
+  FRENCH_SWITZERLAND: () => Gg,
+  FRENCH_TUNISIA: () => Kg,
+  FYRO_MACEDONIAN: () => Vg,
+  FYRO_MACEDONIAN_MACEDONIA: () => Wg,
+  GALICIAN: () => jg,
+  GALICIAN_SPAIN: () => zg,
+  GEORGIAN: () => qg,
+  GEORGIAN_GEORGIA: () => Xg,
+  GERMAN: () => Qg,
+  GERMAN_AUSTRIA: () => Zg,
+  GERMAN_GERMANY: () => Jg,
+  GERMAN_LIECHTENSTEIN: () => eE,
+  GERMAN_LUXEMBOURG: () => tE,
+  GERMAN_SWITZERLAND: () => nE,
+  GREEK: () => rE,
+  GREEK_GREECE: () => oE,
+  GUJARATI: () => sE,
+  GUJARATI_INDIA: () => iE,
+  HAITIAN_CREOLE: () => aE,
+  HAITIAN_CREOLE_HAITI: () => cE,
+  HAUSA: () => lE,
+  HAUSA_NIGERIA: () => dE,
+  HEBREW: () => uE,
+  HEBREW_ISRAEL: () => fE,
+  HINDI: () => pE,
+  HINDI_INDIA: () => mE,
+  HUNGARIAN: () => gE,
+  HUNGARIAN_HUNGARY: () => EE,
+  ICELANDIC: () => _E,
+  ICELANDIC_ICELAND: () => hE,
+  IGBO: () => yE,
+  IGBO_NIGERIA: () => TE,
+  INDONESIAN: () => AE,
+  INDONESIAN_INDONESIA: () => NE,
+  IRISH: () => IE,
+  IRISH_IRELAND: () => LE,
+  ITALIAN: () => RE,
+  ITALIAN_ITALY: () => SE,
+  ITALIAN_SWITZERLAND: () => CE,
+  JAPANESE: () => OE,
+  JAPANESE_JAPAN: () => vE,
+  JAVANESE: () => DE,
+  JAVANESE_INDONESIA: () => bE,
+  KANNADA: () => PE,
+  KANNADA_INDIA: () => ME,
+  KAZAKH: () => wE,
+  KAZAKH_KAZAKHSTAN: () => xE,
+  KHMER: () => kE,
+  KHMER_CAMBODIA: () => UE,
+  KONKANI: () => HE,
+  KONKANI_INDIA: () => FE,
+  KOREAN: () => BE,
+  KOREAN_KOREA: () => YE,
+  KURDISH: () => $E,
+  KURDISH_TURKEY: () => GE,
+  KYRGYZ: () => KE,
+  KYRGYZ_KYRGYZSTAN: () => VE,
+  LAO: () => WE,
+  LAO_LAOS: () => jE,
+  LATVIAN: () => zE,
+  LATVIAN_LATVIA: () => qE,
+  LITHUANIAN: () => XE,
+  LITHUANIAN_LITHUANIA: () => QE,
+  LOWER_SORBIAN: () => ZE,
+  LOWER_SORBIAN_GERMANY: () => JE,
+  LUXEMBOURGISH: () => e_,
+  LUXEMBOURGISH_LUXEMBOURG: () => t_,
+  MALAGASY: () => n_,
+  MALAGASY_MADAGASCAR: () => r_,
+  MALAY: () => o_,
+  MALAYALAM: () => a_,
+  MALAYALAM_INDIA: () => c_,
+  MALAY_BRUNEI_DARUSSALAM: () => s_,
+  MALAY_MALAYSIA: () => i_,
+  MALTESE: () => l_,
+  MALTESE_MALTA: () => d_,
+  MAORI: () => u_,
+  MAORI_NEW_ZEALAND: () => f_,
+  MARATHI: () => p_,
+  MARATHI_INDIA: () => m_,
+  MONGOLIAN: () => g_,
+  MONGOLIAN_MONGOLIA: () => E_,
+  NEPALI: () => __,
+  NEPALI_NEPAL: () => h_,
+  NORTHERN_SOTHO: () => y_,
+  NORTHERN_SOTHO_SOUTH_AFRICA: () => T_,
+  NORWEGIAN: () => A_,
+  NORWEGIAN_BOKMAL: () => N_,
+  NORWEGIAN_BOKMAL_NORWAY: () => I_,
+  NORWEGIAN_NYNORSK: () => L_,
+  NORWEGIAN_NYNORSK_NORWAY: () => R_,
+  ODIA: () => S_,
+  ODIA_INDIA: () => C_,
+  PASHTO: () => O_,
+  PASHTO_AFGHANISTAN: () => v_,
+  POLISH: () => D_,
+  POLISH_POLAND: () => b_,
+  PORTUGUESE: () => P_,
+  PORTUGUESE_ANGOLA: () => M_,
+  PORTUGUESE_BRAZIL: () => w_,
+  PORTUGUESE_CAPE_VERDE: () => x_,
+  PORTUGUESE_GUINEA_BISSAU: () => k_,
+  PORTUGUESE_MACAU: () => U_,
+  PORTUGUESE_MOZAMBIQUE: () => H_,
+  PORTUGUESE_PORTUGAL: () => F_,
+  PORTUGUESE_SAO_TOME_AND_PRINCIPE: () => B_,
+  PORTUGUESE_TIMOR_LESTE: () => Y_,
+  PUNJABI: () => $_,
+  PUNJABI_INDIA: () => G_,
+  QUECHUA: () => K_,
+  QUECHUA_BOLIVIA: () => V_,
+  QUECHUA_ECUADOR: () => W_,
+  QUECHUA_PERU: () => j_,
+  ROMANIAN: () => z_,
+  ROMANIAN_MOLDOVA: () => q_,
+  ROMANIAN_ROMANIA: () => X_,
+  ROMANSH: () => Q_,
+  ROMANSH_SWITZERLAND: () => Z_,
+  RUSSIAN: () => J_,
+  RUSSIAN_MOLDOVA: () => eh,
+  RUSSIAN_RUSSIA: () => th,
+  SAMI_NORTHERN: () => nh,
+  SAMI_NORTHERN_FINLAND: () => rh,
+  SAMI_NORTHERN_NORWAY: () => oh,
+  SAMI_NORTHERN_SWEDEN: () => sh,
+  SANSKRIT: () => ih,
+  SANSKRIT_INDIA: () => ah,
+  SCOTTISH_GAELIC: () => ch,
+  SCOTTISH_GAELIC_UNITED_KINGDOM: () => lh,
+  SERBIAN_CYRILLIC: () => dh,
+  SERBIAN_CYRILLIC_BOSNIA_AND_HERZEGOVINA: () => uh,
+  SERBIAN_CYRILLIC_SERBIA: () => fh,
+  SERBIAN_LATIN: () => ph,
+  SERBIAN_LATIN_BOSNIA_AND_HERZEGOVINA: () => mh,
+  SERBIAN_LATIN_MONTENEGRO: () => gh,
+  SERBIAN_LATIN_SERBIA: () => Eh,
+  SINDHI: () => _h,
+  SINDHI_PAKISTAN: () => hh,
+  SINHALA: () => yh,
+  SINHALA_SRI_LANKA: () => Th,
+  SLOVAK: () => Ah,
+  SLOVAK_SLOVAKIA: () => Nh,
+  SLOVENIAN: () => Ih,
+  SLOVENIAN_SLOVENIA: () => Lh,
+  SOMALI: () => Rh,
+  SOMALI_SOMALIA: () => Sh,
+  SPANISH: () => Ch,
+  SPANISH_ARGENTINA: () => Oh,
+  SPANISH_BOLIVIA: () => vh,
+  SPANISH_CHILE: () => Dh,
+  SPANISH_COLOMBIA: () => bh,
+  SPANISH_COSTA_RICA: () => Ph,
+  SPANISH_CUBA: () => Mh,
+  SPANISH_DOMINICAN_REPUBLIC: () => wh,
+  SPANISH_ECUADOR: () => xh,
+  SPANISH_EL_SALVADOR: () => kh,
+  SPANISH_GUATEMALA: () => Uh,
+  SPANISH_HONDURAS: () => Hh,
+  SPANISH_LATIN_AMERICA: () => Fh,
+  SPANISH_MEXICO: () => Bh,
+  SPANISH_NICARAGUA: () => Yh,
+  SPANISH_PANAMA: () => $h,
+  SPANISH_PARAGUAY: () => Gh,
+  SPANISH_PERU: () => Kh,
+  SPANISH_PUERTO_RICO: () => Vh,
+  SPANISH_SPAIN: () => Wh,
+  SPANISH_UNITED_STATES: () => jh,
+  SPANISH_URUGUAY: () => zh,
+  SPANISH_VENEZUELA: () => qh,
+  SWAHILI: () => Xh,
+  SWAHILI_KENYA: () => Qh,
+  SWAHILI_TANZANIA: () => Zh,
+  SWEDISH: () => Jh,
+  SWEDISH_FINLAND: () => ey,
+  SWEDISH_SWEDEN: () => ty,
+  SYRIAC: () => ny,
+  SYRIAC_SYRIA: () => ry,
+  TAGALOG: () => oy,
+  TAGALOG_PHILIPPINES: () => sy,
+  TAJIK: () => iy,
+  TAJIK_TAJIKISTAN: () => ay,
+  TAMIL: () => cy,
+  TAMIL_INDIA: () => ly,
+  TATAR: () => dy,
+  TATAR_RUSSIA: () => uy,
+  TELUGU: () => fy,
+  TELUGU_INDIA: () => py,
+  THAI: () => my,
+  THAI_THAILAND: () => gy,
+  TIGRINYA: () => Ey,
+  TIGRINYA_ERITREA: () => _y,
+  TIGRINYA_ETHIOPIA: () => hy,
+  TSONGA: () => yy,
+  TSONGA_SOUTH_AFRICA: () => Ty,
+  TSWANA: () => Ay,
+  TSWANA_SOUTH_AFRICA: () => Ny,
+  TURKISH: () => Iy,
+  TURKISH_TURKEY: () => Ly,
+  TURKMEN: () => Ry,
+  TURKMEN_TURKMENISTAN: () => Sy,
+  UKRAINIAN: () => Cy,
+  UKRAINIAN_UKRAINE: () => Oy,
+  UPPER_SORBIAN: () => vy,
+  UPPER_SORBIAN_GERMANY: () => Dy,
+  URDU: () => by,
+  URDU_ISLAMIC_REPUBLIC_OF_PAKISTAN: () => Py,
+  UYGHUR: () => My,
+  UYGHUR_CHINA: () => wy,
+  UZBEK_LATIN: () => xy,
+  UZBEK_LATIN_UZBEKISTAN: () => ky,
+  VENDA: () => Uy,
+  VENDA_SOUTH_AFRICA: () => Hy,
+  VIETNAMESE: () => Fy,
+  VIETNAMESE_VIET_NAM: () => By,
+  WELSH: () => Yy,
+  WELSH_UNITED_KINGDOM: () => $y,
+  WESTERN_FRISIAN: () => Gy,
+  WESTERN_FRISIAN_NETHERLANDS: () => Ky,
+  WOLOF: () => Vy,
+  WOLOF_SENEGAL: () => Wy,
+  XHOSA: () => jy,
+  XHOSA_SOUTH_AFRICA: () => zy,
+  YIDDISH: () => qy,
+  YIDDISH_WORLD: () => Xy,
+  YORUBA: () => Qy,
+  YORUBA_NIGERIA: () => Zy,
+  ZULU: () => Jy,
+  ZULU_SOUTH_AFRICA: () => eT
 });
 o();
-var Ff = "af";
-var Bf = "af-ZA";
-var Gf = "sq";
-var Yf = "sq-AL";
-var Kf = "am";
-var $f = "am-ET";
-var Vf = "ar";
-var Wf = "ar-DZ";
-var zf = "ar-BH";
-var jf = "ar-TD";
-var qf = "ar-KM";
-var Xf = "ar-DJ";
-var Qf = "ar-EG";
-var Zf = "ar-IQ";
-var Jf = "ar-JO";
-var ep = "ar-KW";
-var tp = "ar-LB";
-var np = "ar-LY";
-var rp = "ar-MR";
-var op = "ar-MA";
-var sp = "ar-OM";
-var ip = "ar-PS";
-var ap = "ar-QA";
-var cp = "ar-SA";
-var lp = "ar-SO";
-var dp = "ar-SD";
-var up = "ar-SY";
-var fp = "ar-TN";
-var pp = "ar-AE";
-var mp = "ar-001";
-var gp = "ar-YE";
-var Ep = "hy";
-var _p = "hy-AM";
-var hp = "as";
-var yp = "as-IN";
-var Tp = "az";
-var Ap = "az-AZ";
-var Ip = "eu";
-var Np = "eu-ES";
-var Lp = "be";
-var Rp = "be-BY";
-var Sp = "bn";
-var Cp = "bn-BD";
-var Op = "bn-IN";
-var vp = "bn-MM";
-var Dp = "bs";
-var bp = "bs-BA";
-var Pp = "br";
-var Mp = "br-FR";
-var wp = "bg";
-var xp = "bg-BG";
-var kp = "my";
-var Up = "my-MM";
-var Hp = "yue";
-var Fp = "yue-HK";
-var Bp = "ca";
-var Gp = "ca-ES";
-var Yp = "ckb";
-var Kp = "ckb-IQ";
-var $p = "chr";
-var Vp = "chr-US";
-var Wp = "zh";
-var zp = "zh-HK";
-var jp = "zh-MO";
-var qp = "zh-Hans";
-var Xp = "zh-CN";
-var Qp = "zh-SG";
-var Zp = "zh-TW";
-var Jp = "zh-Hant";
-var em = "zh-Hant-HK";
-var tm = "zh-Hant-TW";
-var nm = "hr";
-var rm = "hr-BA";
-var om = "hr-HR";
-var sm = "cs";
-var im = "cs-CZ";
-var am = "da";
-var cm = "da-DK";
-var lm = "dv";
-var dm = "dv-MV";
-var um = "nl";
-var fm = "nl-BE";
-var pm = "nl-NL";
-var mm = "en";
-var gm = "en-AU";
-var Em = "en-BZ";
-var _m = "en-BW";
-var hm = "en-CA";
-var ym = "en-029";
-var Tm = "en-GH";
-var Am = "en-HK";
-var Im = "en-IN";
-var Nm = "en-IE";
-var Lm = "en-JM";
-var Rm = "en-KE";
-var Sm = "en-MY";
-var Cm = "en-NZ";
-var Om = "en-NG";
-var vm = "en-PK";
-var Dm = "en-PH";
-var bm = "en-SG";
-var Pm = "en-ZA";
-var Mm = "en-TZ";
-var wm = "en-TT";
-var xm = "en-UG";
-var km = "en-GB";
-var Um = "en-US";
-var Hm = "en-ZW";
-var Fm = "eo";
-var Bm = "et";
-var Gm = "et-EE";
-var Ym = "fo";
-var Km = "fo-FO";
-var $m = "fa";
-var Vm = "fa-IR";
-var Wm = "fil";
-var zm = "fil-PH";
-var jm = "fi";
-var qm = "fi-FI";
-var Xm = "fr";
-var Qm = "fr-DZ";
-var Zm = "fr-BE";
-var Jm = "fr-CM";
-var eg = "fr-CA";
-var tg = "fr-CI";
-var ng = "fr-CD";
-var rg = "fr-FR";
-var og = "fr-HT";
-var sg = "fr-LU";
-var ig = "fr-MA";
-var ag = "fr-MC";
-var cg = "fr-SN";
-var lg = "fr-CH";
-var dg = "fr-TN";
-var ug = "mk";
-var fg = "mk-MK";
-var pg = "gl";
-var mg = "gl-ES";
-var gg = "ka";
-var Eg = "ka-GE";
-var _g = "de";
-var hg = "de-AT";
-var yg = "de-DE";
-var Tg = "de-LI";
-var Ag = "de-LU";
-var Ig = "de-CH";
-var Ng = "el";
-var Lg = "el-GR";
-var Rg = "gu";
-var Sg = "gu-IN";
-var Cg = "ht";
-var Og = "ht-HT";
-var vg = "ha";
-var Dg = "ha-NG";
-var bg = "he";
-var Pg = "he-IL";
-var Mg = "hi";
-var wg = "hi-IN";
-var xg = "hu";
-var kg = "hu-HU";
-var Ug = "is";
-var Hg = "is-IS";
-var Fg = "ig";
-var Bg = "ig-NG";
-var Gg = "id";
-var Yg = "id-ID";
-var Kg = "ga";
-var $g = "ga-IE";
-var Vg = "it";
-var Wg = "it-IT";
-var zg = "it-CH";
-var jg = "ja";
-var qg = "ja-JP";
-var Xg = "jv";
-var Qg = "jv-ID";
-var Zg = "kn";
-var Jg = "kn-IN";
-var eE = "kk";
-var tE = "kk-KZ";
-var nE = "km";
-var rE = "km-KH";
-var oE = "kok";
-var sE = "kok-IN";
-var iE = "ko";
-var aE = "ko-KR";
-var cE = "ku";
-var lE = "ku-TR";
-var dE = "ky";
-var uE = "ky-KG";
-var fE = "lo";
-var pE = "lo-LA";
-var mE = "lv";
-var gE = "lv-LV";
-var EE = "lt";
-var _E = "lt-LT";
-var hE = "dsb";
-var yE = "dsb-DE";
-var TE = "lb";
-var AE = "lb-LU";
-var IE = "mg";
-var NE = "mg-MG";
-var LE = "ms";
-var RE = "ms-BN";
-var SE = "ms-MY";
-var CE = "ml";
-var OE = "ml-IN";
-var vE = "mt";
-var DE = "mt-MT";
-var bE = "mi";
-var PE = "mi-NZ";
-var ME = "mr";
-var wE = "mr-IN";
-var xE = "mn";
-var kE = "mn-MN";
-var UE = "ne";
-var HE = "ne-NP";
-var FE = "nso";
-var BE = "nso-ZA";
-var GE = "no";
-var YE = "nb";
-var KE = "nb-NO";
-var $E = "nn";
-var VE = "nn-NO";
-var WE = "or";
-var zE = "or-IN";
-var jE = "ps";
-var qE = "ps-AF";
-var XE = "pl";
-var QE = "pl-PL";
-var ZE = "pt";
-var JE = "pt-AO";
-var e_ = "pt-BR";
-var t_ = "pt-CV";
-var n_ = "pt-GW";
-var r_ = "pt-MO";
-var o_ = "pt-MZ";
-var s_ = "pt-PT";
-var i_ = "pt-ST";
-var a_ = "pt-TL";
-var c_ = "pa";
-var l_ = "pa-IN";
-var d_ = "qu";
-var u_ = "qu-BO";
-var f_ = "qu-EC";
-var p_ = "qu-PE";
-var m_ = "ro";
-var g_ = "ro-MD";
-var E_ = "ro-RO";
-var __ = "rm";
-var h_ = "rm-CH";
-var y_ = "ru";
-var T_ = "ru-MD";
-var A_ = "ru-RU";
-var I_ = "se";
-var N_ = "se-FI";
-var L_ = "se-NO";
-var R_ = "se-SE";
-var S_ = "sa";
-var C_ = "sa-IN";
-var O_ = "gd";
-var v_ = "gd-GB";
-var D_ = "sr-Cyrl";
-var b_ = "sr-Cyrl-BA";
-var P_ = "sr-RS";
-var M_ = "sr";
-var w_ = "sr-Latn-BA";
-var x_ = "sr-Latn-ME";
-var k_ = "sr-Latn-RS";
-var U_ = "sd";
-var H_ = "sd-PK";
-var F_ = "si";
-var B_ = "si-LK";
-var G_ = "sk";
-var Y_ = "sk-SK";
-var K_ = "sl";
-var $_ = "sl-SI";
-var V_ = "so";
-var W_ = "so-SO";
-var z_ = "es";
-var j_ = "es-AR";
-var q_ = "es-BO";
-var X_ = "es-CL";
-var Q_ = "es-CO";
-var Z_ = "es-CR";
-var J_ = "es-CU";
-var eh = "es-DO";
-var th = "es-EC";
-var nh = "es-SV";
-var rh = "es-GT";
-var oh = "es-HN";
-var sh = "es-419";
-var ih = "es-MX";
-var ah = "es-NI";
-var ch = "es-PA";
-var lh = "es-PY";
-var dh = "es-PE";
-var uh = "es-PR";
-var fh = "es-ES";
-var ph = "es-US";
-var mh = "es-UY";
-var gh = "es-VE";
-var Eh = "sw";
-var _h = "sw-KE";
-var hh = "sw-TZ";
-var yh = "sv";
-var Th = "sv-FI";
-var Ah = "sv-SE";
-var Ih = "syr";
-var Nh = "syr-SY";
-var Lh = "tl";
-var Rh = "tl-PH";
-var Sh = "tg";
-var Ch = "tg-TJ";
-var Oh = "ta";
-var vh = "ta-IN";
-var Dh = "tt";
-var bh = "tt-RU";
-var Ph = "te";
-var Mh = "te-IN";
-var wh = "th";
-var xh = "th-TH";
-var kh = "ti";
-var Uh = "ti-ER";
-var Hh = "ti-ET";
-var Fh = "ts";
-var Bh = "ts-ZA";
-var Gh = "tn";
-var Yh = "tn-ZA";
-var Kh = "tr";
-var $h = "tr-TR";
-var Vh = "tk";
-var Wh = "tk-TM";
-var zh = "uk";
-var jh = "uk-UA";
-var qh = "hsb";
-var Xh = "hsb-DE";
-var Qh = "ur";
-var Zh = "ur-PK";
-var Jh = "ug";
-var ey = "ug-CN";
-var ty = "uz";
-var ny = "uz-UZ";
-var ry = "ve";
-var oy = "ve-ZA";
-var sy = "vi";
-var iy = "vi-VN";
-var ay = "cy";
-var cy = "cy-GB";
-var ly = "fy";
-var dy = "fy-NL";
-var uy = "wo";
-var fy = "wo-SN";
-var py = "xh";
-var my = "xh-ZA";
-var gy = "yi";
-var Ey = "yi-001";
-var _y = "yo";
-var hy = "yo-NG";
-var yy = "zu";
-var Ty = "zu-ZA";
+var yp = "af";
+var Tp = "af-ZA";
+var Ap = "sq";
+var Np = "sq-AL";
+var Ip = "am";
+var Lp = "am-ET";
+var Rp = "ar";
+var Sp = "ar-DZ";
+var Cp = "ar-BH";
+var Op = "ar-TD";
+var vp = "ar-KM";
+var Dp = "ar-DJ";
+var bp = "ar-EG";
+var Pp = "ar-IQ";
+var Mp = "ar-JO";
+var wp = "ar-KW";
+var xp = "ar-LB";
+var kp = "ar-LY";
+var Up = "ar-MR";
+var Hp = "ar-MA";
+var Fp = "ar-OM";
+var Bp = "ar-PS";
+var Yp = "ar-QA";
+var $p = "ar-SA";
+var Gp = "ar-SO";
+var Kp = "ar-SD";
+var Vp = "ar-SY";
+var Wp = "ar-TN";
+var jp = "ar-AE";
+var zp = "ar-001";
+var qp = "ar-YE";
+var Xp = "hy";
+var Qp = "hy-AM";
+var Zp = "as";
+var Jp = "as-IN";
+var em = "az";
+var tm = "az-AZ";
+var nm = "eu";
+var rm = "eu-ES";
+var om = "be";
+var sm = "be-BY";
+var im = "bn";
+var am = "bn-BD";
+var cm = "bn-IN";
+var lm = "bn-MM";
+var dm = "bs";
+var um = "bs-BA";
+var fm = "br";
+var pm = "br-FR";
+var mm = "bg";
+var gm = "bg-BG";
+var Em = "my";
+var _m = "my-MM";
+var hm = "yue";
+var ym = "yue-HK";
+var Tm = "ca";
+var Am = "ca-ES";
+var Nm = "ckb";
+var Im = "ckb-IQ";
+var Lm = "chr";
+var Rm = "chr-US";
+var Sm = "zh";
+var Cm = "zh-HK";
+var Om = "zh-MO";
+var vm = "zh-Hans";
+var Dm = "zh-CN";
+var bm = "zh-SG";
+var Pm = "zh-TW";
+var Mm = "zh-Hant";
+var wm = "zh-Hant-HK";
+var xm = "zh-Hant-TW";
+var km = "hr";
+var Um = "hr-BA";
+var Hm = "hr-HR";
+var Fm = "cs";
+var Bm = "cs-CZ";
+var Ym = "da";
+var $m = "da-DK";
+var Gm = "dv";
+var Km = "dv-MV";
+var Vm = "nl";
+var Wm = "nl-BE";
+var jm = "nl-NL";
+var zm = "en";
+var qm = "en-AU";
+var Xm = "en-BZ";
+var Qm = "en-BW";
+var Zm = "en-CA";
+var Jm = "en-029";
+var eg = "en-GH";
+var tg = "en-HK";
+var ng = "en-IN";
+var rg = "en-IE";
+var og = "en-JM";
+var sg = "en-KE";
+var ig = "en-MY";
+var ag = "en-NZ";
+var cg = "en-NG";
+var lg = "en-PK";
+var dg = "en-PH";
+var ug = "en-SG";
+var fg = "en-ZA";
+var pg = "en-TZ";
+var mg = "en-TT";
+var gg = "en-UG";
+var Eg = "en-GB";
+var _g = "en-US";
+var hg = "en-ZW";
+var yg = "eo";
+var Tg = "et";
+var Ag = "et-EE";
+var Ng = "fo";
+var Ig = "fo-FO";
+var Lg = "fa";
+var Rg = "fa-IR";
+var Sg = "fil";
+var Cg = "fil-PH";
+var Og = "fi";
+var vg = "fi-FI";
+var Dg = "fr";
+var bg = "fr-DZ";
+var Pg = "fr-BE";
+var Mg = "fr-CM";
+var wg = "fr-CA";
+var xg = "fr-CI";
+var kg = "fr-CD";
+var Ug = "fr-FR";
+var Hg = "fr-HT";
+var Fg = "fr-LU";
+var Bg = "fr-MA";
+var Yg = "fr-MC";
+var $g = "fr-SN";
+var Gg = "fr-CH";
+var Kg = "fr-TN";
+var Vg = "mk";
+var Wg = "mk-MK";
+var jg = "gl";
+var zg = "gl-ES";
+var qg = "ka";
+var Xg = "ka-GE";
+var Qg = "de";
+var Zg = "de-AT";
+var Jg = "de-DE";
+var eE = "de-LI";
+var tE = "de-LU";
+var nE = "de-CH";
+var rE = "el";
+var oE = "el-GR";
+var sE = "gu";
+var iE = "gu-IN";
+var aE = "ht";
+var cE = "ht-HT";
+var lE = "ha";
+var dE = "ha-NG";
+var uE = "he";
+var fE = "he-IL";
+var pE = "hi";
+var mE = "hi-IN";
+var gE = "hu";
+var EE = "hu-HU";
+var _E = "is";
+var hE = "is-IS";
+var yE = "ig";
+var TE = "ig-NG";
+var AE = "id";
+var NE = "id-ID";
+var IE = "ga";
+var LE = "ga-IE";
+var RE = "it";
+var SE = "it-IT";
+var CE = "it-CH";
+var OE = "ja";
+var vE = "ja-JP";
+var DE = "jv";
+var bE = "jv-ID";
+var PE = "kn";
+var ME = "kn-IN";
+var wE = "kk";
+var xE = "kk-KZ";
+var kE = "km";
+var UE = "km-KH";
+var HE = "kok";
+var FE = "kok-IN";
+var BE = "ko";
+var YE = "ko-KR";
+var $E = "ku";
+var GE = "ku-TR";
+var KE = "ky";
+var VE = "ky-KG";
+var WE = "lo";
+var jE = "lo-LA";
+var zE = "lv";
+var qE = "lv-LV";
+var XE = "lt";
+var QE = "lt-LT";
+var ZE = "dsb";
+var JE = "dsb-DE";
+var e_ = "lb";
+var t_ = "lb-LU";
+var n_ = "mg";
+var r_ = "mg-MG";
+var o_ = "ms";
+var s_ = "ms-BN";
+var i_ = "ms-MY";
+var a_ = "ml";
+var c_ = "ml-IN";
+var l_ = "mt";
+var d_ = "mt-MT";
+var u_ = "mi";
+var f_ = "mi-NZ";
+var p_ = "mr";
+var m_ = "mr-IN";
+var g_ = "mn";
+var E_ = "mn-MN";
+var __ = "ne";
+var h_ = "ne-NP";
+var y_ = "nso";
+var T_ = "nso-ZA";
+var A_ = "no";
+var N_ = "nb";
+var I_ = "nb-NO";
+var L_ = "nn";
+var R_ = "nn-NO";
+var S_ = "or";
+var C_ = "or-IN";
+var O_ = "ps";
+var v_ = "ps-AF";
+var D_ = "pl";
+var b_ = "pl-PL";
+var P_ = "pt";
+var M_ = "pt-AO";
+var w_ = "pt-BR";
+var x_ = "pt-CV";
+var k_ = "pt-GW";
+var U_ = "pt-MO";
+var H_ = "pt-MZ";
+var F_ = "pt-PT";
+var B_ = "pt-ST";
+var Y_ = "pt-TL";
+var $_ = "pa";
+var G_ = "pa-IN";
+var K_ = "qu";
+var V_ = "qu-BO";
+var W_ = "qu-EC";
+var j_ = "qu-PE";
+var z_ = "ro";
+var q_ = "ro-MD";
+var X_ = "ro-RO";
+var Q_ = "rm";
+var Z_ = "rm-CH";
+var J_ = "ru";
+var eh = "ru-MD";
+var th = "ru-RU";
+var nh = "se";
+var rh = "se-FI";
+var oh = "se-NO";
+var sh = "se-SE";
+var ih = "sa";
+var ah = "sa-IN";
+var ch = "gd";
+var lh = "gd-GB";
+var dh = "sr-Cyrl";
+var uh = "sr-Cyrl-BA";
+var fh = "sr-RS";
+var ph = "sr";
+var mh = "sr-Latn-BA";
+var gh = "sr-Latn-ME";
+var Eh = "sr-Latn-RS";
+var _h = "sd";
+var hh = "sd-PK";
+var yh = "si";
+var Th = "si-LK";
+var Ah = "sk";
+var Nh = "sk-SK";
+var Ih = "sl";
+var Lh = "sl-SI";
+var Rh = "so";
+var Sh = "so-SO";
+var Ch = "es";
+var Oh = "es-AR";
+var vh = "es-BO";
+var Dh = "es-CL";
+var bh = "es-CO";
+var Ph = "es-CR";
+var Mh = "es-CU";
+var wh = "es-DO";
+var xh = "es-EC";
+var kh = "es-SV";
+var Uh = "es-GT";
+var Hh = "es-HN";
+var Fh = "es-419";
+var Bh = "es-MX";
+var Yh = "es-NI";
+var $h = "es-PA";
+var Gh = "es-PY";
+var Kh = "es-PE";
+var Vh = "es-PR";
+var Wh = "es-ES";
+var jh = "es-US";
+var zh = "es-UY";
+var qh = "es-VE";
+var Xh = "sw";
+var Qh = "sw-KE";
+var Zh = "sw-TZ";
+var Jh = "sv";
+var ey = "sv-FI";
+var ty = "sv-SE";
+var ny = "syr";
+var ry = "syr-SY";
+var oy = "tl";
+var sy = "tl-PH";
+var iy = "tg";
+var ay = "tg-TJ";
+var cy = "ta";
+var ly = "ta-IN";
+var dy = "tt";
+var uy = "tt-RU";
+var fy = "te";
+var py = "te-IN";
+var my = "th";
+var gy = "th-TH";
+var Ey = "ti";
+var _y = "ti-ER";
+var hy = "ti-ET";
+var yy = "ts";
+var Ty = "ts-ZA";
+var Ay = "tn";
+var Ny = "tn-ZA";
+var Iy = "tr";
+var Ly = "tr-TR";
+var Ry = "tk";
+var Sy = "tk-TM";
+var Cy = "uk";
+var Oy = "uk-UA";
+var vy = "hsb";
+var Dy = "hsb-DE";
+var by = "ur";
+var Py = "ur-PK";
+var My = "ug";
+var wy = "ug-CN";
+var xy = "uz";
+var ky = "uz-UZ";
+var Uy = "ve";
+var Hy = "ve-ZA";
+var Fy = "vi";
+var By = "vi-VN";
+var Yy = "cy";
+var $y = "cy-GB";
+var Gy = "fy";
+var Ky = "fy-NL";
+var Vy = "wo";
+var Wy = "wo-SN";
+var jy = "xh";
+var zy = "xh-ZA";
+var qy = "yi";
+var Xy = "yi-001";
+var Qy = "yo";
+var Zy = "yo-NG";
+var Jy = "zu";
+var eT = "zu-ZA";
 
 // node_modules/@intlayer/types/dist/esm/allLocales.mjs
-var Sa = { ...Pt };
+var qa = { ...Vt };
 
 // node_modules/intlayer/dist/esm/index.mjs
-var Ay = E.locales;
-var Iy = E.requiredLocales;
-var Ny = E.defaultLocale;
+var tT = g.locales;
+var nT = g.requiredLocales;
+var rT = g.defaultLocale;
 
 // node_modules/vanilla-intlayer/dist/esm/index.mjs
-var Gs = {};
-ot(Gs, {
-  IntlayerClient: () => Un,
-  attachOnChange: () => Me,
-  createIntlayerClient: () => hs,
-  getDictionary: () => nt,
-  getDictionaryAsync: () => Cc,
-  getIntlayer: () => Uc,
-  getIntlayerClient: () => z,
-  getLocaleInStorage: () => xn,
-  getPlugins: () => ce,
-  htmlPlugin: () => Fs,
-  insertionPlugin: () => Us,
-  installIntlayer: () => Qa,
-  intlayerNodePlugins: () => ks,
-  localeInStorage: () => Ca,
-  markdownPlugin: () => Hs,
-  markdownStringPlugin: () => Sc,
-  setLocaleInStorage: () => Xe,
-  subscribeContentChanges: () => Ut,
-  useDictionary: () => Oc,
-  useDictionaryDynamic: () => vc,
-  useEditor: () => Hn,
-  useIntlayer: () => bc,
-  useLocale: () => Mc,
-  useLocaleStorage: () => Oa,
-  usePathname: () => wc,
-  useRewriteURL: () => kc,
-  withUnsubscribe: () => Ht
+var si = {};
+_t(si, {
+  IntlayerClient: () => lr,
+  attachOnChange: () => Ke,
+  createIntlayerClient: () => Js,
+  enableServerContentSelector: () => Za,
+  getDictionary: () => gt,
+  getDictionaryAsync: () => rl,
+  getIntlayer: () => pl,
+  getIntlayerClient: () => q,
+  getLocaleInStorage: () => Xn,
+  getPlugins: () => Ee,
+  htmlPlugin: () => ri,
+  insertionPlugin: () => ti,
+  installIntlayer: () => Jc,
+  intlayerNodePlugins: () => ei,
+  localeInStorage: () => Xa,
+  markdownPlugin: () => ni,
+  markdownStringPlugin: () => nl,
+  setLocaleInStorage: () => lt,
+  subscribeContentChanges: () => Xt,
+  useDictionary: () => ol,
+  useDictionaryDynamic: () => sl,
+  useEditor: () => cr,
+  useIntlayer: () => al,
+  useLocale: () => ll,
+  useLocaleStorage: () => Qa,
+  usePathname: () => dl,
+  useRewriteURL: () => fl,
+  withUnsubscribe: () => Qt
 });
 o();
 
 // node_modules/vanilla-intlayer/dist/esm/client/useLocaleStorage.mjs
 o();
-qe();
-var xn = st;
-var Ca = re(Ee);
-var Xe = (e, t) => ke(e, {
-  ...Ee,
+ct();
+var Xn = yt;
+var Xa = le(Le);
+var lt = (e, t) => ze(e, {
+  ...Le,
   isCookieEnabled: t
 });
-var Oa = (e) => {
-  const t = it({
-    ...Ee,
+var Qa = (e) => {
+  const t = Tt({
+    ...Le,
     isCookieEnabled: e
   });
   return {
@@ -6383,35 +6486,31 @@ var Oa = (e) => {
   };
 };
 
-// node_modules/vanilla-intlayer/dist/esm/editor/useEditor.mjs
+// node_modules/vanilla-intlayer/dist/esm/editor/serverContentSelector.mjs
 o();
-
-// node_modules/@intlayer/core/dist/esm/editor/index.mjs
-o();
-
-// node_modules/@intlayer/core/dist/esm/editor/isEnabled.mjs
-o();
-R();
-var Ly = true;
-var as = !Ly && xe?.enabled && typeof window !== "undefined" && window.self !== window.top;
+S();
+var oT;
+var Za = (e = () => true) => {
+  oT = e;
+};
 
 // node_modules/vanilla-intlayer/dist/esm/client/installIntlayer.mjs
 o();
-R();
+S();
 
 // node_modules/@intlayer/config/dist/esm/client.mjs
 o();
 
 // node_modules/@intlayer/config/dist/esm/configFile/buildBrowserConfiguration.mjs
 o();
-Xr();
-Qr();
-to();
-no();
-ro();
-oo();
-io();
-Jr();
+mo();
+go();
+yo();
+To();
+Ao();
+No();
+Lo();
+_o();
 
 // node_modules/@intlayer/config/dist/esm/utils/getStorageAttributes.mjs
 o();
@@ -6424,12 +6523,45 @@ o();
 
 // node_modules/@intlayer/config/dist/esm/utils/getPushableDictionaries.mjs
 o();
-eo();
+ho();
 
 // node_modules/@intlayer/config/dist/esm/utils/logStack.mjs
 o();
-gt();
-Ke();
+Ot();
+nt();
+
+// node_modules/@intlayer/config/dist/esm/utils/mergeDefaults.mjs
+o();
+var Qn = (e) => {
+  if (e === null || typeof e !== "object") return false;
+  const t = Object.getPrototypeOf(e);
+  return t === Object.prototype || t === null || Object.getPrototypeOf(t) === null;
+};
+var Ja = (e, t, n) => {
+  const r = Qn(t) ? { ...t } : {};
+  for (const s of Object.keys(e)) {
+    if (s === "__proto__" || s === "constructor") continue;
+    const i = e[s];
+    if (i === null || i === void 0) continue;
+    if (n?.(r, s, i)) continue;
+    const a = r[s];
+    if (Array.isArray(i) && Array.isArray(a)) r[s] = [...i, ...a];
+    else if (Qn(i) && Qn(a)) r[s] = Ja(i, a, n);
+    else r[s] = i;
+  }
+  return r;
+};
+var ec = (e) => (t, ...n) => {
+  let r = Qn(t) ? t : {};
+  for (const s of n) r = Ja(r, s, e);
+  return n.length === 0 ? { ...r } : r;
+};
+var sT = ec();
+var iT = ec((e, t, n) => {
+  if (!Array.isArray(n)) return false;
+  e[t] = n;
+  return true;
+});
 
 // node_modules/@intlayer/config/dist/esm/utils/normalizePath.mjs
 o();
@@ -6454,34 +6586,78 @@ o();
 
 // node_modules/@intlayer/config/dist/esm/utils/setIntlayerIdentifier.mjs
 o();
-var cs = () => {
+var Ls = () => {
   if (typeof window !== "undefined") window.intlayer = { enabled: true };
+};
+
+// node_modules/vanilla-intlayer/dist/esm/editor/useEditor.mjs
+o();
+
+// node_modules/@intlayer/core/dist/esm/editor/index.mjs
+o();
+
+// node_modules/@intlayer/core/dist/esm/editor/isEnabled.mjs
+o();
+S();
+var cT = true;
+var Rs = !cT && ht?.enabled && typeof window !== "undefined" && window.self !== window.top;
+
+// node_modules/vanilla-intlayer/dist/esm/editor/useEditor.mjs
+var cr = () => {
+  if (true) return () => {
+  };
+  let e = null;
+  let t = null;
+  let n = null;
+  let r = false;
+  Promise.resolve().then(() => (qc(), zc)).then(({ initEditorClient: s, stopEditorClient: i }) => {
+    if (r) return;
+    const a = s();
+    n = i;
+    const l = q();
+    a.currentLocale.set(l.locale);
+    e = l.subscribe((d) => {
+      a.currentLocale.set(d);
+    });
+    t = a.onLocaleChangeRequested((d) => {
+      l.setLocale(d);
+      lt(d, l.isCookieEnabled);
+    });
+  }).catch(() => {
+  });
+  return () => {
+    r = true;
+    e?.();
+    t?.();
+    n?.();
+    n = null;
+  };
 };
 
 // node_modules/vanilla-intlayer/dist/esm/client/localeContentLoads.mjs
 o();
-Ze();
-var ja = /* @__PURE__ */ new Map();
-var qa = (e, t) => {
-  ja.set(e, t);
+mt();
+var Xc = /* @__PURE__ */ new Map();
+var Qc = (e, t) => {
+  Xc.set(e, t);
 };
-var Xa = (e) => {
+var Zc = (e) => {
   if (typeof window === "undefined") return void 0;
-  const t = [Mt(), ...ja.values()].map((n) => n?.(e)).filter((n) => n !== void 0);
+  const t = [qt(), ...Xc.values()].map((n) => n?.(e)).filter((n) => n !== void 0);
   return t.length > 0 ? Promise.allSettled(t) : void 0;
 };
 
 // node_modules/vanilla-intlayer/dist/esm/client/installIntlayer.mjs
-var Un = class {
+var lr = class {
   _locale;
   _variant;
   _listeners = /* @__PURE__ */ new Set();
   _localeSwitch = 0;
   isCookieEnabled;
   constructor(e, t = true, n) {
-    const { defaultLocale: r } = E ?? {};
-    cs();
-    this._locale = e ?? xn() ?? r;
+    const { defaultLocale: r } = g ?? {};
+    Ls();
+    this._locale = e ?? Xn() ?? r;
     this._variant = n;
     this.isCookieEnabled = t;
   }
@@ -6508,7 +6684,7 @@ var Un = class {
       this._locale = e;
       this.notify();
     };
-    const r = Xa(e);
+    const r = Zc(e);
     if (r) r.then(n, n);
     else n();
   }
@@ -6530,21 +6706,21 @@ var Un = class {
     for (const e of this._listeners) e(this._locale);
   }
 };
-var Ae = null;
-var hs = (e, t = true, n) => {
-  if (Ae) return Ae;
-  Ae = new Un(e, t, n);
-  return Ae;
+var ve = null;
+var Js = (e, t = true, n) => {
+  if (ve) return ve;
+  ve = new lr(e, t, n);
+  return ve;
 };
-var z = () => {
-  if (!Ae) Ae = new Un();
-  return Ae;
+var q = () => {
+  if (!ve) ve = new lr();
+  return ve;
 };
-var Qa = ({ locale: e, isCookieEnabled: t, variant: n } = {}) => {
-  const r = Ae !== null;
-  const s = hs(e, t, n);
+var Jc = ({ locale: e, isCookieEnabled: t, variant: n } = {}) => {
+  const r = ve !== null;
+  const s = Js(e, t, n);
   if (r && e && s.locale !== e) s.setLocale(e);
-  Hn();
+  cr();
   if (false) null.then(({ useAnalytics: i }) => {
     i();
   }).catch(() => {
@@ -6552,45 +6728,13 @@ var Qa = ({ locale: e, isCookieEnabled: t, variant: n } = {}) => {
   return s;
 };
 
-// node_modules/vanilla-intlayer/dist/esm/editor/useEditor.mjs
-var Hn = () => {
-  if (true) return () => {
-  };
-  let e = null;
-  let t = null;
-  let n = false;
-  Promise.resolve().then(() => (xs(), ws)).then(({ initEditorClient: r }) => {
-    if (n) return;
-    const s = r();
-    const i = z();
-    s.currentLocale.set(i.locale);
-    e = i.subscribe((a) => {
-      s.currentLocale.set(a);
-    });
-    t = s.onLocaleChangeRequested((a) => {
-      i.setLocale(a);
-      Xe(a, i.isCookieEnabled);
-    });
-  }).catch(() => {
-  });
-  return () => {
-    n = true;
-    e?.();
-    t?.();
-    Promise.resolve().then(() => (xs(), ws)).then(({ stopEditorClient: r }) => {
-      r();
-    }).catch(() => {
-    });
-  };
-};
-
 // node_modules/vanilla-intlayer/dist/esm/getDictionary.mjs
 o();
 
 // node_modules/vanilla-intlayer/dist/esm/plugins.mjs
 o();
-qe();
-C();
+ct();
+L();
 
 // node_modules/vanilla-intlayer/dist/esm/analytics/exposureSink.mjs
 o();
@@ -6600,7 +6744,7 @@ o();
 
 // node_modules/vanilla-intlayer/dist/esm/utils/escapeHTML.mjs
 o();
-var Lc = (e) => e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+var el = (e) => e.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // node_modules/vanilla-intlayer/dist/esm/html/installIntlayerHTML.mjs
 o();
@@ -6619,18 +6763,18 @@ o();
 
 // node_modules/vanilla-intlayer/dist/esm/renderIntlayerNode.mjs
 o();
-qe();
-var Rc = ({ value: e, children: t, wrapHTML: n, additionalProps: r = {} }) => {
+ct();
+var tl = ({ value: e, children: t, wrapHTML: n, additionalProps: r = {} }) => {
   let s = e;
   const i = typeof t === "string" && t !== String(e ?? "") ? t : null;
   return {
-    __proto__: os(e),
+    __proto__: As(e),
     toString: () => i ?? String(s ?? ""),
     valueOf: () => s,
     [Symbol.toPrimitive]: () => i ?? s,
     toJSON: () => s,
     toHTML: () => {
-      const a = Lc(i ?? String(s ?? ""));
+      const a = el(i ?? String(s ?? ""));
       return n ? n(a) : a;
     },
     get raw() {
@@ -6650,26 +6794,26 @@ var Rc = ({ value: e, children: t, wrapHTML: n, additionalProps: r = {} }) => {
 };
 
 // node_modules/vanilla-intlayer/dist/esm/plugins.mjs
-var hT = (e) => false ? (t) => xH(t, e.keyPath, e.dictionaryKey) : void 0;
-var ks = {
+var sA = (e) => false ? (t) => JF(t, e.keyPath, e.dictionaryKey) : void 0;
+var ei = {
   id: "intlayer-node-plugin",
   canHandle: (e) => typeof e === "bigint" || typeof e === "string" || typeof e === "number",
   transform: (e, t) => {
-    if (false) wH({
+    if (false) ZF({
       dictionaryKey: t.dictionaryKey,
       keyPath: t.keyPath,
       locale: t.locale,
       nodeType: "text"
     });
-    return Rc({
+    return tl({
       value: t.children,
       children: t.children,
-      wrapHTML: hT(t)
+      wrapHTML: sA(t)
     });
   }
 };
-var Us = true ? W : ld(ln);
-var Sc = true ? W : {
+var ti = true ? z : Yd(Ln);
+var nl = true ? z : {
   id: "markdown-string-plugin",
   canHandle: (e) => typeof e === "string",
   transform: (e, t, n) => {
@@ -6677,24 +6821,24 @@ var Sc = true ? W : {
     const i = {
       id: "markdown-metadata-plugin",
       canHandle: (u) => typeof u === "string" || typeof u === "number" || typeof u === "boolean" || !u,
-      transform: (u) => Rc({ value: u })
+      transform: (u) => tl({ value: u })
     };
-    const a = () => n(De(e) ?? {}, {
+    const a = () => n(Ye(e) ?? {}, {
       plugins: [i],
       dictionaryKey: s.dictionaryKey,
       keyPath: []
     });
-    const l = hT(t);
+    const l = sA(t);
     const d = (u) => {
-      const p = UH();
+      const p = t1();
       const m = {
         ...p.components,
         ...u
       };
-      const A = p.renderMarkdown(e, void 0, m);
-      return typeof A === "string" ? A : _T(e, { components: m });
+      const h = p.renderMarkdown(e, void 0, m);
+      return typeof h === "string" ? h : oA(e, { components: m });
     };
-    return Uf(HH({
+    return _p(n1({
       getValue: () => d(),
       children: e,
       wrapHTML: l,
@@ -6705,31 +6849,31 @@ var Sc = true ? W : {
     }), "metadata", a);
   }
 };
-var Hs = true ? W : {
+var ni = true ? z : {
   id: "markdown-plugin",
-  canHandle: (e) => typeof e === "object" && e?.nodeType === x,
+  canHandle: (e) => fe(e, P),
   transform: (e, t, n) => {
-    const r = [...t.keyPath, { type: x }];
-    const s = e[x];
+    const r = [...t.keyPath, { type: P }];
+    const s = W(e, P);
     return n(s, {
       ...t,
       children: s,
       keyPath: r,
-      plugins: [Sc, ...t.plugins ?? []]
+      plugins: [nl, ...t.plugins ?? []]
     });
   }
 };
-var Fs = true ? W : {
+var ri = true ? z : {
   id: "html-plugin",
-  canHandle: (e) => typeof e === "object" && e?.nodeType === k,
+  canHandle: (e) => fe(e, M),
   transform: (e, t) => {
-    const n = e[k];
-    const r = hT(t);
-    const s = (i) => ET(n, { components: {
-      ...kH().components,
+    const n = W(e, M);
+    const r = sA(t);
+    const s = (i) => rA(n, { components: {
+      ...e1().components,
       ...i
     } });
-    return HH({
+    return n1({
       getValue: () => s(),
       children: n,
       wrapHTML: r,
@@ -6740,179 +6884,178 @@ var Fs = true ? W : {
     });
   }
 };
-var ce = zr(ks, [
-  Us,
-  Hs,
-  Fs
+var Ee = uo(ei, [
+  ti,
+  ni,
+  ri
 ]);
 
 // node_modules/vanilla-intlayer/dist/esm/getDictionary.mjs
-var nt = (e, t) => {
+var gt = (e, t) => {
   const n = typeof t === "object" && t !== null ? t.locale : t;
-  return Z(e, t, ce(n));
+  return se(e, t, Ee(n));
 };
 
 // node_modules/vanilla-intlayer/dist/esm/getDictionaryAsync.mjs
 o();
-var Cc = (e, t, n) => yn(e, t, n, ce);
+var rl = (e, t, n) => wn(e, t, n, Ee);
 
 // node_modules/vanilla-intlayer/dist/esm/client/useDictionary.mjs
 o();
-Ze();
+mt();
 
 // node_modules/@intlayer/core/dist/esm/flags/index.mjs
 o();
-ls();
-ds();
-us();
-fs();
+Hs();
+Fs();
+Bs();
+Ys();
 
 // node_modules/@intlayer/core/dist/esm/flags/resolveFlagValues.mjs
 o();
 
 // node_modules/@intlayer/core/dist/esm/live/index.mjs
 o();
-yr();
-pt();
-he();
-_e();
-nn();
-Tr();
-qr();
-Ir();
+wr();
+St();
+Se();
+Re();
+hn();
+xr();
+po();
+Ur();
 
 // node_modules/vanilla-intlayer/dist/esm/client/dictionaryFlagVariant.mjs
 o();
-var zn = (e, t) => true ? void 0 : TT(e, { locale: t });
+var dr = (e, t) => true ? void 0 : aA(e, { locale: t });
 
 // node_modules/vanilla-intlayer/dist/esm/client/useDictionary.mjs
-var Ut = (e, t, n) => {
-  const r = z();
+var Xt = (e, t, n) => {
+  const r = q();
   const s = [r.subscribe((i) => e(i, t))];
-  if (false) s.push(NT(n, () => e(r.locale, t)));
-  if (false) s.push(yT().subscribe(() => e(r.locale, t)));
+  if (false) s.push(dA(n, () => e(r.locale, t)));
+  if (false) s.push(iA().subscribe(() => e(r.locale, t)));
   return () => {
     for (const i of s.splice(0)) i();
   };
 };
-var Ht = (e, t) => new Proxy(e, { get: (n, r) => r === "unsubscribe" ? t : Reflect.get(n, r) });
-var Me = (e, t, n) => {
-  if (e != null && typeof e === "object") {
-    const r = e;
-    r.onChange = (s) => Ht(r, Ut(t, s, n));
-  }
-  return e;
+var Qt = (e, t) => new Proxy(e, { get: (n, r) => r === "unsubscribe" ? t : Reflect.get(n, r) });
+var Ke = (e, t, n) => {
+  if (e === null || typeof e !== "object") return e;
+  const r = (i) => Qt(s, Xt(t, i, n));
+  const s = new Proxy(e, { get: (i, a) => a === "onChange" ? r : Reflect.get(i, a) });
+  return s;
 };
-var Oc = (e, t) => {
-  const n = z();
-  const r = (s) => false ? nt(e, _n({
-    localeOrSelector: be(t),
+var ol = (e, t) => {
+  const n = q();
+  const r = (s) => false ? gt(e, Pn({
+    localeOrSelector: Ge(t),
     contextLocale: s,
     contextVariant: n.variant,
-    flagVariant: zn(e.key, s),
+    flagVariant: dr(e.key, s),
     dictionaryKey: e.key
-  })) : nt(e, be(t) ?? s);
-  return Me(r(n.locale), (s, i) => i(r(s)), e.key);
+  })) : gt(e, Ge(t) ?? s);
+  return Ke(r(n.locale), (s, i) => i(r(s)), e.key);
 };
 
 // node_modules/vanilla-intlayer/dist/esm/client/useDictionaryDynamic.mjs
 o();
-Ze();
-var jn = po((e, t) => nt(e, t));
-var Bs = false;
-var LT = () => {
-  if (Bs) return;
-  Bs = true;
+mt();
+var ur = Do((e, t) => gt(e, t));
+var oi = false;
+var uA = () => {
+  if (oi) return;
+  oi = true;
   queueMicrotask(() => {
-    Bs = false;
-    z().notify();
+    oi = false;
+    q().notify();
   });
 };
-var RT = (e, t) => {
-  const n = new Proxy(Nt, { get: (r, s, i) => s === "onChange" ? (a) => Ht(n, Ut(e, a, t)) : Reflect.get(r, s, i) });
+var fA = (e, t) => {
+  const n = new Proxy(kt, { get: (r, s, i) => s === "onChange" ? (a) => Qt(n, Xt(e, a, t)) : Reflect.get(r, s, i) });
   return n;
 };
-var vc = (e, t, n) => {
-  const r = z();
-  const s = jn.createReader(e, String(t));
+var sl = (e, t, n) => {
+  const r = q();
+  const s = ur.createReader(e, String(t));
   const i = (u) => ({
-    localeOrSelector: be(n),
+    localeOrSelector: Ge(n),
     contextLocale: u,
     contextVariant: r.variant,
-    flagVariant: zn(String(t), u),
-    liveVersion: false ? IT(String(t)) : void 0
+    flagVariant: dr(String(t), u),
+    liveVersion: false ? lA(String(t)) : void 0
   });
   const a = /* @__PURE__ */ new WeakMap();
   const l = (u, p) => {
     let m = a.get(p);
     if (!m) {
-      m = jn.createReader(e, String(t));
+      m = ur.createReader(e, String(t));
       a.set(p, m);
     }
-    const A = m(i(u), p);
-    if (A) p(A.content);
+    const h = m(i(u), p);
+    if (h) p(h.content);
   };
-  if (!Mt() || false) {
+  if (!qt() || false) {
     const u = (m) => ({
       loaderMap: e,
       key: String(t),
       liveVersion: i(m).liveVersion,
-      ...hn({
+      ...Mn({
         ...i(m),
         dictionaryKey: String(t)
       })
     });
     const { selector: p } = u(r.locale);
-    qa(`${String(t)}|${Be(p)}`, (m) => {
-      const A = u(m);
-      return jn.peek(A) ? void 0 : jn.load(A);
+    Qc(`${String(t)}|${Je(p)}`, (m) => {
+      const h = u(m);
+      return ur.peek(h) ? void 0 : ur.load(h);
     });
   }
-  const d = s(i(r.locale), LT);
-  if (!d) return RT(l, String(t));
-  return Me(d.content, l, String(t));
+  const d = s(i(r.locale), uA);
+  if (!d) return fA(l, String(t));
+  return Ke(d.content, l, String(t));
 };
 
 // node_modules/vanilla-intlayer/dist/esm/client/useIntlayer.mjs
 o();
-Ze();
+mt();
 
 // node_modules/vanilla-intlayer/dist/esm/readIntlayer.mjs
 o();
-var Dc = (e, t) => Et(e, t, ce(ct(t)));
+var il = (e, t) => vt(e, t, Ee(Nt(t)));
 
 // node_modules/vanilla-intlayer/dist/esm/client/useIntlayer.mjs
-var bc = (e, t) => {
-  const n = z();
-  const r = (s) => false ? Dc(e, _n({
-    localeOrSelector: be(t),
+var al = (e, t) => {
+  const n = q();
+  const r = (s) => false ? il(e, Pn({
+    localeOrSelector: Ge(t),
     contextLocale: s,
     contextVariant: n.variant,
-    flagVariant: zn(e, s),
+    flagVariant: dr(e, s),
     dictionaryKey: e
-  })) : Dc(e, be(t) ?? s);
-  return Me(r(n.locale), (s, i) => i(r(s)), e);
+  })) : il(e, Ge(t) ?? s);
+  return Ke(r(n.locale), (s, i) => i(r(s)), e);
 };
 
 // node_modules/vanilla-intlayer/dist/esm/client/useLocale.mjs
 o();
-R();
-var { defaultLocale: ST, locales: Pc } = E ?? {};
-var Mc = (e = {}) => {
-  const t = z();
+S();
+var { defaultLocale: pA, locales: cl } = g ?? {};
+var ll = (e = {}) => {
+  const t = q();
   const n = (r) => {
-    if (!(Pc ?? []).map(String).includes(r)) {
+    if (!(cl ?? []).map(String).includes(r)) {
       console.error(`Locale "${r}" is not available.`);
       return;
     }
-    Xe(r, e.isCookieEnabled ?? t.isCookieEnabled ?? true);
+    lt(r, e.isCookieEnabled ?? t.isCookieEnabled ?? true);
     t.setLocale(r);
     e.onLocaleChange?.(r);
   };
   return {
     locale: t.locale,
-    defaultLocale: ST,
-    availableLocales: Pc ?? [],
+    defaultLocale: pA,
+    availableLocales: cl ?? [],
     setLocale: n,
     subscribe: (r) => t.subscribe(r)
   };
@@ -6920,8 +7063,8 @@ var Mc = (e = {}) => {
 
 // node_modules/vanilla-intlayer/dist/esm/client/usePathname.mjs
 o();
-var wc = () => {
-  const e = () => typeof window !== "undefined" ? ue(Ne(window.location.pathname)) : "";
+var dl = () => {
+  const e = () => typeof window !== "undefined" ? Te(we(window.location.pathname)) : "";
   const t = (n) => {
     const r = () => n(e());
     window.addEventListener("popstate", r);
@@ -6935,29 +7078,29 @@ var wc = () => {
 
 // node_modules/vanilla-intlayer/dist/esm/client/useRewriteURL.mjs
 o();
-R();
-var xc = (e) => {
+S();
+var ul = (e) => {
   if (typeof window === "undefined" || !T?.rewrite) return;
   const t = window.location.pathname;
-  const n = yo(t, e, T?.rewrite);
+  const n = ko(t, e, T?.rewrite);
   if (n && n !== t) window.history.replaceState(window.history.state, "", n + window.location.search + window.location.hash);
 };
-var kc = () => {
-  const e = z();
-  xc(e.locale);
+var fl = () => {
+  const e = q();
+  ul(e.locale);
   return e.subscribe((t) => {
-    xc(t);
+    ul(t);
   });
 };
 
 // node_modules/vanilla-intlayer/dist/esm/getIntlayer.mjs
 o();
-var Uc = (e, t) => an(e, t, ce);
+var pl = (e, t) => Nn(e, t, Ee);
 
 // <stdin>
 if (typeof window !== "undefined") {
-  window["Intlayer"] = is;
+  window["Intlayer"] = Is;
 }
 if (typeof window !== "undefined") {
-  window["VanillaIntlayer"] = Gs;
+  window["VanillaIntlayer"] = si;
 }
